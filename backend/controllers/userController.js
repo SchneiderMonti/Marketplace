@@ -15,9 +15,9 @@ async function addUser(req, res, next) {
     try {
         const user = await userModel.registerUser({...req.body});
         // res.redirect(`/users/${user.user_id}`);
-        res.send(user);
+        res.json(user);
     } catch (err) {
-        res.send("The query failed with error: " + err);
+        res.json("The query failed with error: " + err);
     }
 }
 

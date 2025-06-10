@@ -39,9 +39,9 @@ export const getMinis = async () => {
 export const createUser = async (newUser) => {
     const response = await fetch(`${API_BASE}/users/add`, {
         method: 'POST',
+        credentials: 'include',
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${token}`,
         },
         body: JSON.stringify(newUser),
     });

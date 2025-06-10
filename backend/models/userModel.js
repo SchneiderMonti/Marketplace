@@ -22,7 +22,8 @@ const registerUser = async ({ name, surname, username, email, password }) => {
                 (name, surname, username, email, password)
             VALUES (?, ?, ?, ?, ?)
         `;
-        // Don't know what that does
+        console.log(sql);
+
         const values = [name, surname, username, email, hash];
         // the actual database query, takes the sql, values (for what?) and it can lead to error or result
         db.query(sql, values, (err, result) => {

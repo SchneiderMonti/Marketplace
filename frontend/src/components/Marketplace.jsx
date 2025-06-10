@@ -1,6 +1,7 @@
 import {getMinis} from "../services/apiServices.js";
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import NavBar from "./NavBar.jsx";
 
 
 function Marketplace() {
@@ -40,6 +41,8 @@ function Marketplace() {
 
     return (
         <div className="UserScreen">
+            <NavBar />
+
             <div className="mainContainer">
 
                 {/*<h1>Welcome Back {currentUser.name} {currentUser.surname}</h1>*/}

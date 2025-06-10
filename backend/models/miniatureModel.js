@@ -10,24 +10,21 @@ const getMinis = () =>
 
 
 // First we define what values are to be expected within this query
-const addMinis = async ({ userId, game, pieces, assembled, colored, minicondi, price, isAuction, image, description }) => {
-    // Create a promise that can be resolved or rejected later in the userController
+
+const addMinis = async ({ userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description }) => {
     return new Promise((resolve, reject) => {
-        //creating the sql-statement and turn it into a string
         const sql = `
-            INSERT INTO miniatures
-                (userId, game, pieces, assembled, colored, minicondi, price, isAuction, image, description)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `;
-        // Don't know what that does
-        const values = [userId, game, pieces, assembled, colored, minicondi, price, isAuction, image, description];
-        // the actual database query, takes the sql, values (for what?) and it can lead to error or result
+      INSERT INTO miniatures (userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+        const values = [userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description];
         db.query(sql, values, (err, result) => {
-            if (err) return reject(err); // if an error occurs we want to handle the error
-            resolve({ //if it resolves we actually insert the user into the database?
+            if (err) return reject(err);
+            resolve({
                 user_id: result.insertId,
                 userId,
                 game,
+                title,
                 pieces,
                 assembled,
                 colored,
@@ -41,7 +38,22 @@ const addMinis = async ({ userId, game, pieces, assembled, colored, minicondi, p
     });
 };
 
+const addImage = async ({ miniatureId, filename, path }) => {
+    return new Promise((resolve, reject) => {
+        const sql = `
+      INSERT INTO miniature_images (miniature_id, filename, path)
+      VALUES (?, ?, ?)
+    `;
+        db.query(sql, [miniatureId, filename, path], (err, result) => {
+            if (err) return reject(err);
+            resolve(result.insertId);
+        });
+    });
+};
+
+
 module.exports = {
     getMinis,
     addMinis,
+    addImage
 }

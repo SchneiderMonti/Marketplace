@@ -14,11 +14,46 @@ function getMinis(req, res, next) {
 
 async function postMinis(req, res, next) {
     try {
-        const mini = await miniature.addMinis({...req.body});
-        // res.redirect(`/users/${user.user_id}`);
-        res.send(mini);
+        const {
+            userId, game, title, pieces, assembled, colored,
+            minicondi, price, isAuction, description
+        } = req.body;
+
+        // 1. Create the miniature post
+        const mini = await miniature.addMinis({
+            userId,
+            game,
+            title,
+            pieces,
+            assembled,
+            colored,
+            minicondi,
+            price,
+            isAuction,
+            image: null, // optional or can be removed
+            description
+        });
+
+        const miniId = mini.user_id;
+
+        // 2. Save each uploaded image to a separate DB table
+        if (req.files && req.files.length > 0) {
+            for (const file of req.files) {
+                await miniature.addImage({
+                    miniatureId: miniId,
+                    filename: file.filename,
+                    path: file.path
+                });
+            }
+        }
+        console.log(req.body.title);
+        res.status(201).json({ message: 'Miniature created', miniId });
     } catch (err) {
-        res.send("The query failed with error: " + err);
+        console.error(err);
+        res.status(500).json({
+            message: `The query failed: ${err.message}`,
+            error: err.message  // This gives you the real cause!
+        });
     }
 }
 
