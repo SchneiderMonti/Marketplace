@@ -37,7 +37,10 @@ app.use("/minis", miniatureRouter);
 app.use('/users', usersRouter);
 
 function errorHandler(err, req, res, next) {
-    res.send("error", {error: err});
+    console.error(err.stack); // Optional: log server errors
+    res.status(err.status || 500).json({
+        message: err.message || 'Internal Server Error'
+    });
 }
 
 app.use(errorHandler);

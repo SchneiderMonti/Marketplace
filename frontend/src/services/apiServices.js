@@ -1,16 +1,18 @@
 // Prefix for the API route for usign it later on
 // const API_BASE = 'https://lbmacher-10604.node.fhstp.cc/api';
+import {Link} from "react-router-dom";
+
 const API_BASE = 'http://localhost:3000'
 
 
 export const login = async (email, password) => {
-    //async function since it is accessed by DemoFrontend
     const response = await fetch(`${API_BASE}/login`, {
         method: 'POST',
         headers: {
-            'Content-Type': 'application/json', // meta-data for the actual content in the body
+            'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ email, password }), // What is actually sent via this POST
+        credentials: 'include', // ✅ this is crucial!
+        body: JSON.stringify({ email, password }),
     });
 
     if (!response.ok) {
@@ -22,22 +24,19 @@ export const login = async (email, password) => {
 };
 
 export const getMinis = async () => {
-    const token = localStorage.getItem('token');
     const response = await fetch(`${API_BASE}/minis`, {
         method: 'GET',
-        headers: {
-            'Authorization': `Bearer ${token}`,
-        }
+        credentials: 'include'
+
     })
 
     if (!response.ok) {
-        throw new Error ('Failed to fetch users')
+        throw new Error ('Failed to load the Miniatures!')
     }
     return await response.json();
 }
 
 export const createUser = async (newUser) => {
-    const token = localStorage.getItem('token');
     const response = await fetch(`${API_BASE}/users/add`, {
         method: 'POST',
         headers: {

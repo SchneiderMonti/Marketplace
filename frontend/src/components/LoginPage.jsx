@@ -20,7 +20,7 @@ function LoginPage () {
 
         try {
             const data = await login(email, password);
-            localStorage.setItem('token', data.token);
+            console.log(data.user);
             navigate('/')
         } catch (error) {
             setError(error.message);

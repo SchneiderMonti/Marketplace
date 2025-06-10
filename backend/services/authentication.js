@@ -11,14 +11,21 @@ async function authenticateUser({email, password}, users, res) {
         const accessToken = jwt.sign({
             id: user.id,
             name: user.name,
-            role: user.role,
+            role: user.isAdmin,
         }, ACCESS_TOKEN_SECRET, {expiresIn: '1h'});
 
         res.cookie('accessToken', accessToken, {httpOnly: true});
         // res.redirect('/users/' + user.user_id);
-        res.json({user, accessToken});
+        res.json({
+            user: {
+                id: user.id,
+                name: user.name,
+                isAdmin: user.isAdmin,
+                email: user.email
+            }
+        });
     } else {
-        res.send('Username or password incorrect');
+        res.status(401).json({ message: 'Username or password incorrect' });
     }
 }
 
@@ -28,17 +35,14 @@ function authenticateJWT(req, res, next) {
     if (token) {
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err) {
-                res.status(403);
-                next(err);
+                return res.status(403).json({ error: 'Forbidden' });
             }
             console.log(user);
             req.user = user;
             next();
         })
     } else {
-        const error = new Error('Unauthorized');
-        error.status = 401;
-        next(error);
+        return res.status(401).json({ error: 'Unauthorized' });
     }
 }
 

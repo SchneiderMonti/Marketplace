@@ -11,11 +11,8 @@ router
         res.json("login");
     })
     .post((req, res) => {
-        userModel
-            .getUsers()
-            .then((users) => {
-                authenticationService.authenticateUser(req.body, users, res);
-            })
+        userModel.getUsers()
+            .then((users) => {authenticationService.authenticateUser(req.body, users, res);})
             .catch((err) => {
                 res.sendStatus(500);
             });
