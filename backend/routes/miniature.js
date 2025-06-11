@@ -6,10 +6,10 @@ const upload = require('../services/uploadConfig');
 
 
 
-router.use(auth.authenticateJWT);
 
 router.get('/', ctrl.getMinis)
 
+router.use(auth.authenticateJWT);
 
 router.post('/add', upload.array('images', 10), ctrl.postMinis);
 

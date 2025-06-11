@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 import NavBar from '../components/NavBar';
+import {useUser} from "./UserContext.jsx";
 
 function CreateMiniaturePage() {
     const [game, setGame] = useState('');
@@ -15,6 +16,8 @@ function CreateMiniaturePage() {
     const [images, setImages] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const { currentUser, loading } = useUser();
+
     const navigate = useNavigate();
 
     const handleCreateMini = async (e) => {
@@ -69,6 +72,8 @@ function CreateMiniaturePage() {
             <Link to={`/`}><button>Back to Home</button></Link>
         </div>
     );
+
+    if (!currentUser) return <div> You need to be logged in to upload Miniatures!</div>
 
     return (
         <div className="Screen">

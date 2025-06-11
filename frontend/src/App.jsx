@@ -5,10 +5,12 @@ import "./App.css"
 import RegisterPage from "./components/RegisterPage.jsx";
 import Marketplace from "./components/Marketplace.jsx";
 import UploadMini from "./components/UploadMini.jsx";
+import { UserProvider } from './components/UserContext.jsx';
 
 
 function App() {
     return (
+        <UserProvider>
         <Router>
             <Routes>
                 <Route path="/" element={<HomePage />} />
@@ -18,7 +20,8 @@ function App() {
                 <Route path={"/minis/add"} element={<UploadMini />} />
             </Routes>
         </Router>
-    )
+        </UserProvider>
+            )
 }
 
 export default App

@@ -11,15 +11,16 @@ async function authenticateUser({email, password}, users, res) {
         const accessToken = jwt.sign({
             id: user.id,
             name: user.name,
+            username: user.username,
             role: user.isAdmin,
         }, ACCESS_TOKEN_SECRET, {expiresIn: '1h'});
 
         res.cookie('accessToken', accessToken, {httpOnly: true});
-        // res.redirect('/users/' + user.user_id);
         res.json({
             user: {
                 id: user.id,
                 name: user.name,
+                username: user.username,
                 isAdmin: user.isAdmin,
                 email: user.email
             }

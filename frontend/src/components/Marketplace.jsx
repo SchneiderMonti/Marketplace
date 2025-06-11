@@ -2,12 +2,17 @@ import {getMinis} from "../services/apiServices.js";
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import NavBar from "./NavBar.jsx";
+import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
+import { useUser } from './UserContext.jsx';
+
+
 
 
 function Marketplace() {
     const [minis, setMinis] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+    const { currentUser, loading } = useUser();
     const navigate = useNavigate();
 
     const fetchMinis = async () => {
@@ -18,6 +23,7 @@ function Marketplace() {
             const data = await getMinis();
             setMinis(data.minis);
             console.log(data);
+            console.log(currentUser)
         } catch (error) {
             setError(error.message);
             if (error.status === 401 || error.status === 403) {
@@ -41,20 +47,14 @@ function Marketplace() {
 
     return (
         <div className="UserScreen">
-            <NavBar />
+            <NavBarLoggedIn />
+            {loading ? (
+                <p>Loading...</p>
+            ) : (
+                <p>Welcome {currentUser?.username}!</p>
+            )}
 
-            <div className="mainContainer">
 
-                {/*<h1>Welcome Back {currentUser.name} {currentUser.surname}</h1>*/}
-                <h3>Here you can see all current users!</h3>
-            </div>
-
-            <div className="Nav">
-
-                <Link to="/users/new" className="button-link">
-                    <button>Sign up a new Avenger!</button>
-                </Link>
-            </div>
 
             <div className="user-grid">
                 {minis.map(mini => (

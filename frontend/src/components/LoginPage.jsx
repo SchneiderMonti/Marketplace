@@ -21,7 +21,8 @@ function LoginPage () {
         try {
             const data = await login(email, password);
             console.log(data.user);
-            navigate('/')
+
+            navigate('/minis')
         } catch (error) {
             setError(error.message);
             console.error('Login error:', error.message);

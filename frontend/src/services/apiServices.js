@@ -53,3 +53,17 @@ export const createUser = async (newUser) => {
 
     return response.json();
 }
+
+export const getCurrentUser = async () => {
+    const response = await fetch(`${API_BASE}/users/me`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+
+    if (!response.ok) {
+        return null; // not logged in (401 or 403)
+    }
+
+    const data = await response.json();
+    return data.user;
+}

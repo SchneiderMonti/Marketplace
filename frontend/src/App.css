@@ -31,8 +31,21 @@ html, body, #root {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 3rem;
+  font-size: 2.5rem;
 }
+
+.NavButton {
+  position: relative;
+  z-index: 2;
+  text-decoration: none;
+  color: #F4F4F4;
+  padding: 10px 20px;
+  font-size: 1.5rem;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
 
 .NavBarContent {
   width: calc(100% - 256px);
@@ -40,7 +53,7 @@ html, body, #root {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  height: 100px;
+  height: 90px;
   position: relative;
   /*overflow: hidden; */
 }
@@ -60,16 +73,9 @@ html, body, #root {
   justify-content: center;
 }
 
-.NavButton {
-  position: relative;
-  z-index: 2;
-  text-decoration: none;
-  color: #F4F4F4;
-  padding: 10px 20px;
-  font-size: 2rem;
-  background-color: transparent;
-  border: none;
-  cursor: pointer;
+.NavIcon {
+  width: 24px;
+  height: 24px;
 }
 
 /* Highlight for active button */
