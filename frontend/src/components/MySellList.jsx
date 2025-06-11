@@ -41,7 +41,7 @@ function MySellList() {
     return (
         <div className="UserScreen">
             <NavBar />
-            <p>Welcome {currentUser?.username}!</p>
+            <p>{currentUser?.username}'s Profile!</p>
 
             <div className="user-grid">
                 {minis.map(mini => (

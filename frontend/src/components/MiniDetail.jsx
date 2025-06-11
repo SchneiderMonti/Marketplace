@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
 import { useUser } from './UserContext.jsx';
+import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 
 function MiniById() {
     const [minis, setMinis] = useState([]);
@@ -40,7 +41,10 @@ function MiniById() {
 
     return (
         <div className="UserScreen">
-            <NavBar />
+            {!currentUser ? (
+                <NavBar />
+            ) : (<NavBarLoggedIn />)
+            }
             <p>Welcome {currentUser?.username}!</p>
 
             <div className="user-grid">

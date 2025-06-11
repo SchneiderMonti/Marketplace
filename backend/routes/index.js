@@ -19,7 +19,13 @@ router
     });
 
 router.get("/logout", (req, res) => {
-    res.cookie("accessToken", "", {maxAge: 0});
+    res.cookie("accessToken", "", {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: false,   // or true, depending on your setup
+        maxAge: 0,
+    });
+    res.json({ message: "Logged out successfully" });
 });
 
 router.get("/", (req, res) => {

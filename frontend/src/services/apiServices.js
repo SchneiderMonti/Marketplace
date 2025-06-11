@@ -24,10 +24,18 @@ export const login = async (email, password) => {
 };
 
 export const logout = async () => {
-    await fetch(`${API_BASE}/logout`, {
+    const response = await fetch(`${API_BASE}/logout`, {
         method: 'GET',
         credentials: 'include'
     });
+
+    if (!response.ok) {
+        throw new Error('Logout failed');
+    }
+
+    // Optional: if you want to use the message
+    const data = await response.json();
+    console.log(data.message);
 };
 
 export const getMinis = async () => {

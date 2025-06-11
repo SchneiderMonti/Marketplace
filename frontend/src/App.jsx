@@ -9,6 +9,7 @@ import { UserProvider } from './components/UserContext.jsx';
 import MiniById from "./components/MiniDetail.jsx";
 import MySellList from "./components/MySellList.jsx";
 import UpdateUser from "./components/UpdateUser.jsx";
+import Logout from "./components/Logout.jsx";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
             <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
+                <Route path="/logout" element={<Logout />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/users/update" element={<UpdateUser />} />
                 <Route path="/minis/game/:id" element={<Marketplace />} />

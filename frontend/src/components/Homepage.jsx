@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import NavBar from '../components/NavBar'
+import NavBarLoggedIn from '../components/NavBarLoggedIn.jsx'
 import { useUser } from './UserContext.jsx';
 import fourtyK from '../assets/pictures/40k.png'
 import AOS from '../assets/pictures/AOS.png'
@@ -12,7 +13,7 @@ import { useState, useEffect } from 'react';
 const logos = [fourtyKLogo, AOSLogo, TOWLogo];
 
 function HomePage() {
-    const { currentUser} = useUser();
+    const { currentUser } = useUser();
     const [currentLogoIndex, setCurrentLogoIndex] = useState(0);
 
 
@@ -28,11 +29,10 @@ function HomePage() {
 
     return (
         <div className="homepage">
-            <NavBar />
-
             {!currentUser ? (
-                <p>Hello Guest</p>
-            ): ( <p>Hello {currentUser.username}</p>)}
+            <NavBar />
+            ) : (<NavBarLoggedIn />)
+            }
 
             <div className="homepageLogo">
                 <img src={logos[currentLogoIndex]} alt="Rotating Logo" />
