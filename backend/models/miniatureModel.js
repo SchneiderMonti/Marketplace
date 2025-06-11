@@ -59,11 +59,34 @@ const getMini = (id) =>
         );
     });
 
-const getMinisByGame = (id) =>
+const getMinisByGame = (gameId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE game = ?", [id], (err, results) =>
-            err ? reject(err) : resolve(results),
-        );
+        db.query("SELECT * FROM miniatures WHERE game = ?", [gameId], async (err, miniatures) => {
+            if (err) return reject(err);
+
+            const promises = miniatures.map(mini => {
+                return new Promise((res, rej) => {
+                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                        if (err2) return rej(err2);
+
+                        // Convert image paths to public URLs
+                        const publicImages = images.map(img => ({
+                            ...img,
+                            url: `http://localhost:3000/${img.path}`
+                        }));
+
+                        res({ ...mini, images: publicImages });
+                    });
+                });
+            });
+
+            try {
+                const minisWithImages = await Promise.all(promises);
+                resolve(minisWithImages);
+            } catch (e) {
+                reject(e);
+            }
+        });
     });
 
 

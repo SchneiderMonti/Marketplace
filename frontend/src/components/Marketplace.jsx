@@ -49,6 +49,14 @@ function Marketplace() {
                     <Link to={`/minis/${mini.id}`} key={mini.id}>
                         <div className="user-card">
                             <div className="userDisplay">
+
+                                {/* IMAGE */}
+                                {mini.images && mini.images.length > 0 ? (
+                                    <img src={mini.images[0].url} alt={`Miniature ${mini.id}`} className="miniature-preview" />
+                                ) : (
+                                    <div className="no-image">No image</div>
+                                )}
+
                                 <p className="userName">{mini.id} {mini.minicondi}</p> <br />
                                 <p className="userEmail">{mini.price} {mini.pieces}</p>
                             </div>

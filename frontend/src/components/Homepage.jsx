@@ -37,15 +37,15 @@ function HomePage() {
             </div>
 
             <div className="homepagePictures">
-                <Link to="/minis">
+                <Link to="/minis/game/0">
                     <img src={fourtyK} alt="40k" />
                 </Link>
 
-                <Link to="/minis">
+                <Link to="/minis/game/1">
                     <img src={AOS} alt="AOS" />
                 </Link>
 
-                <Link to="/minis">
+                <Link to="/minis/game/3">
                     <img src={TOW} alt="TOW" />
                 </Link>
             </div>

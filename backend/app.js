@@ -5,6 +5,7 @@ const path = require("path");
 
 app.use(express.static(path.join(__dirname, "public")));
 
+
 app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 
@@ -16,6 +17,8 @@ app.set("view engine", "ejs");
 
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
+
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 const bodyParser = require("body-parser");
 app.use(bodyParser.json());
