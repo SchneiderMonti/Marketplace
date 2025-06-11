@@ -1,13 +1,17 @@
 import {useState} from 'react'
 import {Link, Navigate, useNavigate} from 'react-router-dom'
-import {login} from '../services/apiServices.js'
+import {getCurrentUser, login} from '../services/apiServices.js'
 import NavBar from './NavBar'
+import {useUser} from "./UserContext.jsx";
 
 function LoginPage () {
     const [email, setEmail] = useState('admin@admin.com')
     const [password, setPassword] = useState('admin')
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
+    const { setCurrentUser } = useUser();
+
+
     // Saving the current User
 
     const navigate = useNavigate();
@@ -21,8 +25,10 @@ function LoginPage () {
         try {
             const data = await login(email, password);
             console.log(data.user);
-
-            navigate('/minis')
+            const user = await getCurrentUser();
+            setCurrentUser(user)
+            console.log(user)
+            navigate('/')
         } catch (error) {
             setError(error.message);
             console.error('Login error:', error.message);

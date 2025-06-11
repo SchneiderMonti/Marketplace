@@ -12,7 +12,7 @@ function Marketplace() {
     const [minis, setMinis] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const { currentUser, loading } = useUser();
+    const { currentUser, clearUser, loading } = useUser();
     const navigate = useNavigate();
 
     const fetchMinis = async () => {
@@ -34,12 +34,14 @@ function Marketplace() {
         }
     }
     useEffect(() => {
-        void fetchMinis();
-    }, [])
+        if (!loading) {
+            void fetchMinis();
+        }
+    }, [loading]);
 
 
 
-    if (isLoading) return <div className="loadingDiv">Loading users...</div>
+    if (isLoading || loading) return <div className="loadingDiv">Loading users...</div>
 
     if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}
     </div>

@@ -18,7 +18,9 @@ router
             });
     });
 
-
+router.get("/logout", (req, res) => {
+    res.cookie("accessToken", "", {maxAge: 0});
+});
 
 router.get("/", (req, res) => {
     res.send("Hello World! This is a test!")

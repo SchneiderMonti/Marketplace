@@ -6,6 +6,7 @@ import RegisterPage from "./components/RegisterPage.jsx";
 import Marketplace from "./components/Marketplace.jsx";
 import UploadMini from "./components/UploadMini.jsx";
 import { UserProvider } from './components/UserContext.jsx';
+import NavBar from "./components/NavBar.jsx";
 
 
 function App() {

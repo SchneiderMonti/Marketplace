@@ -23,6 +23,13 @@ export const login = async (email, password) => {
     return await response.json();
 };
 
+export const logout = async () => {
+    await fetch(`${API_BASE}/logout`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+};
+
 export const getMinis = async () => {
     const response = await fetch(`${API_BASE}/minis`, {
         method: 'GET',

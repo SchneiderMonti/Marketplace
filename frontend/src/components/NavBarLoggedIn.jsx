@@ -4,9 +4,10 @@ export default function NavBarLoggedIn() {
     const location = useLocation();
 
     const navItems = [
-        { label: 'Marketplace', path: '/login' },
-        { label: 'Discussions', path: '/register' },
+        { label: 'Marketplace', path: '/minis' },
+        { label: 'Discussions', path: '/' },
         { label: 'Profile', path: '/register' },
+        { label: 'Logout', path: '/logout' },
     ];
 
     const showHighlight = location.pathname !== '/'; // Don't show rhombus on homepage

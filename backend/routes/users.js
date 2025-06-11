@@ -9,7 +9,7 @@ router.post("/add", ctrl.addUser);
 
 router.get('/me', auth.authenticateJWT, (req, res) => {
     res.json({
-        user: req.user // contains id, name, isAdmin, email
+        user: req.user // contains id, name, username, isAdmin, email
     });
 });
 
