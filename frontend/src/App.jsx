@@ -8,6 +8,7 @@ import UploadMini from "./components/UploadMini.jsx";
 import { UserProvider } from './components/UserContext.jsx';
 import MiniById from "./components/MiniDetail.jsx";
 import MySellList from "./components/MySellList.jsx";
+import UpdateUser from "./components/UpdateUser.jsx";
 
 
 function App() {
@@ -18,6 +19,7 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/users/update" element={<UpdateUser />} />
                 <Route path="/minis/game/:id" element={<Marketplace />} />
                 <Route path="/minis/:id" element={<MiniById />} />
                 <Route path="/minis/sell" element={<MySellList />} />

@@ -6,8 +6,7 @@ function getUsers(req, res, next) {
     userModel.getUsers()
         .then((users) => res.json({users}))
         .catch((err) => {
-            res.status(500);
-            next(err);
+            res.status(500).json({ message: "The query failed", error: err.message });
         });
 }
 
@@ -17,11 +16,20 @@ async function addUser(req, res, next) {
         // res.redirect(`/users/${user.user_id}`);
         res.json(user);
     } catch (err) {
-        res.json("The query failed with error: " + err);
-    }
+        res.status(500).json({ message: "The query failed", error: err.message });    }
+}
+
+async function updateUser(req, res, next) {
+    try {
+        const userId = Number(req.user.id);
+        const user = await userModel.updateUser({...req.body, id: userId});
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ message: "The query failed", error: err.message });    }
 }
 
 module.exports = {
     getUsers,
     addUser,
+    updateUser
 }

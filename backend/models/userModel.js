@@ -40,7 +40,28 @@ const registerUser = async ({ name, surname, username, email, password }) => {
     });
 };
 
+const updateUser = async ({ id, name, surname, username, email, password }) => {
+    const hash = await bcrypt.hash(password, 10);
+
+    return new Promise((resolve, reject) => {
+        const sql = `
+            UPDATE users
+            SET name = ?, surname = ?, username = ?, email = ?, password = ?
+            WHERE id = ?
+        `;
+        const values = [name, surname, username, email, hash, id];
+        console.log(sql);
+
+        db.query(sql, values, (err, result) => {
+            if (err) return reject(err);
+            resolve({ id, name, surname, username, email, password });
+        });
+    });
+};
+
+
 module.exports = {
     getUsers,
     registerUser,
+    updateUser,
 }

@@ -11,7 +11,6 @@ export const UserProvider = ({ children }) => {
         async function fetchUser() {
             const user = await getCurrentUser();
             setCurrentUser(user);
-            console.log(user);
             setLoading(false);
         }
         void fetchUser();

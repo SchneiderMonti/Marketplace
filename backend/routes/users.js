@@ -13,7 +13,7 @@ router.get('/me', auth.authenticateJWT, (req, res) => {
     });
 });
 
-
+router.post("/update", auth.authenticateJWT, ctrl.updateUser)
 
 
 module.exports = router;

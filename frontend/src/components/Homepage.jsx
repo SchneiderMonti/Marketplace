@@ -9,20 +9,22 @@ import AOSLogo from '../assets/pictures/AOSLogo.png'
 import TOWLogo from '../assets/pictures/TOWLogo.png'
 import { useState, useEffect } from 'react';
 
-function HomePage() {
-    const { currentUser, clearUser, loading } = useUser();
-    console.log(currentUser);
+const logos = [fourtyKLogo, AOSLogo, TOWLogo];
 
-    const logos = [fourtyKLogo, AOSLogo, TOWLogo];
+function HomePage() {
+    const { currentUser} = useUser();
     const [currentLogoIndex, setCurrentLogoIndex] = useState(0);
+
 
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentLogoIndex(prevIndex => (prevIndex + 1) % logos.length);
         }, 3000);
 
-        return () => clearInterval(interval);  // Cleanup on unmount
-    }, [logos.length]);
+        return () => {
+            clearInterval(interval);  // Cleanup on unmount
+        }
+        }, []);
 
     return (
         <div className="homepage">
@@ -38,15 +40,21 @@ function HomePage() {
 
             <div className="homepagePictures">
                 <Link to="/minis/game/0">
+                    <div>
                     <img src={fourtyK} alt="40k" />
+                    </div>
                 </Link>
 
                 <Link to="/minis/game/1">
+                    <div>
                     <img src={AOS} alt="AOS" />
+                    </div>
                 </Link>
 
                 <Link to="/minis/game/2">
+                    <div>
                     <img src={TOW} alt="TOW" />
+                    </div>
                 </Link>
             </div>
         </div>

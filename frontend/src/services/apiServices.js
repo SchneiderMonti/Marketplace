@@ -153,3 +153,21 @@ export const createMiniature = async (miniData, images) => {
 
     return await response.json();
 };
+
+export const updateUser = async (updatedUser) => {
+    const response = await fetch(`${API_BASE}/users/update`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(updatedUser)
+    });
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Failed to update User!');
+    }
+
+    return await response.json();
+};
+
