@@ -45,7 +45,7 @@ function HomePage() {
                     <img src={AOS} alt="AOS" />
                 </Link>
 
-                <Link to="/minis/game/3">
+                <Link to="/minis/game/2">
                     <img src={TOW} alt="TOW" />
                 </Link>
             </div>

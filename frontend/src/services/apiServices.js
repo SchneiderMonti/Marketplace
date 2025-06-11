@@ -100,3 +100,56 @@ export const getMiniById = async (id) => {
     const data = await response.json();
     return data.minis;
 }
+
+export const getMyMinis = async () => {
+    const response = await fetch(`${API_BASE}/minis/sell`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
+
+    return await response.json();
+};
+
+
+export const createMiniature = async (miniData, images) => {
+    const formData = new FormData();
+
+    formData.append('game', miniData.game);
+    formData.append('title', miniData.title);
+    formData.append('pieces', miniData.pieces);
+    formData.append('assembled', miniData.assembled ? 1 : 0);
+    formData.append('colored', miniData.colored ? 1 : 0);
+    formData.append('minicondi', miniData.minicondi);
+    formData.append('price', miniData.price);
+    formData.append('isAuction', miniData.isAuction ? 1 : 0);
+    formData.append('description', miniData.description);
+    // 🚫 No more userId from frontend! Backend extracts userId from JWT!
+
+    for (let file of images) {
+        formData.append('images', file);
+    }
+
+    const response = await fetch(`${API_BASE}/minis/add`, {
+        method: 'POST',
+        credentials: 'include',
+        body: formData
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Failed to create miniature');
+    }
+
+    return await response.json();
+};

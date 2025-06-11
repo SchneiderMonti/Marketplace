@@ -22,7 +22,6 @@ function MiniById() {
         } catch (error) {
             setError(error.message);
             if (error.status === 401 || error.status === 403) {
-                navigate('/login');
             }
         } finally {
             setIsLoading(false);

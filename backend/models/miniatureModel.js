@@ -1,9 +1,9 @@
 const {resolve} = require("node:dns");
 const db = require("../services/database").config;
 
-const getMinis = () =>
+const getMinis = (userId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures", (err, results) =>
+        db.query("SELECT * FROM miniatures WHERE userId = ?",[userId], (err, results) =>
             err ? reject(err) : resolve(results),
         );
     });

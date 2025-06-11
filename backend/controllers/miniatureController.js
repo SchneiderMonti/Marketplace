@@ -4,7 +4,8 @@ const path = require("path");
 
 
 function getMinis(req, res, next) {
-    miniature.getMinis()
+    const userId = Number(req.user.id);
+    miniature.getMinis(userId)
         .then((minis) => res.json({minis}))
         .catch((err) => {
             res.status(500);
@@ -14,8 +15,9 @@ function getMinis(req, res, next) {
 
 async function postMinis(req, res, next) {
     try {
+        const userId = req.user.id;
         const {
-            userId, game, title, pieces, assembled, colored,
+            game, title, pieces, assembled, colored,
             minicondi, price, isAuction, description
         } = req.body;
 
