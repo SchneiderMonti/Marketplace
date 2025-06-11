@@ -52,8 +52,25 @@ const addImage = async ({ miniatureId, filename, path }) => {
 };
 
 
+const getMini = (id) =>
+    new Promise((resolve, reject) => {
+        db.query("SELECT * FROM miniatures WHERE id = ?", [id], (err, results) =>
+            err ? reject(err) : resolve(results),
+        );
+    });
+
+const getMinisByGame = (id) =>
+    new Promise((resolve, reject) => {
+        db.query("SELECT * FROM miniatures WHERE game = ?", [id], (err, results) =>
+            err ? reject(err) : resolve(results),
+        );
+    });
+
+
 module.exports = {
     getMinis,
     addMinis,
-    addImage
+    addImage,
+    getMini,
+    getMinisByGame,
 }

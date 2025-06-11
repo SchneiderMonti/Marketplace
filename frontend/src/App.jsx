@@ -17,6 +17,7 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/register" element={<RegisterPage />} />
+                <Route path="/minis/game/:id" element={<Marketplace />} />
                 <Route path="/minis" element={<Marketplace />} />
                 <Route path={"/minis/add"} element={<UploadMini />} />
             </Routes>

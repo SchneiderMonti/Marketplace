@@ -1,62 +1,48 @@
-import {getMinis} from "../services/apiServices.js";
-import { useState, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { getMinisByGame } from "../services/apiServices.js";
+import { useState, useEffect } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
-import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
-
-
-
 
 function Marketplace() {
     const [minis, setMinis] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const { currentUser, clearUser, loading } = useUser();
+    const { currentUser, loading } = useUser();
     const navigate = useNavigate();
+    const { id } = useParams();
 
     const fetchMinis = async () => {
         setIsLoading(true);
         setError('');
 
         try {
-            const data = await getMinis();
-            setMinis(data.minis);
-            console.log(data);
-            console.log(currentUser)
+            const data = await getMinisByGame(id);
+            setMinis(data);
         } catch (error) {
             setError(error.message);
             if (error.status === 401 || error.status === 403) {
-                navigate('/login')
+                navigate('/login');
             }
         } finally {
             setIsLoading(false);
         }
-    }
+    };
+
     useEffect(() => {
         if (!loading) {
             void fetchMinis();
         }
-    }, [loading]);
-
-
+    }, [loading, id]); // also rerun if id changes
 
     if (isLoading || loading) return <div className="loadingDiv">Loading users...</div>
 
-    if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}
-    </div>
-
+    if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>
 
     return (
         <div className="UserScreen">
             <NavBar />
-            {loading ? (
-                <p>Loading...</p>
-            ) : (
-                <p>Welcome {currentUser?.username}!</p>
-            )}
-
-
+            <p>Welcome {currentUser?.username}!</p>
 
             <div className="user-grid">
                 {minis.map(mini => (

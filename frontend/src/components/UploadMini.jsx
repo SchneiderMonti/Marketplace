@@ -55,7 +55,7 @@ function CreateMiniaturePage() {
 
             const result = await response.json();
             console.log('Mini created:', result);
-            navigate('/'); // or redirect to /minis or /my-minis
+            navigate('/minis'); // or redirect to /minis or /my-minis
         } catch (error) {
             setError(error.message);
             console.error('Mini creation error:', error.message);

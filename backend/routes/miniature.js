@@ -3,11 +3,16 @@ const router = express.Router();
 const ctrl = require("../controllers/miniatureController");
 const auth = require("../services/authentication");
 const upload = require('../services/uploadConfig');
+const lim = require("../services/RoutingLimitation");
 
 
 
 
 router.get('/', ctrl.getMinis)
+
+router.get('/game/:id', lim.validateGameId, ctrl.getMinisByGame)
+
+router.get('/:id', ctrl.getMini)
 
 router.use(auth.authenticateJWT);
 

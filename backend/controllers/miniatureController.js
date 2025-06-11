@@ -57,7 +57,31 @@ async function postMinis(req, res, next) {
     }
 }
 
+function getMini(req, res, next) {
+    const id = req.params.id;
+
+    miniature.getMini(id)
+        .then((minis) => res.json({minis}))
+        .catch((err) => {
+            res.status(500);
+            next(err);
+        });
+}
+
+function getMinisByGame(req, res, next) {
+    const id = req.params.id;
+
+    miniature.getMinisByGame(id)
+        .then((minis) => res.json({minis}))
+        .catch((err) => {
+            res.status(500);
+            next(err);
+        });
+}
+
 module.exports = {
     postMinis,
     getMinis,
+    getMini,
+    getMinisByGame,
 }

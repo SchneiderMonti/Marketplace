@@ -74,3 +74,16 @@ export const getCurrentUser = async () => {
     const data = await response.json();
     return data.user;
 }
+
+export const getMinisByGame = async (id) => {
+    const response = await fetch(`${API_BASE}/minis/game/${id}`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+
+    if (!response.ok) {
+        return null;
+    }
+    const data = await response.json();
+    return data.minis;
+}
