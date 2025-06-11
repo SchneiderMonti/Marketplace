@@ -46,15 +46,14 @@ function Marketplace() {
 
             <div className="user-grid">
                 {minis.map(mini => (
-                    <div key={mini.id} className="user-card">
-                        <div className="userDisplay">
-                            <p className="userName">{mini.id} {mini.minicondi}</p> <br />
-                            <p className="userEmail">{mini.price} {mini.pieces}</p>
+                    <Link to={`/minis/${mini.id}`} key={mini.id}>
+                        <div className="user-card">
+                            <div className="userDisplay">
+                                <p className="userName">{mini.id} {mini.minicondi}</p> <br />
+                                <p className="userEmail">{mini.price} {mini.pieces}</p>
+                            </div>
                         </div>
-                        <Link to={`/users/${mini.id}`}>
-                            <button>Look at details</button>
-                        </Link>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </div>

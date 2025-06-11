@@ -87,3 +87,16 @@ export const getMinisByGame = async (id) => {
     const data = await response.json();
     return data.minis;
 }
+
+export const getMiniById = async (id) => {
+    const response = await fetch(`${API_BASE}/minis/${id}`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+
+    if (!response.ok) {
+        return null;
+    }
+    const data = await response.json();
+    return data.minis;
+}
