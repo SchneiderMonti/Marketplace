@@ -100,6 +100,51 @@ html, body, #root {
 
 /*EVERYTHING FOR LOGIN!*/
 
+.homepage {
+  height: 100vh;
+}
+
+.homepagePictures {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 0 128px;
+  gap: 32px;
+  flex-wrap: nowrap;
+}
+
+.homepagePictures img {
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.homepagePictures img:hover {
+  transform: scale(1.05);
+}
+
+.homepagePictures a {
+  flex: 1 1 0;
+  max-width: calc((100% - 64px) / 3);
+  height: auto;
+  display: block;
+}
+
+.homepageLogo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+
+.homepageLogo img {
+  width: 600px;
+  height: 180px;
+}
+
+
 
 .LoginScreen {
   display: flex;

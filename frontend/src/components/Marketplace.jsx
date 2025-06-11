@@ -49,7 +49,7 @@ function Marketplace() {
 
     return (
         <div className="UserScreen">
-            <NavBarLoggedIn />
+            <NavBar />
             {loading ? (
                 <p>Loading...</p>
             ) : (
