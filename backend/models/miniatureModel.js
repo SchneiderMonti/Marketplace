@@ -11,13 +11,13 @@ const getMinis = (userId) =>
 
 // First we define what values are to be expected within this query
 
-const addMinis = async ({ userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description }) => {
+const addMinis = async ({ userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards }) => {
     return new Promise((resolve, reject) => {
         const sql = `
-      INSERT INTO miniatures (userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      INSERT INTO miniatures (userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `;
-        const values = [userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description];
+        const values = [userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards];
         db.query(sql, values, (err, result) => {
             if (err) return reject(err);
             resolve({
@@ -32,7 +32,8 @@ const addMinis = async ({ userId, game, title, pieces, assembled, colored, minic
                 price,
                 isAuction,
                 image,
-                description
+                description,
+                includesCards
             });
         });
     });
@@ -89,6 +90,15 @@ const getMinisByGame = (gameId) =>
         });
     });
 
+const PlaceBid = (id, newPrice) =>
+    new Promise((resolve, reject) => {
+        db.query(
+            "UPDATE miniatures SET CurrentPrice = ? WHERE id = ?",
+            [newPrice, id],
+            (err, results) => err ? reject(err) : resolve(results)
+        );
+    });
+
 
 module.exports = {
     getMinis,
@@ -96,4 +106,5 @@ module.exports = {
     addImage,
     getMini,
     getMinisByGame,
+    PlaceBid
 }

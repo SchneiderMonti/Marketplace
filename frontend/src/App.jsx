@@ -27,8 +27,8 @@ function App() {
                 <Route path="/minis/:id" element={<MiniById />} />
                 <Route path="/minis/sell" element={<MySellList />} />
                 <Route path="/minis" element={<Marketplace />} />
-                <Route path={"/minis/add"} element={<UploadMini />} />
-                <Route path={"/cart"} element={<ShoppingCart />} />
+                <Route path="/minis/add" element={<UploadMini />} />
+                <Route path="/cart" element={<ShoppingCart />} />
             </Routes>
         </Router>
         </UserProvider>

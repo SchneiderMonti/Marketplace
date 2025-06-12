@@ -49,7 +49,7 @@ function Marketplace() {
                             <div className="mini-content">
                                 <h4>{mini.title}</h4>
                                 {mini.isAuction ? (
-                                    <p>Auction currently at {mini.price} $<br />ends in 3 days</p>
+                                    <p>Auction currently at {(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $<br />ends in 3 days</p>
                                 ) : (
                                     <p>Fixed Price: {mini.price} $</p>
                                 )}
@@ -58,7 +58,9 @@ function Marketplace() {
                             {/* Button */}
                             <div className="mini-button">
                                 {mini.isAuction ? (
+                                    <Link to={`/minis/${mini.id}`}>
                                     <button className="auction-btn">Start Bidding</button>
+                                    </Link>
                                 ) : (
                                     <Link to={`/minis/${mini.id}`}>
                                         <button className="fixed-btn">View Details</button>

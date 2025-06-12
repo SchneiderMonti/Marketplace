@@ -138,6 +138,7 @@ export const createMiniature = async (miniData, images) => {
     formData.append('pieces', miniData.pieces);
     formData.append('assembled', miniData.assembled ? 1 : 0);
     formData.append('colored', miniData.colored ? 1 : 0);
+    formData.append('includesCards', miniData.cards ? 1 : 0);
     formData.append('minicondi', miniData.minicondi);
     formData.append('price', miniData.price);
     formData.append('isAuction', miniData.isAuction ? 1 : 0);
@@ -179,3 +180,20 @@ export const updateUser = async (updatedUser) => {
     return await response.json();
 };
 
+export const placeBid = async (miniId, bidAmount) => {
+    const response = await fetch(`${API_BASE}/minis/${miniId}/bid`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ bidAmount })   // <-- this is what backend expects
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Failed to place your bid!');
+    }
+
+    return await response.json();
+};

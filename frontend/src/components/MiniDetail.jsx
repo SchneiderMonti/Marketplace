@@ -1,4 +1,4 @@
-import { getMiniById } from "../services/apiServices.js";
+import { getMiniById, placeBid } from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
@@ -11,6 +11,7 @@ function MiniById() {
     const [error, setError] = useState('');
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
+    const [bidAmount, setBidAmount] = useState('');
     const { id } = useParams();
 
     const fetchMini = async () => {
@@ -22,8 +23,6 @@ function MiniById() {
             setMinis(data);
         } catch (error) {
             setError(error.message);
-            if (error.status === 401 || error.status === 403) {
-            }
         } finally {
             setIsLoading(false);
         }
@@ -31,52 +30,72 @@ function MiniById() {
 
     const addToCart = () => {
         const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-        if (!existingCart) {
-            localStorage.setItem("cart", JSON.stringify(minis[0].id));
-            console.log(localStorage.getItem("cart"));
-            const existingCart = JSON.parse(localStorage.getItem("cart"));
+        if (!existingCart.includes(minis[0].id)) {
+            existingCart.push(minis[0].id);
+            localStorage.setItem("cart", JSON.stringify(existingCart));
             console.log(existingCart);
+        }
+    };
 
+    const handlePlaceBid = async () => {
+        if (!currentUser) {
+            alert("You need to be logged in to place biddings!");
+            navigate("/login");
         } else {
-            if (!existingCart.includes(minis[0].id)) {
-                existingCart.push(minis[0].id);
-                localStorage.setItem("cart", JSON.stringify(existingCart));
-                console.log(existingCart);
+
+            try {
+                await placeBid(minis[0].id, parseFloat(bidAmount));
+                alert("Bid placed successfully!");
+                await fetchMini();  // refresh data after bid
+            } catch (err) {
+                console.error("Bid failed:", err);
+                alert(err.message);
             }
         }
-    }
-
+    };
 
     useEffect(() => {
         if (!loading) {
             void fetchMini();
         }
-    }, [loading, id]); // also rerun if id changes
+    }, [loading, id]);
 
-    if (isLoading || loading) return <div className="loadingDiv">Loading users...</div>
+    if (isLoading || loading) return <div className="loadingDiv">Loading miniature...</div>
 
     if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>
 
     return (
         <div className="UserScreen">
-            {!currentUser ? (
-                <NavBar />
-            ) : (<NavBarLoggedIn />)
-            }
+            {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
             <p>Welcome {currentUser?.username}!</p>
 
             <div className="user-grid">
                 {minis.map(mini => (
                     <div key={mini.id} className="user-card">
                         <div className="userDisplay">
-                            <p className="userName">{mini.id} {mini.minicondi}</p> <br />
-                            <p className="userEmail">{mini.price} {mini.pieces}</p>
+                            <p className="userName">{mini.title} ({mini.minicondi})</p>
+                            <p>Price: {mini.price} € | Pieces: {mini.pieces}</p>
                         </div>
-                       <button onClick={addToCart}> Add to shopping cart!</button>
+
+                        {!mini.isAuction ? (
+                            <button onClick={addToCart}>Add to shopping cart</button>
+                        ) : (
+                            <>
+                                <p>Current bid: {mini.CurrentPrice || mini.price} €</p>
+                                <input
+                                    type="number"
+                                    value={bidAmount}
+                                    onChange={(e) => setBidAmount(e.target.value)}
+                                    placeholder="Enter your bid"
+                                />
+                                <button onClick={handlePlaceBid}>Place Bid</button>
+                            </>
+                        )}
                     </div>
                 ))}
             </div>
         </div>
     );
 }
+
 export default MiniById;

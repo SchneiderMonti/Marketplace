@@ -18,7 +18,7 @@ async function postMinis(req, res, next) {
         const userId = req.user.id;
         const {
             game, title, pieces, assembled, colored,
-            minicondi, price, isAuction, description
+            minicondi, price, isAuction, description, includesCards
         } = req.body;
 
         // 1. Create the miniature post
@@ -33,7 +33,8 @@ async function postMinis(req, res, next) {
             price,
             isAuction,
             image: null, // optional or can be removed
-            description
+            description,
+            includesCards
         });
 
         const miniId = mini.user_id;
@@ -81,9 +82,35 @@ function getMinisByGame(req, res, next) {
         });
 }
 
+async function PlaceBid(req, res) {
+    const id = req.params.id;
+    const bidAmount = parseFloat(req.body.bidAmount);
+
+    try {
+        // 1️⃣ Get current price from DB
+        const existingMini = await miniature.getMini(id); // This should give you the full mini object
+        const currentMini = existingMini[0]; // because you likely return an array
+
+        const currentHighest = currentMini.CurrentPrice || currentMini.price;
+
+        if (bidAmount <= currentHighest) {
+            return res.status(400).json({ message: "Your bid must be higher than the current price!" });
+        }
+
+        // 3️⃣ Update the bid
+        await miniature.PlaceBid(id, bidAmount);
+        res.json({ message: "Bid successfully placed!" });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ message: "Server error" });
+    }
+}
+
 module.exports = {
     postMinis,
     getMinis,
     getMini,
     getMinisByGame,
+    PlaceBid
 }

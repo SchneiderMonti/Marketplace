@@ -15,6 +15,7 @@ function CreateMiniaturePage() {
     const [isAuction, setIsAuction] = useState(false);
     const [description, setDescription] = useState('');
     const [images, setImages] = useState([]);
+    const [cards, setCards] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const { currentUser, loading } = useUser();
@@ -27,7 +28,7 @@ function CreateMiniaturePage() {
 
         try {
             const miniData = {
-                game, title, pieces, assembled, colored, minicondi, price, isAuction, description
+                game, title, pieces, assembled, colored, minicondi, price, isAuction, description, cards
             };
 
             const result = await createMiniature(miniData, images);
@@ -65,6 +66,8 @@ function CreateMiniaturePage() {
                     <input type="checkbox" checked={assembled} onChange={(e) => setAssembled(e.target.checked)} />
                     <p>Colored:</p>
                     <input type="checkbox" checked={colored} onChange={(e) => setColored(e.target.checked)} />
+                    <p>Are Cards included?</p>
+                    <input type="checkbox" checked={cards} onChange={(e) => setCards(e.target.checked)} />
                     <p>Condition:</p>
                     <input type="text" value={minicondi} onChange={(e) => setMinicondi(e.target.value)} />
                     <p>Price:</p>
