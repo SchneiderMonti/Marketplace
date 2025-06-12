@@ -225,13 +225,7 @@ input {
 }
 
 
-.user-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem 1rem;
-  padding-top: 1rem;
-  width: 100%;
-}
+
 
 .user-card {
   background-color: #5a5a5a;
@@ -305,4 +299,172 @@ a {
 a:hover {
   color: #000000;
   text-decoration: none;
+}
+
+/*MARKETPLACE*/
+.UserScreen {
+  height: 100%;
+  background-color: #1A1C1D;
+}
+
+
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 32px;
+  justify-content: center;
+  padding: 32px 128px;
+}
+
+.mini-card.fixed {
+  background: #2B2F31;
+  border-radius: 8px;
+  padding: 0;
+  color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mini-content h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mini-card.auction {
+  background: #476F86;
+  border-radius: 8px;
+  padding: 0;
+  color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mini-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+}
+
+.mini-header {
+  width: 100%;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 12px 12px 0 0;
+  padding: 10px;
+  margin-bottom: 12px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 1px;
+}
+
+.mini-header.auction {
+  background: #476F86;
+  color: #EBEBEB;
+}
+
+.mini-header.fixed {
+  background: #2B2F31;
+  color: #EBEBEB;
+}
+
+.mini-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 80px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0;
+  padding: 16px;
+  background-color: inherit;
+  object-fit: cover;
+}
+
+h4 {
+  padding: 0;
+  margin: 0;
+}
+
+.mini-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mini-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  color: #ccc;
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #555;
+  border-radius: 12px;
+}
+
+.mini-content {
+  padding: 0 24px;
+  text-align: left;
+  margin: 10px 0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.mini-content h4 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.mini-content p {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.mini-button {
+  margin-top: 16px;
+}
+
+.auction-btn, .fixed-btn {
+  width: 100%;
+  padding: 18px;
+  border-radius: 0 0 8px 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 1.4rem;
+  font-family: 'Orbitron', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.auction-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.auction-btn:hover {
+  background: #43A047;
+}
+
+.fixed-btn {
+  background: #4CAF50;
+  color: white;
+}
+
+.fixed-btn:hover {
+  background: #43A047;
 }

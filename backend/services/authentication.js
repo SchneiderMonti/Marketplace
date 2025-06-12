@@ -57,4 +57,3 @@ module.exports = {
     authenticateJWT,
 }
 
-//TODO: Change the JWT to be sent via HEADERS instead of cookies!!!!

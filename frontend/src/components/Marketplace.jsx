@@ -1,74 +1,76 @@
 import { getMinisByGame } from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
-import { useUser } from './UserContext.jsx';
-import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 
 function Marketplace() {
     const [minis, setMinis] = useState([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState('');
-    const { currentUser, loading } = useUser();
-    const navigate = useNavigate();
     const { id } = useParams();
 
-    const fetchMinis = async () => {
-        setIsLoading(true);
-        setError('');
-
-        try {
-            const data = await getMinisByGame(id);
-            setMinis(data);
-        } catch (error) {
-            setError(error.message);
-            if (error.status === 401 || error.status === 403) {
-                navigate('/login');
-            }
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
     useEffect(() => {
-        if (!loading) {
-            void fetchMinis();
+        async function fetchMinis() {
+            try {
+                const data = await getMinisByGame(id);
+                setMinis(data);
+            } catch (err) {
+                console.error(err);
+            }
         }
-    }, [loading, id]); // also rerun if id changes
-
-    if (isLoading || loading) return <div className="loadingDiv">Loading users...</div>
-
-    if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>
+        fetchMinis();
+    }, [id]);
 
     return (
         <div className="UserScreen">
-            {!currentUser ? (
-                <NavBar />
-            ) : (<NavBarLoggedIn />)
-            }
-            <p>Welcome {currentUser?.username}!</p>
+            <NavBar />
 
             <div className="user-grid">
-                {minis.map(mini => (
-                    <Link to={`/minis/${mini.id}`} key={mini.id}>
-                        <div className="user-card">
-                            <div className="userDisplay">
+                {minis.map(mini => {
+                    const firstImage = mini.images && mini.images.length > 0
+                        ? mini.images[0].url
+                        : null;
 
-                                {/* IMAGE */}
-                                {mini.images && mini.images.length > 0 ? (
-                                    <img src={mini.images[0].url} alt={`Miniature ${mini.id}`} className="miniature-preview" />
+                    return (
+                        <div key={mini.id} className={`mini-card ${mini.isAuction ? 'auction' : 'fixed'}`}>
+                            {/* Header */}
+                            <div className={`mini-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
+                                {mini.isAuction ? 'Auction' : 'Fixed Price'}
+                            </div>
+
+                            {/* Image */}
+                            <div className="mini-image">
+                                {firstImage ? (
+                                    <img src={firstImage} alt={mini.title} />
                                 ) : (
-                                    <div className="no-image">No image</div>
+                                    <div className="no-image">No Image</div>
                                 )}
+                            </div>
 
-                                <p className="userName">{mini.id} {mini.minicondi}</p> <br />
-                                <p className="userEmail">{mini.price} {mini.pieces}</p>
+                            {/* Title & Price */}
+                            <div className="mini-content">
+                                <h4>{mini.title}</h4>
+                                {mini.isAuction ? (
+                                    <p>Auction currently at {mini.price} $<br />ends in 3 days</p>
+                                ) : (
+                                    <p>Fixed Price: {mini.price} $</p>
+                                )}
+                            </div>
+
+                            {/* Button */}
+                            <div className="mini-button">
+                                {mini.isAuction ? (
+                                    <button className="auction-btn">Start Bidding</button>
+                                ) : (
+                                    <Link to={`/minis/${mini.id}`}>
+                                        <button className="fixed-btn">View Details</button>
+                                    </Link>
+                                )}
                             </div>
                         </div>
-                    </Link>
-                ))}
+                    )
+                })}
             </div>
         </div>
     );
 }
+
 export default Marketplace;

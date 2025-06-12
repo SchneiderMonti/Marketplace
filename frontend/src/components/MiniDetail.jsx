@@ -29,6 +29,22 @@ function MiniById() {
         }
     };
 
+    const addToCart = () => {
+        const existingCart = JSON.parse(localStorage.getItem("cart"));
+
+        if (!existingCart) {
+            console.log(existingCart);
+            localStorage.setItem("cart", JSON.stringify([minis[0].id]));
+        } else {
+            if (!existingCart.includes(minis[0].id)) {
+                console.log(existingCart);
+                existingCart.push(minis[0].id);
+                localStorage.setItem("cart", JSON.stringify(existingCart));
+            }
+        }
+    }
+
+
     useEffect(() => {
         if (!loading) {
             void fetchMini();
@@ -54,9 +70,7 @@ function MiniById() {
                             <p className="userName">{mini.id} {mini.minicondi}</p> <br />
                             <p className="userEmail">{mini.price} {mini.pieces}</p>
                         </div>
-                        <Link to={`/users/${mini.id}`}>
-                            <button>Look at details</button>
-                        </Link>
+                       <button onClick={addToCart}> Add to shopping cart!</button>
                     </div>
                 ))}
             </div>
