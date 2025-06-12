@@ -10,6 +10,7 @@ import MiniById from "./components/MiniDetail.jsx";
 import MySellList from "./components/MySellList.jsx";
 import UpdateUser from "./components/UpdateUser.jsx";
 import Logout from "./components/Logout.jsx";
+import ShoppingCart from "./components/ShoppingCart.jsx";
 
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
                 <Route path="/minis/sell" element={<MySellList />} />
                 <Route path="/minis" element={<Marketplace />} />
                 <Route path={"/minis/add"} element={<UploadMini />} />
+                <Route path={"/cart"} element={<ShoppingCart />} />
             </Routes>
         </Router>
         </UserProvider>

@@ -30,16 +30,18 @@ function MiniById() {
     };
 
     const addToCart = () => {
-        const existingCart = JSON.parse(localStorage.getItem("cart"));
-
+        const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
         if (!existingCart) {
+            localStorage.setItem("cart", JSON.stringify(minis[0].id));
+            console.log(localStorage.getItem("cart"));
+            const existingCart = JSON.parse(localStorage.getItem("cart"));
             console.log(existingCart);
-            localStorage.setItem("cart", JSON.stringify([minis[0].id]));
+
         } else {
             if (!existingCart.includes(minis[0].id)) {
-                console.log(existingCart);
                 existingCart.push(minis[0].id);
                 localStorage.setItem("cart", JSON.stringify(existingCart));
+                console.log(existingCart);
             }
         }
     }
