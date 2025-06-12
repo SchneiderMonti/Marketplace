@@ -2,10 +2,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { getMiniById } from "../services/apiServices.js";
 import { useEffect, useState } from "react";
 import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
+import NavBar from "./NavBar.jsx";
 import { useUser } from "./UserContext.jsx";
 
 function ShoppingCart() {
     const [minis, setMinis] = useState([]);
+    const { currentUser, loading } = useUser();
 
     const display = async () => {
         const cart = localStorage.getItem('cart');
@@ -30,7 +32,7 @@ function ShoppingCart() {
 
     return (
         <div>
-            <NavBarLoggedIn />
+            {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
             <h1>Your Shopping Cart</h1>
             {minis.length === 0 ? (
                 <p>Your cart is empty.</p>

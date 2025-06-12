@@ -2,10 +2,15 @@ import { getMinisByGame } from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
+import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
+import { useUser } from './UserContext.jsx';
+
 
 function Marketplace() {
     const [minis, setMinis] = useState([]);
     const { id } = useParams();
+    const { currentUser } = useUser();
+
 
     useEffect(() => {
         async function fetchMinis() {
@@ -21,7 +26,10 @@ function Marketplace() {
 
     return (
         <div className="UserScreen">
-            <NavBar />
+            {!currentUser ? (
+                <NavBar />
+            ) : (<NavBarLoggedIn />)
+            }
 
             <div className="user-grid">
                 {minis.map(mini => {
@@ -49,7 +57,7 @@ function Marketplace() {
                             <div className="mini-content">
                                 <h4>{mini.title}</h4>
                                 {mini.isAuction ? (
-                                    <p>Auction currently at {(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $<br />ends in 3 days</p>
+                                    <p>Auction currently at {(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $</p>
                                 ) : (
                                     <p>Fixed Price: {mini.price} $</p>
                                 )}

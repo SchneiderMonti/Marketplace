@@ -1,20 +1,39 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { logout } from '../services/apiServices.js';
+import { useState, useEffect, useRef } from 'react';
+import profile from "../assets/icons/profile.svg"
 
 export default function NavBar() {
     const location = useLocation();
     const navigate = useNavigate();
-
-
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const dropdownRef = useRef(null);
 
     const navItems = [
         { label: 'Marketplace', path: '/' },
-        { label: 'Discussions', path: '/' },
-        { label: 'Profile', path: '/minis/sell' },
-        { label: 'Logout', path: '/logout' },
+        { label: 'Discussions', path: '/Form' }
     ];
 
-    const showHighlight = location.pathname !== '/';
+    const profileItems = [
+        { label: 'My Profile', path: '/minis/sell' },
+        { label: 'Shopping Cart', path: '/cart' },
+        { label: 'Logout', path: '/logout' }
+    ];
+
+    const toggleDropdown = () => {
+        setIsDropdownOpen(prev => !prev);
+    };
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setIsDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
 
     return (
         <div className="NavBar">
@@ -22,21 +41,35 @@ export default function NavBar() {
                 <div className="NavLogo">
                     <Link to="/">HiveBazaar</Link>
                 </div>
+
                 <div className="NavButtons">
-                    {navItems.map(({ label, path, action }) => (
+                    {navItems.map(({ label, path }) => (
                         <div
                             key={label}
-                            className={`NavButtonWrapper ${
-                                showHighlight && location.pathname === path ? 'active' : ''
-                            }`}
+                            className={`NavButtonWrapper ${location.pathname === path ? 'active' : ''}`}
                         >
-                            {action ? (
-                                <button className="NavButton" onClick={() => action()}>{label}</button>
-                            ) : (
-                                <Link to={path} className="NavButton">{label}</Link>
-                            )}
+                            <Link to={path} className="NavButton">{label}</Link>
                         </div>
                     ))}
+
+                    {/* Dropdown Profile */}
+                    <div className={`ProfileButtonWrapper ${profileItems.some(item => item.path === location.pathname) ? 'active' : ''}`} ref={dropdownRef}>
+                        <button className="NavButton" onClick={toggleDropdown}>
+                            <div>
+                                <img className="profileIcon" src={profile} alt="Profile Icon" />
+                            </div>
+                        </button>
+
+                        {isDropdownOpen && (
+                            <div className="DropdownMenu">
+                                {profileItems.map(({ label, path }) => (
+                                    <Link key={label} to={path} className={`DropdownItem ${location.pathname === path ? 'active' : ''}`}>
+                                        {label}
+                                    </Link>
+                                ))}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </div>

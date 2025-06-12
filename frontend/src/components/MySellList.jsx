@@ -1,7 +1,7 @@
 import {getMyMinis} from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import NavBar from "./NavBar.jsx";
+import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
 
 function MySellList() {
@@ -40,7 +40,7 @@ function MySellList() {
 
     return (
         <div className="UserScreen">
-            <NavBar />
+            <NavBarLoggedIn />
             <p>{currentUser?.username}'s Profile!</p>
 
             <div className="user-grid">
