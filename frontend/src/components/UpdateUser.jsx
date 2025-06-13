@@ -16,7 +16,7 @@ function UpdateUser() {
     const {setCurrentUser, currentUser} = useUser();
     const navigate = useNavigate();
 
-    const handleCreateUser = async (e) => {
+    const handleUpdateUser = async (e) => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
@@ -58,7 +58,7 @@ function UpdateUser() {
         <div className="UserScreen">
             <NavBarLoggedIn/>
             <h3>
-                {currentUser.username}' Profile!
+                {!currentUser ? "Loading..." : `${currentUser.username}'s Profile!`}
             </h3>
 
             <div className="profile-page-container">
@@ -81,7 +81,7 @@ function UpdateUser() {
 
                 {/* Main Content */}
                 <div className="UpdateUser">
-                    <form onSubmit={handleCreateUser} className="register-edit-form">
+                    <form onSubmit={handleUpdateUser} className="register-edit-form">
 
                         <label>First Name:</label>
                         <input

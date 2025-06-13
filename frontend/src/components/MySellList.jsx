@@ -54,7 +54,7 @@ function MySellList() {
         <div className="UserScreen">
             <NavBarLoggedIn />
             <h3 >
-                {currentUser.username}' Profile!
+                {currentUser.username}'s Profile!
             </h3>
 
             <div className="profile-page-container">
@@ -79,6 +79,7 @@ function MySellList() {
                     {minis.map(mini => (
 
                         <div key={mini.id} className="sold-item-card">
+                            <Link to={`/minis/${mini.id}`}>
 
                             <div className={`sold-item-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
                                 {mini.isAuction ? 'Auction' : 'Fixed Price'}
@@ -112,6 +113,7 @@ function MySellList() {
                                 <button className="cta-red">DELETE</button>
                                 <button className="cta-blue" >EDIT</button>
                             </div>
+                            </Link>
                         </div>
                     ))}
                 </div>

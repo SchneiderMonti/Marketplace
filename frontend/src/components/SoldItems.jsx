@@ -41,7 +41,7 @@ function SoldItems() {
         <div className="UserScreen">
             <NavBarLoggedIn />
             <h3>
-                {currentUser.username}' Profile!
+                {currentUser.username}'s Profile!
             </h3>
 
             <div className="profile-page-container">
