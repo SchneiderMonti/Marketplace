@@ -66,13 +66,13 @@ function UpdateUser() {
                 {/* Sidebar */}
                 <div className="profile-sidebar">
                     <Link to='/minis/sell'>
-                        <p>Your List</p>
+                        <p>Your Miniatures</p>
                     </Link>
                     <Link to="/minis/sold">
-                        <p>Items Sold</p>
+                        <p>Incoming Requests</p>
                     </Link>
                     <Link to="/minis/purchases">
-                        <p>Items Bought</p>
+                        <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
                         <p>Profile Settings</p>

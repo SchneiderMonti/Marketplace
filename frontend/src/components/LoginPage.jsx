@@ -3,6 +3,7 @@ import {Link, Navigate, useNavigate} from 'react-router-dom'
 import {getCurrentUser, login} from '../services/apiServices.js'
 import NavBar from './NavBar'
 import {useUser} from "./UserContext.jsx";
+import {toast} from "react-toastify";
 
 function LoginPage () {
     const [email, setEmail] = useState('admin@admin.com')
@@ -27,10 +28,10 @@ function LoginPage () {
             console.log(data.user);
             const user = await getCurrentUser();
             setCurrentUser(user)
-            console.log(user)
-            navigate('/')
+            toast.success('Login successful')
+            navigate(-1)
         } catch (error) {
-            setError(error.message);
+            toast.error(error.message || "Login failed");
             console.error('Login error:', error.message);
         } finally {
             setIsLoading(false);

@@ -11,7 +11,7 @@ export const login = async (email, password) => {
         headers: {
             'Content-Type': 'application/json',
         },
-        credentials: 'include', // ✅ this is crucial!
+        credentials: 'include',
         body: JSON.stringify({ email, password }),
     });
 
@@ -237,6 +237,45 @@ export const purchases = async (cartItems) => {
 
 export const soldItems = async (cartItems) => {
     const response = await fetch(`${API_BASE}/minis/sold`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
+
+    return await response.json();
+};
+
+
+export const sendRequest = async (miniId, requestText) => {
+    const response = await fetch(`${API_BASE}/minis/${miniId}/request`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ requestText })   // <-- pass requestText instead of bidAmount
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Failed to send your request!');
+    }
+
+    return await response.json();
+};
+
+export const getRequest = async (cartItems) => {
+    const response = await fetch(`${API_BASE}/minis/request`, {
         method: 'GET',
         credentials: 'include'
     });

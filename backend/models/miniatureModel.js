@@ -112,11 +112,14 @@ const getMinisByGame = (gameId) =>
 const PlaceBid = (id, newPrice) =>
     new Promise((resolve, reject) => {
         db.query(
-            "UPDATE miniatures SET CurrentPrice = ? WHERE id = ?",
+            "UPDATE miniatures SET currentPrice = ? WHERE id = ?",
             [newPrice, id],
             (err, results) => err ? reject(err) : resolve(results)
         );
     });
+
+
+
 
 const markMinisAsBought = async (ids) => {
     return new Promise((resolve, reject) => {

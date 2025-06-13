@@ -57,7 +57,7 @@ function Marketplace() {
                             <div className="mini-content">
                                 <h4>{mini.title}</h4>
                                 {mini.isAuction ? (
-                                    <p>Auction currently at {(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $</p>
+                                    <p>Auction currently at {(mini.currentPrice && mini.currentPrice !== 0) ? mini.currentPrice : mini.price} $</p>
                                 ) : (
                                     <p>Fixed Price: {mini.price} $</p>
                                 )}

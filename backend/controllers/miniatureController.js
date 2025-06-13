@@ -91,7 +91,7 @@ async function PlaceBid(req, res) {
         const existingMini = await miniature.getMini(id); // This should give you the full mini object
         const currentMini = existingMini[0]; // because you likely return an array
 
-        const currentHighest = currentMini.CurrentPrice || currentMini.price;
+        const currentHighest = currentMini.currentPrice || currentMini.price;
 
         if (bidAmount <= currentHighest) {
             return res.status(400).json({ message: "Your bid must be higher than the current price!" });
@@ -107,10 +107,12 @@ async function PlaceBid(req, res) {
     }
 }
 
+
+
 module.exports = {
     postMinis,
     getMinis,
     getMini,
     getMinisByGame,
-    PlaceBid
+    PlaceBid,
 }

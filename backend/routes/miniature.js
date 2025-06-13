@@ -21,10 +21,15 @@ router.get('/purchases', auth.authenticateJWT, purchase.getPurchasedMinis);
 
 router.get('/sold', auth.authenticateJWT, purchase.getSoldMinis);
 
+router.get('/request', auth.authenticateJWT, purchase.getRequest);
+
 
 router.get('/:id', ctrl.getMini)
 
 router.post('/:id/bid', auth.authenticateJWT, ctrl.PlaceBid);
+
+router.post('/:id/request', auth.authenticateJWT, purchase.SendRequest);
+
 
 router.use(auth.authenticateJWT);
 

@@ -1,9 +1,10 @@
-import { getMiniById, placeBid } from "../services/apiServices.js";
+import {getMiniById, placeBid, sendRequest} from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
 import { useUser } from './UserContext.jsx';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
+import {toast} from "react-toastify";
 
 function MiniById() {
     const [minis, setMinis] = useState([]);
@@ -12,6 +13,7 @@ function MiniById() {
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
     const [bidAmount, setBidAmount] = useState('');
+    const [request, setRequest] = useState('');
     const { id } = useParams();
 
     const fetchMini = async () => {
@@ -45,10 +47,30 @@ function MiniById() {
 
             try {
                 await placeBid(minis[0].id, parseFloat(bidAmount));
-                alert("Bid placed successfully!");
+                toast.success('Bid placed successfully');
                 await fetchMini();  // refresh data after bid
             } catch (err) {
                 console.error("Bid failed:", err);
+                alert(err.message);
+            }
+        }
+    };
+
+    const handleSendRequest = async () => {
+        if (!currentUser) {
+            toast.error("You need to be logged in to send a request!");
+            navigate("/login");
+            if (!request) {
+                toast.error("Please enter some text!");
+            }
+        } else {
+            try {
+                await sendRequest(minis[0].id, request);  // ✅ send requestText instead of bidAmount
+                await fetchMini();  // optional: refresh data if needed
+                toast.success('Request was sent!');
+                navigate(-1)
+            } catch (err) {
+                toast.error("Request failed:", err);
                 alert(err.message);
             }
         }
@@ -78,10 +100,18 @@ function MiniById() {
                         </div>
 
                         {!mini.isAuction ? (
-                            <button onClick={addToCart}>Add to shopping cart</button>
+                            <>
+                                <input
+                                    type="text"
+                                    value={request}
+                                    onChange={(e) => setRequest(e.target.value)}
+                                    placeholder="Enter your request message!"
+                                />
+                                <button onClick={handleSendRequest}>Place Bid</button>
+                            </>
                         ) : (
                             <>
-                                <p>Current bid: {mini.CurrentPrice || mini.price} €</p>
+                                <p>Current bid: {mini.currentPrice || mini.price} €</p>
                                 <input
                                     type="number"
                                     value={bidAmount}

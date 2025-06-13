@@ -13,6 +13,10 @@ import Logout from "./components/Logout.jsx";
 import ShoppingCart from "./components/ShoppingCart.jsx";
 import Purchases from "./components/Purchases.jsx";
 import SoldItems from "./components/SoldItems.jsx";
+import Requests from "./components/Requests.jsx";
+
+import { ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 
 function App() {
@@ -27,6 +31,7 @@ function App() {
                 <Route path="/users/update" element={<UpdateUser />} />
                 <Route path="/minis/game/:id" element={<Marketplace />} />
                 <Route path="/minis/:id" element={<MiniById />} />
+                <Route path="/minis/request" element={<Requests />} />
                 <Route path="/minis/sell" element={<MySellList />} />
                 <Route path="/minis/purchases" element={<Purchases />} />
                 <Route path="/minis/sold" element={<SoldItems />} />
@@ -34,6 +39,7 @@ function App() {
                 <Route path="/minis/add" element={<UploadMini />} />
                 <Route path="/cart" element={<ShoppingCart />} />
             </Routes>
+            <ToastContainer position="top-right" autoClose={2000} />
         </Router>
         </UserProvider>
             )

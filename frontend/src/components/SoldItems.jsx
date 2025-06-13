@@ -49,13 +49,13 @@ function SoldItems() {
                 {/* Sidebar */}
                 <div className="profile-sidebar">
                     <Link to='/minis/sell'>
-                        <p>Your List</p>
+                        <p>Your Miniatures</p>
                     </Link>
-                    <Link to="/minis/sold">
-                        <p>Items Sold</p>
+                    <Link to="/minis/request">
+                        <p>Incoming Requests</p>
                     </Link>
                     <Link to="/minis/purchases">
-                        <p>Items Bought</p>
+                        <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
                         <p>Profile Settings</p>
@@ -85,7 +85,7 @@ function SoldItems() {
                                     <h4>{mini.title}</h4>
                                     <p>
                                         {mini.isAuction
-                                            ? `Auction currently at ${(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $ (ends in 2 days)`
+                                            ? `Auction currently at ${(mini.currentPrice && mini.currentPrice !== 0) ? mini.currentPrice : mini.price} $ (ends in 2 days)`
                                             : `Fixed Price: ${mini.price} $`}
                                     </p>
 
@@ -94,12 +94,17 @@ function SoldItems() {
                                         <p>Condition: {mini.minicondi}</p>
                                         {/* You can add more details later */}
                                     </div>
+                                    <div className="sold-item-buyer">
+                                        <p>Get in contact with the "{mini.buyerUsername}" to get specific!</p>
+                                        <p>His email address: {mini.buyerEmail}</p>
+                                    </div>
                                 </div>
                             </div>
 
                             <div className="sold-item-actions">
-                                <button className="cta-red">DELETE</button>
-                                <button className="cta-blue">EDIT</button>
+                                <Link to={`/minis/${mini.id}`}>
+                                    <button className="cta-blue">Look at details</button>
+                                </Link>
                             </div>
 
                         </div>

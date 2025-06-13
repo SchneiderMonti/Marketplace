@@ -15,7 +15,6 @@ export default function NavBar() {
 
     const profileItems = [
         { label: 'My Profile', path: '/minis/sell' },
-        { label: 'Shopping Cart', path: '/cart' },
         { label: 'Logout', path: '/logout' }
     ];
 
