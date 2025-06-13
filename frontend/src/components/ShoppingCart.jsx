@@ -33,7 +33,10 @@ function ShoppingCart() {
     const handlePurchase = async () => {
         try {
             const cart = JSON.parse(localStorage.getItem("cart"));
+
+            // Send cart to backend
             await purchaseCart(cart);
+
             localStorage.removeItem("cart");
             alert("Purchase successful!");
         } catch (err) {

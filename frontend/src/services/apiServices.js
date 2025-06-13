@@ -199,7 +199,7 @@ export const placeBid = async (miniId, bidAmount) => {
 };
 
 export const purchaseCart = async (cartItems) => {
-    const response = await fetch(`${API_BASE}/minis/purchase`, {
+    const response = await fetch(`${API_BASE}/minis/buy`, {
         method: 'POST',
         credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
@@ -208,7 +208,28 @@ export const purchaseCart = async (cartItems) => {
 
     if (!response.ok) {
         const data = await response.json();
-        throw new Error(data.message || 'Purchase failed!');
+        throw new Error(data.message || 'Failed to complete purchase.');
     }
+
+    return await response.json();
+};
+
+export const purchases = async (cartItems) => {
+    const response = await fetch(`${API_BASE}/minis/purchases`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
+
     return await response.json();
 };

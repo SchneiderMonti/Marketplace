@@ -8,18 +8,29 @@ async function processPurchase(req, res, next) {
         const userId = req.user.id;
         const cartItems = req.body.cartItems;  // Array of ids from frontend
 
-        // 1️⃣ Mark miniatures as bought
-        await miniature.markMinisAsBought(cartItems);
-
-        // 2️⃣ Log purchase in purchases table
-        await purchaseModel.createPurchase(userId, cartItems);
+        for (const itemId of cartItems) {
+            await miniature.markMinisAsBought(itemId);   // set isBought=true for each
+            await purchaseModel.createPurchase(userId, itemId);  // store purchase per item
+        }
 
         res.json({ message: "Purchase completed successfully!" });
     } catch (err) {
+        console.error(err);
         res.status(500).json({ message: "Purchase failed", error: err.message });
     }
 }
 
+function getPurchasedMinis(req, res, next) {
+        const userId = req.user.id;
+
+        purchaseModel.getPurchasedMinisByUser(userId)
+        .then((minis) => {res.json(minis)})
+        .catch((err) => {
+            res.status(500).json({ message: "Purchase failed", error: err.message });
+        })
+}
+
 module.exports = {
     processPurchase,
+    getPurchasedMinis
 }

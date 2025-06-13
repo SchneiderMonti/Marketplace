@@ -15,7 +15,9 @@ router.get('/game/:id', lim.validateGameId, ctrl.getMinisByGame)
 
 router.get('/sell', auth.authenticateJWT , ctrl.getMinis)
 
-router.post('/purchase', auth.authenticateJWT, purchase.processPurchase)
+router.post('/buy', auth.authenticateJWT, purchase.processPurchase)
+
+router.get('/purchases', auth.authenticateJWT, purchase.getPurchasedMinis);
 
 
 router.get('/:id', ctrl.getMini)
