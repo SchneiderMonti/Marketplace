@@ -19,6 +19,8 @@ router.post('/buy', auth.authenticateJWT, purchase.processPurchase)
 
 router.get('/purchases', auth.authenticateJWT, purchase.getPurchasedMinis);
 
+router.get('/sold', auth.authenticateJWT, purchase.getSoldMinis);
+
 
 router.get('/:id', ctrl.getMini)
 

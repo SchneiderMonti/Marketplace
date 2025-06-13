@@ -48,7 +48,18 @@ const getPurchasedMinisByUser = (userId) =>
         });
     });
 
+const getSoldMinisByUser = async (userId) => {
+    return new Promise((resolve, reject) => {
+        const sql = `SELECT * FROM miniatures WHERE userId = ? AND isBought = 1`;
+        db.query(sql, [userId], (err, results) => {
+            if (err) return reject(err);
+            resolve(results);
+        });
+    });
+};
+
 module.exports = {
     createPurchase,
     getPurchasedMinisByUser,
+    getSoldMinisByUser,
 }

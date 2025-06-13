@@ -1,6 +1,6 @@
 import { getMiniById, placeBid } from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
 import { useUser } from './UserContext.jsx';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";

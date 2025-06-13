@@ -26,11 +26,22 @@ function getPurchasedMinis(req, res, next) {
         purchaseModel.getPurchasedMinisByUser(userId)
         .then((minis) => {res.json(minis)})
         .catch((err) => {
-            res.status(500).json({ message: "Purchase failed", error: err.message });
+            res.status(500).json({ message: "Could not load Purchases", error: err.message });
+        })
+}
+
+function getSoldMinis(req, res, next) {
+    const userId = req.user.id;
+
+    purchaseModel.getSoldMinisByUser(userId)
+        .then((minis) => {res.json(minis)})
+        .catch((err) => {
+            res.status(500).json({ message: "Could not load Sold Items", error: err.message });
         })
 }
 
 module.exports = {
     processPurchase,
-    getPurchasedMinis
+    getPurchasedMinis,
+    getSoldMinis,
 }
