@@ -41,20 +41,72 @@ function MySellList() {
     return (
         <div className="UserScreen">
             <NavBarLoggedIn />
-            <p>Bought Items:</p>
+            <h3>
+                {currentUser.username}' Profile!
+            </h3>
 
-            <div className="user-grid">
-                {minis.map(mini => (
-                    <div key={mini.id} className="user-card">
-                        <div className="userDisplay">
-                            <p className="userName">{mini.id} {mini.minicondi}</p> <br />
-                            <p className="userEmail">{mini.price} {mini.pieces}</p>
+            <div className="profile-page-container">
+
+                {/* Sidebar */}
+                <div className="profile-sidebar">
+                    <Link to='/minis/sell'>
+                        <p>Your List</p>
+                    </Link>
+                    <Link to="/minis/sold">
+                        <p>Items Sold</p>
+                    </Link>
+                    <Link to="/minis/purchases">
+                        <p>Items Bought</p>
+                    </Link>
+                    <Link to="/users/update">
+                        <p>Profile Settings</p>
+                    </Link>
+                </div>
+
+                {/* Main Content */}
+                <div className="sold-items-grid">
+                    {minis.map(mini => (
+
+                        <div key={mini.id} className="sold-item-card">
+
+                            <div className={`sold-item-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
+                                {mini.isAuction ? 'Auction' : 'Fixed Price'}
+                            </div>
+
+                            <div className="sold-item-info">
+                                <div className="sold-item-image">
+                                    {mini.images && mini.images.length > 0 ? (
+                                        <img src={mini.images[0].url} alt={mini.title} />
+                                    ) : (
+                                        <div>No Image</div>
+                                    )}
+                                </div>
+
+                                <div className="sold-item-content">
+                                    <h4>{mini.title}</h4>
+                                    <p>
+                                        {mini.isAuction
+                                            ? `Auction currently at ${(mini.CurrentPrice && mini.CurrentPrice !== 0) ? mini.CurrentPrice : mini.price} $`
+                                            : `Fixed Price: ${mini.price} $`}
+                                    </p>
+
+                                    <div className="sold-item-details">
+                                        <p>Pieces: {mini.pieces}</p>
+                                        <p>Condition: {mini.minicondi}</p>
+                                        <p>Assembled: {mini.assembled ? 'Yes' : 'No'} / Colored: {mini.colored ? 'Yes' : 'No'}</p>
+                                        <p>Game: {mini.game}</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="sold-item-actions">
+                                <Link to={`/users/${mini.id}`}>
+                                    <button className="cta-blue">Look at details</button>
+                                </Link>
+                            </div>
                         </div>
-                        <Link to={`/users/${mini.id}`}>
-                            <button>Look at details</button>
-                        </Link>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
         </div>
     );

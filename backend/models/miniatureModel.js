@@ -3,11 +3,30 @@ const db = require("../services/database").config;
 
 const getMinis = (userId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE userId = ?",[userId], (err, results) =>
-            err ? reject(err) : resolve(results),
-        );
-    });
+        db.query("SELECT * FROM miniatures WHERE userId = ?", [userId], async (err, miniatures) => {
+            if (err) return reject(err);
 
+            const promises = miniatures.map(mini => {
+                return new Promise((res, rej) => {
+                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                        if (err2) return rej(err2);
+                        const publicImages = images.map(img => ({
+                            ...img,
+                            url: `http://localhost:3000/${img.path}`
+                        }));
+                        res({ ...mini, images: publicImages });
+                    });
+                });
+            });
+
+            try {
+                const minisWithImages = await Promise.all(promises);
+                resolve({ minis: minisWithImages });
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
 
 // First we define what values are to be expected within this query
 
