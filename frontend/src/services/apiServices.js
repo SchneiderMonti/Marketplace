@@ -197,3 +197,18 @@ export const placeBid = async (miniId, bidAmount) => {
 
     return await response.json();
 };
+
+export const purchaseCart = async (cartItems) => {
+    const response = await fetch(`${API_BASE}/minis/purchase`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cartItems })
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Purchase failed!');
+    }
+    return await response.json();
+};

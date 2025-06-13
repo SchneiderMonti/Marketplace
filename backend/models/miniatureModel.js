@@ -62,7 +62,7 @@ const getMini = (id) =>
 
 const getMinisByGame = (gameId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE game = ?", [gameId], async (err, miniatures) => {
+        db.query("SELECT * FROM miniatures WHERE game = ? AND isBought = 0", [gameId], async (err, miniatures) => {
             if (err) return reject(err);
 
             const promises = miniatures.map(mini => {
@@ -99,6 +99,16 @@ const PlaceBid = (id, newPrice) =>
         );
     });
 
+const markMinisAsBought = async (ids) => {
+    return new Promise((resolve, reject) => {
+        const sql = `UPDATE miniatures SET isBought = 1 WHERE id IN (?)`;
+        db.query(sql, [ids], (err, result) => {
+            if (err) return reject(err);
+            resolve(result);
+        });
+    });
+};
+
 
 module.exports = {
     getMinis,
@@ -106,5 +116,6 @@ module.exports = {
     addImage,
     getMini,
     getMinisByGame,
-    PlaceBid
+    PlaceBid,
+    markMinisAsBought,
 }

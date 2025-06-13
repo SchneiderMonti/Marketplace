@@ -465,6 +465,7 @@ h4 {
   font-size: 1.5rem;
   display: flex;
   flex-direction: column;
+  z-index: 99;
   background-color: #476F86;
 
 }

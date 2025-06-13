@@ -1,5 +1,5 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { getMiniById } from "../services/apiServices.js";
+import { Link } from 'react-router-dom';
+import { getMiniById, purchaseCart } from "../services/apiServices.js";
 import { useEffect, useState } from "react";
 import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
 import NavBar from "./NavBar.jsx";
@@ -30,6 +30,18 @@ function ShoppingCart() {
         void display();
     }, []);
 
+    const handlePurchase = async () => {
+        try {
+            const cart = JSON.parse(localStorage.getItem("cart"));
+            await purchaseCart(cart);
+            localStorage.removeItem("cart");
+            alert("Purchase successful!");
+        } catch (err) {
+            console.error(err);
+            alert("Purchase failed.");
+        }
+    }
+
     return (
         <div>
             {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
@@ -45,10 +57,12 @@ function ShoppingCart() {
                             <Link to={`/minis/${mini.id}`}>
                                 <button>View Details</button>
                             </Link>
+
                         </div>
                     ))}
                 </div>
             )}
+                <button onClick={handlePurchase}>Buy</button>
         </div>
     );
 }

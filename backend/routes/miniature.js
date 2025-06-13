@@ -4,6 +4,7 @@ const ctrl = require("../controllers/miniatureController");
 const auth = require("../services/authentication");
 const upload = require('../services/uploadConfig');
 const lim = require("../services/RoutingLimitation");
+const purchase = require("../controllers/purchaseController");
 
 
 
@@ -13,6 +14,9 @@ const lim = require("../services/RoutingLimitation");
 router.get('/game/:id', lim.validateGameId, ctrl.getMinisByGame)
 
 router.get('/sell', auth.authenticateJWT , ctrl.getMinis)
+
+router.post('/purchase', auth.authenticateJWT, purchase.processPurchase)
+
 
 router.get('/:id', ctrl.getMini)
 
