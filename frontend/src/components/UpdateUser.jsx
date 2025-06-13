@@ -1,7 +1,7 @@
 import {Link, useNavigate } from 'react-router-dom'
 import {getCurrentUser, updateUser} from "../services/apiServices.js";
 import {useState} from "react";
-import NavBar from "../components/NavBar";
+import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
 import {useUser} from "./UserContext.jsx";
 
 
@@ -13,7 +13,7 @@ function UpdateUser() {
     const [newUserPassword, setNewUserPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const { setCurrentUser } = useUser();
+    const {setCurrentUser, currentUser} = useUser();
     const navigate = useNavigate();
 
     const handleCreateUser = async (e) => {
@@ -47,52 +47,89 @@ function UpdateUser() {
 
     if (isLoading) return <div className="loadingDiv">Loading users...</div>
 
-    if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}
-        <Link to={`/`}><button>Go back to Users!</button></Link>
+    if (error) return <div className="errorDiv" style={{color: 'red'}}>{error}
+        <Link to={`/`}>
+            <button>Go back to Users!</button>
+        </Link>
     </div>
 
 
     return (
-        <div className="Screen">
-            <NavBar />
-            <div className="register">
-                <form onSubmit={handleCreateUser} className="register-edit-form">
-                    <p>First Name:</p>
-                    <input
-                        type="text"
-                        value={newUserName}
-                        onChange={(e) => setNewUserName(e.target.value)}
-                        required
-                    /> <p>Last Surname:</p>
-                    <input
-                        type="text"
-                        value={newUserSurname}
-                        onChange={(e) => setNewUserSurname(e.target.value)}
-                        required
-                    /> <p>Username:</p>
-                    <input
-                        type="text"
-                        value={newUserHandle}
-                        onChange={(e) => setNewUserHandle(e.target.value)}
-                        required
-                    /> <p>Email:</p>
-                    <input
-                        type="text"
-                        value={newUserEmail}
-                        onChange={(e) => setNewUserEmail(e.target.value)}
-                    /> <p>Password:</p>
-                    <input
-                        type="password"
-                        value={newUserPassword}
-                        onChange={(e) => setNewUserPassword(e.target.value)}
-                    /> <br />
-                    <div className="Nav">
-                        <button type="submit">Register</button>
-                        <Link to={`/`}> <button className="Logout"> Cancel</button> </Link>
-                    </div>
-                </form>
+        <div className="UserScreen">
+            <NavBarLoggedIn/>
+            <h3>
+                {currentUser.username}' Profile!
+            </h3>
+
+            <div className="profile-page-container">
+
+                {/* Sidebar */}
+                <div className="profile-sidebar">
+                    <Link to='/minis/sell'>
+                        <p>Your List</p>
+                    </Link>
+                    <Link to="/minis/sold">
+                        <p>Items Sold</p>
+                    </Link>
+                    <Link to="/minis/purchases">
+                        <p>Items Bought</p>
+                    </Link>
+                    <Link to="/users/update">
+                        <p>Profile Settings</p>
+                    </Link>
+                </div>
+
+                {/* Main Content */}
+                <div className="UpdateUser">
+                    <form onSubmit={handleCreateUser} className="register-edit-form">
+
+                        <label>First Name:</label>
+                        <input
+                            type="text"
+                            value={newUserName}
+                            onChange={(e) => setNewUserName(e.target.value)}
+                            required
+                        />
+
+                        <label>Last Surname:</label>
+                        <input
+                            type="text"
+                            value={newUserSurname}
+                            onChange={(e) => setNewUserSurname(e.target.value)}
+                            required
+                        />
+
+                        <label>Username:</label>
+                        <input
+                            type="text"
+                            value={newUserHandle}
+                            onChange={(e) => setNewUserHandle(e.target.value)}
+                            required
+                        />
+
+                        <label>Email:</label>
+                        <input
+                            type="text"
+                            value={newUserEmail}
+                            onChange={(e) => setNewUserEmail(e.target.value)}
+                        />
+
+                        <label>Password:</label>
+                        <input
+                            type="password"
+                            value={newUserPassword}
+                            onChange={(e) => setNewUserPassword(e.target.value)}
+                        />
+
+                        <div className="UpdateUserButton">
+                            <button type="submit" className="cta-blue">Save changes</button>
+                        </div>
+
+                    </form>
+                </div>
+
             </div>
         </div>
-    )
+    );
 }
 export default UpdateUser;

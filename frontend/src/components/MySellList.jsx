@@ -34,6 +34,19 @@ function MySellList() {
         }
     }, [loading]);
 
+    const getGameName = (game) => {
+        switch (game) {
+            case 0:
+                return "Warhammer 40K";
+            case 1:
+                return "Warhammer Age of Sigmar";
+            case 2:
+                return "Warhammer The Old Worlds";
+            default:
+                return "Unknown Game";
+        }
+    };
+
     if (isLoading || loading) return <div className="loadingDiv">Loading items...</div>
     if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>
 
@@ -90,7 +103,7 @@ function MySellList() {
                                     <p>Pieces: {mini.pieces}</p>
                                     <p>Condition: {mini.minicondi}</p>
                                     <p>Assembled: {mini.assembled ? 'Yes' : 'No'} / Colored: {mini.colored ? 'Yes' : 'No'}</p>
-                                    <p>Game: {mini.game}</p>
+                                    <p>Game: {getGameName(mini.game)}</p>
                                 </div>
                             </div>
                             </div>

@@ -76,8 +76,8 @@ function LoginPage () {
                     />
                 <br />
                 <div className="Nav">
-                    <button type="submit">Log in</button>
-                    <Link to={`/`}><button className="Logout">Cancel</button></Link>
+                    <button type="submit" className="cta-blue">Log in</button>
+                    <Link to={`/`}><button className="cta-red">Cancel</button></Link>
                 </div>
             </form>
         </div>

@@ -84,8 +84,8 @@ function RegisterUserPage() {
                     onChange={(e) => setNewUserPassword(e.target.value)}
                 /> <br />
                 <div className="Nav">
-                    <button type="submit">Register</button>
-                    <Link to={`/`}> <button className="Logout"> Cancel</button> </Link>
+                    <button type="submit" className="cta-blue">Register</button>
+                    <Link to={`/`}> <button className="cta-red"> Cancel</button> </Link>
                 </div>
             </form>
             </div>
