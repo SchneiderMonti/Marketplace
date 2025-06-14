@@ -34,6 +34,9 @@ router.get('/:id/history', bidding.getHistroy);
 
 router.post('/:id/request', auth.authenticateJWT, request.SendRequest);
 
+router.post('/purchase/finalize', auth.authenticateJWT, purchase.finalizePurchase);
+
+
 
 router.use(auth.authenticateJWT);
 

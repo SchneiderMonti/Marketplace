@@ -65,7 +65,6 @@ function OutRequest() {
 
                 {/* Main Content */}
                 <div className="sold-items-grid">
-                    <h1>1</h1>
                     {minis.map(mini => (
 
                         <div key={mini.id} className="sold-item-card">

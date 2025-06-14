@@ -10,7 +10,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended: true}));
 
 const db = require("./services/database.js");
-// const ws = require("./services/websockets.js");
+
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");

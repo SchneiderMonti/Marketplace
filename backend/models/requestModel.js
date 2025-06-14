@@ -113,6 +113,7 @@ const getIncomingRequests = (userId) =>
             SELECT
                 m.*,
                 r.id AS requestId,
+                r.userId AS buyerId,
                 r.requestText AS requestText,
                 u.email AS buyerEmail,
                 u.username AS buyerUsername

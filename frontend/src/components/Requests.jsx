@@ -1,4 +1,4 @@
-import {getRequest, soldItems} from "../services/apiServices.js";
+import {createUser, finalizePurchase, getRequest, soldItems} from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
@@ -29,13 +29,37 @@ function Request() {
         }
     };
 
+    const handleFinalizePurchase = async (mini) => {
+        setIsLoading(true);
+        setError('');
+
+        try {
+            const request = {
+                miniatureId: mini.id,
+                buyerId: mini.buyerId,
+                finalPrice: mini.currentPrice
+            };
+
+            const response = await finalizePurchase(request.miniatureId, request.buyerId, request.finalPrice);
+            console.log('Transaction successful', response);
+
+        } catch (error) {
+            setError(error.message);
+            console.error('Finalize purchase error:', error.message);
+        } finally {
+            setIsLoading(false);
+            window.location.reload();
+        }
+    };
+
+
     useEffect(() => {
         if (!loading) {
             void fetchMini();
         }
     }, [loading]);
 
-    if (isLoading || loading) return <div className="loadingDiv">Loading sold items...</div>;
+    if (isLoading || loading) return <div className="loadingDiv">Loading your incoming requests...</div>;
     if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>;
 
     return (
@@ -67,7 +91,7 @@ function Request() {
                 <div className="sold-items-grid">
                     {minis.map(mini => (
 
-                        <div key={mini.id} className="sold-item-card">
+                        <div key={mini.requestId} className="sold-item-card">
 
                             <div className={`sold-item-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
                                 {mini.isAuction ? 'Auction' : 'Fixed Price'}
@@ -107,6 +131,7 @@ function Request() {
                                 <Link to={`/minis/${mini.id}`}>
                                     <button className="cta-blue">Look at details</button>
                                 </Link>
+                                <button onClick={() => handleFinalizePurchase(mini)} className="cta-blue">Accept this request!</button>
                             </div>
 
                         </div>

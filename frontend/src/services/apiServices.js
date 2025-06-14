@@ -314,3 +314,34 @@ export const getBiddingHistory = async (miniId) => {
 
     return await response.json();
 };
+
+export const finalizePurchase = async (miniatureId, buyerId, finalPrice) => {
+    const response = await fetch(`${API_BASE}/minis/purchase/finalize`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            miniatureId,
+            buyerId,
+            finalPrice
+        }),
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
+
+    return await response.json();
+}
+
+
+
