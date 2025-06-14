@@ -343,5 +343,22 @@ export const finalizePurchase = async (miniatureId, buyerId, finalPrice) => {
     return await response.json();
 }
 
+export const boughtItems = async (cartItems) => {
+    const response = await fetch(`${API_BASE}/minis/bought`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
 
-
+    return await response.json();
+};

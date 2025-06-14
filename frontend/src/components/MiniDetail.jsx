@@ -41,6 +41,7 @@ function MiniById() {
 
             try {
                 await placeBid(minis[0].id, parseFloat(bidAmount));
+                await sendRequest(minis[0].id, bidAmount);
                 toast.success('Bid placed successfully');
                 await fetchMini();  // refresh data after bid
             } catch (err) {

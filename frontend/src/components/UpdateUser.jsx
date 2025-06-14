@@ -68,11 +68,17 @@ function UpdateUser() {
                     <Link to='/minis/sell'>
                         <p>Your Miniatures</p>
                     </Link>
-                    <Link to="/minis/sold">
+                    <Link to="/minis/request">
                         <p>Incoming Requests</p>
                     </Link>
                     <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
+                    </Link>
+                    <Link to="/minis/sold">
+                        <p>Your Sold Items</p>
+                    </Link>
+                    <Link to="/minis/bought">
+                        <p>Your Bought Items</p>
                     </Link>
                     <Link to="/users/update">
                         <p>Profile Settings</p>

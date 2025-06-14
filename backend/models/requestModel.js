@@ -25,7 +25,7 @@ const getMyRequests = (userId) =>
                 r.requestText
             FROM requests r
                      JOIN miniatures m ON r.miniatureId = m.id
-            WHERE r.userId = ?
+            WHERE r.userId = ? AND m.isBought != 1
         `;
 
         db.query(sql, [userId], async (err, miniatures) => {
@@ -62,49 +62,7 @@ const getMyRequests = (userId) =>
     });
 
 // GET MINIATURES THE USER SOLD (was: getSoldMinisByUser)
-const getSoldMinisByUser = (userId) =>
-    new Promise((resolve, reject) => {
-        const sql = `
-            SELECT
-                m.*,
-                r.id AS requestId,
-                u.username AS buyerUsername
-            FROM miniatures m
-                     JOIN requests r ON m.id = r.miniatureId
-                     JOIN users u ON r.userId = u.id
-            WHERE m.userId = ? AND m.isBought = 1
-        `;
-        db.query(sql, [userId], async (err, miniatures) => {
-            if (err) return reject(err);
 
-            const promises = miniatures.map(mini => {
-                return new Promise((res, rej) => {
-                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
-                        if (err2) return rej(err2);
-
-                        const publicImages = images.map(img => ({
-                            ...img,
-                            url: `http://localhost:3000/${img.path}`
-                        }));
-
-                        res({
-                            ...mini,
-                            images: publicImages,
-                            requestId: mini.requestId,
-                            buyerUsername: mini.buyerUsername
-                        });
-                    });
-                });
-            });
-
-            try {
-                const minisWithImages = await Promise.all(promises);
-                resolve(minisWithImages);
-            } catch (e) {
-                reject(e);
-            }
-        });
-    });
 
 // GET REQUESTS RECEIVED BY THE SELLER (was: getRequest)
 const getIncomingRequests = (userId) =>
@@ -120,7 +78,7 @@ const getIncomingRequests = (userId) =>
             FROM miniatures m
                      JOIN requests r ON m.id = r.miniatureId
                      JOIN users u ON r.userId = u.id
-            WHERE m.userId = ?
+            WHERE m.userId = ? AND m.isBought != 1
         `;
         db.query(sql, [userId], async (err, miniatures) => {
             if (err) return reject(err);
@@ -159,6 +117,5 @@ const getIncomingRequests = (userId) =>
 module.exports = {
     createRequest,
     getMyRequests,
-    getSoldMinisByUser,
     getIncomingRequests,
 };

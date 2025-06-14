@@ -3,7 +3,7 @@ const db = require("../services/database").config;
 
 const getMinis = (userId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE userId = ?", [userId], async (err, miniatures) => {
+        db.query("SELECT * FROM miniatures WHERE userId = ? AND isBought != 1", [userId], async (err, miniatures) => {
             if (err) return reject(err);
 
             const promises = miniatures.map(mini => {
@@ -32,11 +32,33 @@ const getMinis = (userId) =>
 
 const addMinis = async ({ userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards }) => {
     return new Promise((resolve, reject) => {
+        const expirationDate = new Date();
+        expirationDate.setDate(expirationDate.getDate() + 7);  // ✅ adds 7 days
+
         const sql = `
-      INSERT INTO miniatures (userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards, currentPrice)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `;
-        const values = [userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards, price];
+            INSERT INTO miniatures (
+                userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards, currentPrice, expirationDate
+            )
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        `;
+
+        const values = [
+            userId,
+            game,
+            title,
+            pieces,
+            assembled,
+            colored,
+            minicondi,
+            price,
+            isAuction,
+            image,
+            description,
+            includesCards,
+            price,   // currentPrice
+            expirationDate  // ✅ our new expiration logic
+        ];
+
         db.query(sql, values, (err, result) => {
             if (err) return reject(err);
             resolve({
@@ -52,7 +74,8 @@ const addMinis = async ({ userId, game, title, pieces, assembled, colored, minic
                 isAuction,
                 image,
                 description,
-                includesCards
+                includesCards,
+                expirationDate
             });
         });
     });
@@ -81,7 +104,14 @@ const getMini = (id) =>
 
 const getMinisByGame = (gameId) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE game = ? AND isBought = 0", [gameId], async (err, miniatures) => {
+        const sql = `
+            SELECT * FROM miniatures 
+            WHERE game = ? 
+            AND isBought = 0 
+            AND (expirationDate IS NULL OR expirationDate > NOW())
+        `;
+
+        db.query(sql, [gameId], async (err, miniatures) => {
             if (err) return reject(err);
 
             const promises = miniatures.map(mini => {

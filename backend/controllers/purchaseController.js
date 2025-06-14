@@ -14,6 +14,29 @@ async function finalizePurchase(req, res, next) {
     }
 }
 
+function getSoldMinis(req, res, next) {
+    const userId = req.user.id;
+
+    purchaseModel.getSoldMinisByUser(userId)
+        .then((minis) => {res.json(minis)})
+        .catch((err) => {
+            res.status(500).json({ message: "Could not load Sold Items", error: err.message });
+        })
+}
+
+function getPurchasedMinis(req, res, next) {
+    const userId = req.user.id;
+
+    purchaseModel.getPurchasedMinisByUser(userId)
+        .then((minis) => {res.json(minis)})
+        .catch((err) => {
+            res.status(500).json({ message: "Could not load Sold Items", error: err.message });
+        })
+}
+
+
 module.exports = {
     finalizePurchase,
+    getSoldMinis,
+    getPurchasedMinis
 };

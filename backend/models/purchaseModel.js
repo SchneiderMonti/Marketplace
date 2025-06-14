@@ -51,6 +51,104 @@ const finalizePurchase = async (miniatureId, buyerId, sellerId, finalPrice) => {
     });
 };
 
+
+const getSoldMinisByUser = (userId) =>
+    new Promise((resolve, reject) => {
+        const sql = `
+            SELECT
+                m.*,
+                r.id AS requestId,
+                u.username AS buyerUsername
+            FROM miniatures m
+                     JOIN requests r ON m.id = r.miniatureId
+                     JOIN users u ON r.userId = u.id
+            WHERE m.userId = ? AND m.isBought = 1
+        `;
+        db.query(sql, [userId], async (err, miniatures) => {
+            if (err) return reject(err);
+
+            const promises = miniatures.map(mini => {
+                return new Promise((res, rej) => {
+                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                        if (err2) return rej(err2);
+
+                        const publicImages = images.map(img => ({
+                            ...img,
+                            url: `http://localhost:3000/${img.path}`
+                        }));
+
+                        res({
+                            ...mini,
+                            images: publicImages,
+                            requestId: mini.requestId,
+                            buyerUsername: mini.buyerUsername
+                        });
+                    });
+                });
+            });
+
+            try {
+                const minisWithImages = await Promise.all(promises);
+                resolve(minisWithImages);
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
+
+const getPurchasedMinisByUser = (userId) =>
+    new Promise((resolve, reject) => {
+        const sql = `
+            SELECT
+                m.*,
+                p.purchaseDate,
+                p.finalPrice,
+                s.id AS sellerId,
+                s.username AS sellerUsername,
+                s.email AS sellerEmail
+            FROM purchases p
+            JOIN miniatures m ON p.miniatureId = m.id
+            JOIN users s ON p.sellerId = s.id
+            WHERE p.buyerId = ?
+        `;
+
+        db.query(sql, [userId], async (err, miniatures) => {
+            if (err) return reject(err);
+
+            const promises = miniatures.map(mini => {
+                return new Promise((res, rej) => {
+                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                        if (err2) return rej(err2);
+
+                        const publicImages = images.map(img => ({
+                            ...img,
+                            url: `http://localhost:3000/${img.path}`
+                        }));
+
+                        res({
+                            ...mini,
+                            images: publicImages,
+                            sellerId: mini.sellerId,
+                            sellerUsername: mini.sellerUsername,
+                            sellerEmail: mini.sellerEmail,
+                            purchaseDate: mini.purchaseDate,
+                            finalPrice: mini.finalPrice
+                        });
+                    });
+                });
+            });
+
+            try {
+                const minisWithImages = await Promise.all(promises);
+                resolve(minisWithImages);
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
+
 module.exports = {
     finalizePurchase,
+    getSoldMinisByUser,
+    getPurchasedMinisByUser,
 }

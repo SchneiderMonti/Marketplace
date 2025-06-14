@@ -14,6 +14,8 @@ import ShoppingCart from "./components/ShoppingCart.jsx";
 import OutRequest from "./components/OutRequest.jsx";
 import SoldItems from "./components/SoldItems.jsx";
 import Requests from "./components/Requests.jsx";
+import BoughtItems from "./components/BoughtItems.jsx";
+
 
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -35,6 +37,7 @@ function App() {
                 <Route path="/minis/sell" element={<MySellList />} />
                 <Route path="/minis/outRequest" element={<OutRequest />} />
                 <Route path="/minis/sold" element={<SoldItems />} />
+                <Route path="/minis/bought" element={<BoughtItems />} />
                 <Route path="/minis" element={<Marketplace />} />
                 <Route path="/minis/add" element={<UploadMini />} />
                 <Route path="/cart" element={<ShoppingCart />} />

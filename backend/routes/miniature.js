@@ -21,7 +21,10 @@ router.post('/buy', auth.authenticateJWT, request.processPurchase)
 
 router.get('/outRequest', auth.authenticateJWT, request.getOutRequests); //actually requests!
 
-router.get('/sold', auth.authenticateJWT, request.getSoldMinis);
+router.get('/sold', auth.authenticateJWT, purchase.getSoldMinis);
+
+router.get('/bought', auth.authenticateJWT, purchase.getPurchasedMinis);
+
 
 router.get('/request', auth.authenticateJWT, request.getRequest);
 
