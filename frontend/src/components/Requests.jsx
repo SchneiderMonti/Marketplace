@@ -32,7 +32,15 @@ function Request() {
     const handleFinalizePurchase = async (mini) => {
         setIsLoading(true);
         setError('');
+        const confirm = window.confirm(`Are you sure you want to sell to ${mini.buyerUsername}?`);
 
+        if (confirm) {
+            // user clicked "OK"
+            await handleFinalizePurchase(mini);
+        } else {
+            // user clicked "Cancel"
+            console.log("User cancelled the sale");
+        }
         try {
             const request = {
                 miniatureId: mini.id,
@@ -137,7 +145,17 @@ function Request() {
                                 <Link to={`/minis/${mini.id}`}>
                                     <button className="cta-blue">Look at details</button>
                                 </Link>
-                                <button onClick={() => handleFinalizePurchase(mini)} className="cta-blue">Accept this request!</button>
+                                <button
+                                    className="cta-blue"
+                                    onClick={async () => {
+                                        const confirm = window.confirm(`Are you sure you want to sell to "${mini.buyerUsername}"?`);
+                                        if (confirm) {
+                                            await handleFinalizePurchase(mini);
+                                        }
+                                    }}
+                                >
+                                    Accept this request!
+                                </button>
                             </div>
 
                         </div>

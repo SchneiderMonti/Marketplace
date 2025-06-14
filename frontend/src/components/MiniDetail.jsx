@@ -23,7 +23,7 @@ function MiniById() {
         try {
             const bidding = await getBiddingHistory(id)
             const data = await getMiniById(id);
-            setMinis(data);
+            setMinis([data]);
             console.log(bidding);
         } catch (error) {
             setError(error.message);
@@ -32,6 +32,11 @@ function MiniById() {
         }
     };
 
+    useEffect(() => {
+        if (!loading) {
+            void fetchMini();
+        }
+    }, [loading, id]);
 
     const handlePlaceBid = async () => {
         if (!currentUser) {
@@ -71,11 +76,7 @@ function MiniById() {
         }
     };
 
-    useEffect(() => {
-        if (!loading) {
-            void fetchMini();
-        }
-    }, [loading, id]);
+
 
     if (isLoading || loading) return <div className="loadingDiv">Loading miniature...</div>
 
@@ -89,6 +90,18 @@ function MiniById() {
             <div className="user-grid">
                 {minis.map(mini => (
                     <div key={mini.id} className="user-card">
+
+                        {/* Display all images */}
+                        <div className="miniature-images">
+                            {mini.images && mini.images.length > 0 ? (
+                                mini.images.map((image, idx) => (
+                                    <img key={idx} src={image.url} alt={`Image ${idx + 1}`} style={{ width: '200px', margin: '10px' }} />
+                                ))
+                            ) : (
+                                <div className="no-image">No Image</div>
+                            )}
+                        </div>
+
                         <div className="userDisplay">
                             <p className="userName">{mini.title} ({mini.minicondi})</p>
                             <p>Price: {mini.price} € | Pieces: {mini.pieces}</p>

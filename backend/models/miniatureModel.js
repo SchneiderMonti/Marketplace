@@ -97,9 +97,23 @@ const addImage = async ({ miniatureId, filename, path }) => {
 
 const getMini = (id) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM miniatures WHERE id = ?", [id], (err, results) =>
-            err ? reject(err) : resolve(results),
-        );
+        db.query("SELECT * FROM miniatures WHERE id = ?", [id], async (err, results) => {
+            if (err) return reject(err);
+            if (results.length === 0) return resolve(null);  // no mini found
+
+            const mini = results[0];
+
+            db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                if (err2) return reject(err2);
+
+                const publicImages = images.map(img => ({
+                    ...img,
+                    url: `http://localhost:3000/${img.path}`
+                }));
+
+                resolve({ ...mini, images: publicImages });
+            });
+        });
     });
 
 const getMinisByGame = (gameId) =>
