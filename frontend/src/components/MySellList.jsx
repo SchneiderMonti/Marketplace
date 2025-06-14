@@ -66,7 +66,7 @@ function MySellList() {
                     <Link to="/minis/request">
                     <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/purchases">
+                    <Link to="/minis/outRequest">
                     <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
@@ -105,6 +105,9 @@ function MySellList() {
                                     <p>Condition: {mini.minicondi}</p>
                                     <p>Assembled: {mini.assembled ? 'Yes' : 'No'} / Colored: {mini.colored ? 'Yes' : 'No'}</p>
                                     <p>Game: {getGameName(mini.game)}</p>
+                                </div>
+                                <div>
+                                    {mini.isAuction ? `Bidding Count:${mini.bidCount}` : `Request Count:${mini.requestCount}`}
                                 </div>
                             </div>
                             </div>

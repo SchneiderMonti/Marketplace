@@ -10,7 +10,7 @@ async function processPurchase(req, res, next) {
 
         for (const itemId of cartItems) {
             await miniature.markMinisAsBought(itemId);   // set isBought=true for each
-            await purchaseModel.createPurchase(userId, itemId);  // store purchase per item
+            await purchaseModel.createRequest(userId, itemId);  // store purchase per item
         }
 
         res.json({ message: "Purchase completed successfully!" });
@@ -20,10 +20,10 @@ async function processPurchase(req, res, next) {
     }
 }
 
-function getPurchasedMinis(req, res, next) {
+function getOutRequests(req, res, next) {
         const userId = req.user.id;
 
-        purchaseModel.getPurchasedMinisByUser(userId)
+        purchaseModel.getMyRequests(userId)
         .then((minis) => {res.json(minis)})
         .catch((err) => {
             res.status(500).json({ message: "Could not load Purchases", error: err.message });
@@ -52,7 +52,7 @@ async function SendRequest(req, res) {
         }
 
         // Create the request (purchase request)
-        await purchaseModel.createPurchase(userId, id, requestText);
+        await purchaseModel.createRequest(userId, id, requestText);
 
         res.json({ message: "Purchase request successfully sent!" });
 
@@ -65,7 +65,7 @@ async function SendRequest(req, res) {
 function getRequest(req, res, next) {
     const userId = req.user.id;
 
-    purchaseModel.getRequest(userId)
+    purchaseModel.getIncomingRequests(userId)
         .then((minis) => {res.json(minis)})
         .catch((err) => {
             res.status(500).json({ message: "Could not load Sold Items", error: err.message });
@@ -74,7 +74,7 @@ function getRequest(req, res, next) {
 
 module.exports = {
     processPurchase,
-    getPurchasedMinis,
+    getOutRequests,
     getSoldMinis,
     SendRequest,
     getRequest,

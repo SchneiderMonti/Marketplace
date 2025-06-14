@@ -36,7 +36,7 @@ function authenticateJWT(req, res, next) {
     if (token) {
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err) {
-                return res.status(403).json({ error: 'Forbidden' });
+                return res.status(403).json({ error: 'Forbidden: User is not logged in' });
             }
             console.log(user);
             req.user = user;

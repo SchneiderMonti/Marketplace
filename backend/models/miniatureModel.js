@@ -8,13 +8,30 @@ const getMinis = (userId) =>
 
             const promises = miniatures.map(mini => {
                 return new Promise((res, rej) => {
+                    // Get images
                     db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
                         if (err2) return rej(err2);
+
                         const publicImages = images.map(img => ({
                             ...img,
                             url: `http://localhost:3000/${img.path}`
                         }));
-                        res({ ...mini, images: publicImages });
+
+                        // After images, fetch request and bidding count:
+                        db.query("SELECT COUNT(*) AS requestCount FROM requests WHERE miniatureId = ?", [mini.id], (err3, requestResult) => {
+                            if (err3) return rej(err3);
+
+                            db.query("SELECT COUNT(*) AS bidCount FROM bidding WHERE miniatureId = ?", [mini.id], (err4, bidResult) => {
+                                if (err4) return rej(err4);
+
+                                res({
+                                    ...mini,
+                                    images: publicImages,
+                                    requestCount: requestResult[0].requestCount,
+                                    bidCount: bidResult[0].bidCount
+                                });
+                            });
+                        });
                     });
                 });
             });

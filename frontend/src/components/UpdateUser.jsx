@@ -71,7 +71,7 @@ function UpdateUser() {
                     <Link to="/minis/sold">
                         <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/purchases">
+                    <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">

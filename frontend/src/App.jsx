@@ -11,7 +11,7 @@ import MySellList from "./components/MySellList.jsx";
 import UpdateUser from "./components/UpdateUser.jsx";
 import Logout from "./components/Logout.jsx";
 import ShoppingCart from "./components/ShoppingCart.jsx";
-import Purchases from "./components/Purchases.jsx";
+import OutRequest from "./components/OutRequest.jsx";
 import SoldItems from "./components/SoldItems.jsx";
 import Requests from "./components/Requests.jsx";
 
@@ -33,7 +33,7 @@ function App() {
                 <Route path="/minis/:id" element={<MiniById />} />
                 <Route path="/minis/request" element={<Requests />} />
                 <Route path="/minis/sell" element={<MySellList />} />
-                <Route path="/minis/purchases" element={<Purchases />} />
+                <Route path="/minis/outRequest" element={<OutRequest />} />
                 <Route path="/minis/sold" element={<SoldItems />} />
                 <Route path="/minis" element={<Marketplace />} />
                 <Route path="/minis/add" element={<UploadMini />} />

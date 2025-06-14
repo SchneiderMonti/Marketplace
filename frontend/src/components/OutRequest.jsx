@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
 
-function MySellList() {
+function OutRequest() {
     const [minis, setMinis] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
@@ -55,7 +55,7 @@ function MySellList() {
                     <Link to="/minis/request">
                         <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/purchases">
+                    <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
@@ -65,6 +65,7 @@ function MySellList() {
 
                 {/* Main Content */}
                 <div className="sold-items-grid">
+                    <h1>1</h1>
                     {minis.map(mini => (
 
                         <div key={mini.id} className="sold-item-card">
@@ -97,8 +98,7 @@ function MySellList() {
                                         <p>Game: {mini.game}</p>
 
                                         <div className="sold-item-buyer">
-                                            <p>Get in contact with the "{mini.sellerUsername}" to get specific!</p>
-                                            <p>His email address: {mini.sellerEmail}</p>
+                                            <p>Your message: {mini.requestText} </p>
                                         </div>
                                     </div>
                                 </div>
@@ -116,4 +116,4 @@ function MySellList() {
         </div>
     );
 }
-export default MySellList;
+export default OutRequest;

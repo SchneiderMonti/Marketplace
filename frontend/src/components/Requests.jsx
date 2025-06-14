@@ -55,7 +55,7 @@ function Request() {
                     <Link to="/minis/request">
                         <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/purchases">
+                    <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
@@ -96,7 +96,9 @@ function Request() {
                                         {/* You can add more details later */}
                                     </div>
                                     <div className="sold-item-buyer">
-
+                                        <p>Get in contact with the "{mini.buyerUsername}" to get specific!</p>
+                                        <p>His email address: {mini.buyerEmail}</p>
+                                        <p className="requestText"> {mini.requestText}</p>
                                     </div>
                                 </div>
                             </div>

@@ -1,4 +1,4 @@
-import {getMiniById, placeBid, sendRequest} from "../services/apiServices.js";
+import {getBiddingHistory, getMiniById, placeBid, sendRequest} from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
@@ -21,8 +21,10 @@ function MiniById() {
         setError('');
 
         try {
+            const bidding = await getBiddingHistory(id)
             const data = await getMiniById(id);
             setMinis(data);
+            console.log(bidding);
         } catch (error) {
             setError(error.message);
         } finally {
@@ -30,14 +32,6 @@ function MiniById() {
         }
     };
 
-    const addToCart = () => {
-        const existingCart = JSON.parse(localStorage.getItem("cart")) || [];
-        if (!existingCart.includes(minis[0].id)) {
-            existingCart.push(minis[0].id);
-            localStorage.setItem("cart", JSON.stringify(existingCart));
-            console.log(existingCart);
-        }
-    };
 
     const handlePlaceBid = async () => {
         if (!currentUser) {
@@ -107,7 +101,7 @@ function MiniById() {
                                     onChange={(e) => setRequest(e.target.value)}
                                     placeholder="Enter your request message!"
                                 />
-                                <button onClick={handleSendRequest}>Place Bid</button>
+                                <button className="cta-blue" onClick={handleSendRequest}>Send your Request</button>
                             </>
                         ) : (
                             <>
@@ -118,7 +112,7 @@ function MiniById() {
                                     onChange={(e) => setBidAmount(e.target.value)}
                                     placeholder="Enter your bid"
                                 />
-                                <button onClick={handlePlaceBid}>Place Bid</button>
+                                <button className="cta-blue" onClick={handlePlaceBid}>Place Bid</button>
                             </>
                         )}
                     </div>

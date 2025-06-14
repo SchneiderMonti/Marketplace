@@ -1,13 +1,12 @@
-const {resolve} = require("node:dns");
 const db = require("../services/database").config;
 
-
-const createPurchase = async (userId, miniatureId, requestText) => {
+// CREATE REQUEST FUNCTION (was: createPurchase)
+const createRequest = async (userId, miniatureId, requestText) => {
     return new Promise((resolve, reject) => {
         const sql = `
-            INSERT INTO purchases (userId, miniatureId, requestText, purchaseDate)
+            INSERT INTO requests (userId, miniatureId, requestText, requestDate)
             VALUES (?, ?, ?, NOW())
-                ON DUPLICATE KEY UPDATE requestText = VALUES(requestText), purchaseDate = NOW()
+            ON DUPLICATE KEY UPDATE requestText = VALUES(requestText), requestDate = NOW()
         `;
         db.query(sql, [userId, miniatureId, requestText], (err, result) => {
             if (err) return reject(err);
@@ -16,20 +15,17 @@ const createPurchase = async (userId, miniatureId, requestText) => {
     });
 };
 
-
-const getPurchasedMinisByUser = (userId) =>
+// GET REQUESTS THE USER SENT (formerly getPurchasedMinisByUser → now: getMyRequests)
+const getMyRequests = (userId) =>
     new Promise((resolve, reject) => {
         const sql = `
-            SELECT 
-                m.*, 
-                p.purchaseDate, 
-                s.id AS sellerId, 
-                s.email AS sellerEmail, 
-                s.username AS sellerUsername
-            FROM purchases p
-            JOIN miniatures m ON p.miniatureId = m.id
-            JOIN users s ON m.userId = s.id
-            WHERE p.userId = ?
+            SELECT
+                m.*,
+                r.requestDate,
+                r.requestText
+            FROM requests r
+                     JOIN miniatures m ON r.miniatureId = m.id
+            WHERE r.userId = ?
         `;
 
         db.query(sql, [userId], async (err, miniatures) => {
@@ -48,9 +44,8 @@ const getPurchasedMinisByUser = (userId) =>
                         res({
                             ...mini,
                             images: publicImages,
-                            sellerId: mini.sellerId,
-                            sellerEmail: mini.sellerEmail,
-                            sellerUsername: mini.sellerUsername
+                            requestDate: mini.requestDate,
+                            requestText: mini.requestText
                         });
                     });
                 });
@@ -59,23 +54,24 @@ const getPurchasedMinisByUser = (userId) =>
             try {
                 const minisWithImages = await Promise.all(promises);
                 resolve(minisWithImages);
-                console.log("Fetching purchases for userId:", userId);
+                console.log("Fetching requests for userId:", userId);
             } catch (e) {
                 reject(e);
             }
         });
     });
 
+// GET MINIATURES THE USER SOLD (was: getSoldMinisByUser)
 const getSoldMinisByUser = (userId) =>
     new Promise((resolve, reject) => {
         const sql = `
             SELECT
                 m.*,
-                p.id AS buerId,
+                r.id AS requestId,
                 u.username AS buyerUsername
             FROM miniatures m
-                     JOIN purchases p ON m.id = p.miniatureId
-                     JOIN users u ON p.userId = u.id
+                     JOIN requests r ON m.id = r.miniatureId
+                     JOIN users u ON r.userId = u.id
             WHERE m.userId = ? AND m.isBought = 1
         `;
         db.query(sql, [userId], async (err, miniatures) => {
@@ -91,12 +87,11 @@ const getSoldMinisByUser = (userId) =>
                             url: `http://localhost:3000/${img.path}`
                         }));
 
-                        // include buyer info
                         res({
                             ...mini,
                             images: publicImages,
-                            buyerId: mini.buyerId,
-                            buyerEmail: mini.buyerEmail
+                            requestId: mini.requestId,
+                            buyerUsername: mini.buyerUsername
                         });
                     });
                 });
@@ -111,19 +106,20 @@ const getSoldMinisByUser = (userId) =>
         });
     });
 
-
-const getRequest = (userId) =>
+// GET REQUESTS RECEIVED BY THE SELLER (was: getRequest)
+const getIncomingRequests = (userId) =>
     new Promise((resolve, reject) => {
         const sql = `
             SELECT
                 m.*,
-                p.id AS buyerId,
+                r.id AS requestId,
+                r.requestText AS requestText,
                 u.email AS buyerEmail,
                 u.username AS buyerUsername
             FROM miniatures m
-                     JOIN purchases p ON m.id = p.miniatureId
-                     JOIN users u ON p.userId = u.id
-            WHERE m.userId = ? 
+                     JOIN requests r ON m.id = r.miniatureId
+                     JOIN users u ON r.userId = u.id
+            WHERE m.userId = ?
         `;
         db.query(sql, [userId], async (err, miniatures) => {
             if (err) return reject(err);
@@ -138,12 +134,12 @@ const getRequest = (userId) =>
                             url: `http://localhost:3000/${img.path}`
                         }));
 
-                        // include buyer info
                         res({
                             ...mini,
                             images: publicImages,
-                            buyerId: mini.buyerId,
-                            buyerEmail: mini.buyerEmail
+                            requestId: mini.requestId,
+                            buyerEmail: mini.buyerEmail,
+                            buyerUsername: mini.buyerUsername
                         });
                     });
                 });
@@ -160,8 +156,8 @@ const getRequest = (userId) =>
 
 
 module.exports = {
-    createPurchase,
-    getPurchasedMinisByUser,
+    createRequest,
+    getMyRequests,
     getSoldMinisByUser,
-    getRequest,
-}
+    getIncomingRequests,
+};

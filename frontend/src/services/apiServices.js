@@ -76,7 +76,7 @@ export const getCurrentUser = async () => {
     });
 
     if (!response.ok) {
-        return null; // not logged in (401 or 403)
+        return null;
     }
 
     const data = await response.json();
@@ -215,7 +215,7 @@ export const purchaseCart = async (cartItems) => {
 };
 
 export const purchases = async (cartItems) => {
-    const response = await fetch(`${API_BASE}/minis/purchases`, {
+    const response = await fetch(`${API_BASE}/minis/outRequest`, {
         method: 'GET',
         credentials: 'include'
     });
@@ -276,6 +276,27 @@ export const sendRequest = async (miniId, requestText) => {
 
 export const getRequest = async (cartItems) => {
     const response = await fetch(`${API_BASE}/minis/request`, {
+        method: 'GET',
+        credentials: 'include'
+    });
+    if (!response.ok) {
+        const error = new Error('API request failed');
+        error.status = response.status;
+        try {
+            const data = await response.json();
+            error.message = data?.message || error.message;
+        } catch (e) {
+            // Fail silently if response is not JSON
+        }
+        throw error;
+    }
+
+    return await response.json();
+};
+
+
+export const getBiddingHistory = async (miniId) => {
+    const response = await fetch(`${API_BASE}/minis/${miniId}/history`, {
         method: 'GET',
         credentials: 'include'
     });

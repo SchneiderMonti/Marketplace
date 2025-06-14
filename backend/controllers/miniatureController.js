@@ -1,4 +1,5 @@
 const miniature = require("../models/miniatureModel");
+const bidding = require("../models/biddingModel");
 const fs = require("fs");
 const path = require("path");
 
@@ -83,7 +84,8 @@ function getMinisByGame(req, res, next) {
 }
 
 async function PlaceBid(req, res) {
-    const id = req.params.id;
+    const id = req.params.id;  // miniatureId
+    const userId = req.user.id;
     const bidAmount = parseFloat(req.body.bidAmount);
 
     try {
@@ -97,8 +99,12 @@ async function PlaceBid(req, res) {
             return res.status(400).json({ message: "Your bid must be higher than the current price!" });
         }
 
-        // 3️⃣ Update the bid
+        // 2️⃣ Update the miniature's currentPrice
         await miniature.PlaceBid(id, bidAmount);
+
+        // 3️⃣ Insert into bidding_history
+        await bidding.addBidding({ id, userId, bidAmount });
+
         res.json({ message: "Bid successfully placed!" });
 
     } catch (err) {

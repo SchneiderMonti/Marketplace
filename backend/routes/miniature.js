@@ -5,6 +5,8 @@ const auth = require("../services/authentication");
 const upload = require('../services/uploadConfig');
 const lim = require("../services/RoutingLimitation");
 const purchase = require("../controllers/purchaseController");
+const bidding = require("../controllers/biddingController");
+const request = require("../controllers/requestController");
 
 
 
@@ -15,20 +17,22 @@ router.get('/game/:id', lim.validateGameId, ctrl.getMinisByGame)
 
 router.get('/sell', auth.authenticateJWT , ctrl.getMinis)
 
-router.post('/buy', auth.authenticateJWT, purchase.processPurchase)
+router.post('/buy', auth.authenticateJWT, request.processPurchase)
 
-router.get('/purchases', auth.authenticateJWT, purchase.getPurchasedMinis);
+router.get('/outRequest', auth.authenticateJWT, request.getOutRequests); //actually requests!
 
-router.get('/sold', auth.authenticateJWT, purchase.getSoldMinis);
+router.get('/sold', auth.authenticateJWT, request.getSoldMinis);
 
-router.get('/request', auth.authenticateJWT, purchase.getRequest);
+router.get('/request', auth.authenticateJWT, request.getRequest);
 
 
 router.get('/:id', ctrl.getMini)
 
 router.post('/:id/bid', auth.authenticateJWT, ctrl.PlaceBid);
 
-router.post('/:id/request', auth.authenticateJWT, purchase.SendRequest);
+router.get('/:id/history', bidding.getHistroy);
+
+router.post('/:id/request', auth.authenticateJWT, request.SendRequest);
 
 
 router.use(auth.authenticateJWT);

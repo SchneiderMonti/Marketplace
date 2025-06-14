@@ -54,7 +54,7 @@ function SoldItems() {
                     <Link to="/minis/request">
                         <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/purchases">
+                    <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/users/update">
