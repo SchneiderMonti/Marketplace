@@ -5,18 +5,21 @@ import NavBar from "./NavBar.jsx";
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
 
-
 function Marketplace() {
     const [minis, setMinis] = useState([]);
+    const [filteredMinis, setFilteredMinis] = useState([]);
+    const [searchTerm, setSearchTerm] = useState("");
+    const [sortOption, setSortOption] = useState("");
+    const [typeFilter, setTypeFilter] = useState("");
     const { id } = useParams();
     const { currentUser } = useUser();
-
 
     useEffect(() => {
         async function fetchMinis() {
             try {
                 const data = await getMinisByGame(id);
                 setMinis(data);
+                setFilteredMinis(data);
             } catch (err) {
                 console.error(err);
             }
@@ -24,27 +27,88 @@ function Marketplace() {
         fetchMinis();
     }, [id]);
 
+    useEffect(() => {
+        let filtered = [...minis];
+
+        if (searchTerm) {
+            filtered = filtered.filter(mini =>
+                mini.title.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+        }
+
+        if (typeFilter === "auction") {
+            filtered = filtered.filter(mini => mini.isAuction);
+        } else if (typeFilter === "fixed") {
+            filtered = filtered.filter(mini => !mini.isAuction);
+        }
+
+        // Sorting
+        if (sortOption === "priceLowHigh") {
+            filtered.sort((a, b) => (a.currentPrice || a.price) - (b.currentPrice || b.price));
+        } else if (sortOption === "priceHighLow") {
+            filtered.sort((a, b) => (b.currentPrice || b.price) - (a.currentPrice || a.price));
+        } else if (sortOption === "newest") {
+            filtered.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        } else if (sortOption === "oldest") {
+            filtered.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+        }
+
+        setFilteredMinis(filtered);
+    }, [searchTerm, sortOption, typeFilter, minis]);
+
     return (
         <div className="UserScreen">
-            {!currentUser ? (
-                <NavBar />
-            ) : (<NavBarLoggedIn />)
-            }
+            {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
+
+            <div className="filters" style={{ padding: "20px" }}>
+
+
+                <select
+                    className="cta-yellow"
+                    value={sortOption}
+                    onChange={(e) => setSortOption(e.target.value)}
+                    style={{ marginRight: "10px", padding: "5px" }}
+                >
+                    <option value="">Sort by</option>
+                    <option value="priceLowHigh">Price Low to High</option>
+                    <option value="priceHighLow">Price High to Low</option>
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                </select>
+
+                <select
+                    className="cta-yellow"
+                    value={typeFilter}
+                    onChange={(e) => setTypeFilter(e.target.value)}
+                    style={{ padding: "5px" }}
+                >
+                    <option value="">All Types</option>
+                    <option value="auction">Auctions Only</option>
+                    <option value="fixed">Fixed Price Only</option>
+                </select>
+                <input
+                    className="search"
+                    type="text"
+                    placeholder="Search by title..."
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    style={{ marginRight: "10px", padding: "5px" }}
+                />
+                <Link to={`/minis/add`}>
+                    <button className="cta-green">Upload Yours!</button>
+                </Link>
+            </div>
 
             <div className="user-grid">
-                {minis.map(mini => {
-                    const firstImage = mini.images && mini.images.length > 0
-                        ? mini.images[0].url
-                        : null;
+                {filteredMinis.map(mini => {
+                    const firstImage = mini.images?.[0]?.url || null;
 
                     return (
                         <div key={mini.id} className={`mini-card ${mini.isAuction ? 'auction' : 'fixed'}`}>
-                            {/* Header */}
                             <div className={`mini-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
                                 {mini.isAuction ? 'Auction' : 'Fixed Price'}
                             </div>
 
-                            {/* Image */}
                             <div className="mini-image">
                                 {firstImage ? (
                                     <img src={firstImage} alt={mini.title} />
@@ -53,7 +117,6 @@ function Marketplace() {
                                 )}
                             </div>
 
-                            {/* Title & Price */}
                             <div className="mini-content">
                                 <h4>{mini.title}</h4>
                                 {mini.isAuction ? (
@@ -63,17 +126,12 @@ function Marketplace() {
                                 )}
                             </div>
 
-                            {/* Button */}
                             <div className="mini-button">
-                                {mini.isAuction ? (
-                                    <Link to={`/minis/${mini.id}`}>
-                                    <button className="auction-btn">Start Bidding</button>
-                                    </Link>
-                                ) : (
-                                    <Link to={`/minis/${mini.id}`}>
-                                        <button className="fixed-btn">View Details</button>
-                                    </Link>
-                                )}
+                                <Link to={`/minis/${mini.id}`}>
+                                    <button className={mini.isAuction ? "auction-btn" : "fixed-btn"}>
+                                        {mini.isAuction ? "Start Bidding" : "View Details"}
+                                    </button>
+                                </Link>
                             </div>
                         </div>
                     )

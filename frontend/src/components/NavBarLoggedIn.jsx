@@ -11,7 +11,7 @@ export default function NavBar() {
     const navItems = [
 
         { label: 'Marketplace', path: '/' },
-        { label: 'Discussions', path: '/Form' }
+        // { label: 'Discussions', path: '/Form' }
     ];
 
     const profileItems = [
