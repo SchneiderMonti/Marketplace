@@ -17,7 +17,14 @@ const addBidding = async ({ id, userId, bidAmount }) => {
 
 const getBiddingHistory = (id) =>
     new Promise((resolve, reject) => {
-        db.query("SELECT * FROM bidding WHERE miniatureId = ?", [id], (err, results) =>
+        const sql = `
+            SELECT bidding.*, users.username
+            FROM bidding
+            INNER JOIN users ON bidding.userId = users.id
+            WHERE bidding.miniatureId = ?
+            ORDER BY bidding.bidAmount DESC
+        `;
+        db.query(sql, [id], (err, results) =>
             err ? reject(err) : resolve(results),
         );
     });

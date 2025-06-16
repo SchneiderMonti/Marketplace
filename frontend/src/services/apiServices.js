@@ -38,18 +38,7 @@ export const logout = async () => {
     console.log(data.message);
 };
 
-export const getMinis = async () => {
-    const response = await fetch(`${API_BASE}/minis`, {
-        method: 'GET',
-        credentials: 'include'
 
-    })
-
-    if (!response.ok) {
-        throw new Error ('Failed to load the Miniatures!')
-    }
-    return await response.json();
-}
 
 export const createUser = async (newUser) => {
     const response = await fetch(`${API_BASE}/users/add`, {
@@ -198,21 +187,7 @@ export const placeBid = async (miniId, bidAmount) => {
     return await response.json();
 };
 
-export const purchaseCart = async (cartItems) => {
-    const response = await fetch(`${API_BASE}/minis/buy`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ cartItems })
-    });
 
-    if (!response.ok) {
-        const data = await response.json();
-        throw new Error(data.message || 'Failed to complete purchase.');
-    }
-
-    return await response.json();
-};
 
 export const purchases = async (cartItems) => {
     const response = await fetch(`${API_BASE}/minis/outRequest`, {
@@ -421,3 +396,4 @@ export const updateMini = async (id, miniData, images) => {
 
     return await response.json();
 };
+

@@ -308,19 +308,20 @@ a:hover {
 
 /*MARKETPLACE*/
 .UserScreen {
-  height: 100vh;
+  min-height: 100vh;
   background-color: #1A1C1D;
 }
 
 
 .user-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 20px;
   justify-content: center;
   padding: 32px 128px;
-
 }
+
+
 
 .mini-card.fixed {
   background: #2B2F31;
@@ -800,3 +801,166 @@ select {
   font-size: 1.2rem;
 }
 
+/* MINI DETAIL PAGE */
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  justify-content: center;
+  padding: 32px 128px;
+}
+
+.mini-detailed-card {
+  display: flex;
+  flex-direction: column;
+  color: #EBEBEB;
+}
+
+.miniature-images {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+
+}
+
+.image-container {
+  width: 80%;
+  height: 500px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.miniature-image-detail {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.image-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 10%;
+  font-size: 1.5rem;
+  background: rgba(26, 28, 29, 0);
+}
+
+.Info {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  /*align-items: center;*/
+  padding: 16px;
+  gap: 16px;
+  margin: 16px;
+}
+
+.detail-auction {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 49%;
+  background: #2B2F31;
+  padding: 16px;
+  border-radius: 16px;
+  color: #CDA434;
+}
+
+.detail-auction .label{
+  color: #EBEBEB;
+}
+
+.detail-auction p {
+  margin: 0;
+}
+
+.place-bidding {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.place-bidding input {
+  width: 70%;
+  background: #EBEBEB;
+  color: #2B2F31;
+}
+
+
+
+.specs {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  width: 49%;
+  height: 100%;
+  background: #2B2F31;
+  padding: 16px;
+  border-radius: 16px;
+  color: #CDA434;
+}
+
+.specs .label {
+  color: #EBEBEB;
+}
+
+.specs-details {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 16px;
+  width: 100%;
+  /*align-items: center;*/
+  margin: 0.1rem;
+  padding: 0;
+}
+
+.selling-details {
+  display: flex;
+  flex-direction: row;
+  /*justify-content: center;*/
+  gap: 16px;
+  width: 100%;
+  margin: 0.1rem;
+  padding: 0;
+}
+
+.specs-details p {
+  display: flex;
+  /*justify-content: center;*/
+  margin: 0;
+  padding: 0;
+}
+
+.description {
+  font-family: "American Typewriter", serif;
+  font-optical-sizing: auto;
+  font-weight: bold;
+  font-style: normal;
+  width: 60%;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-self: center;
+}
+
+.biddingHistory-details {
+  width: 100%;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  /*align-self: center;*/
+  color: #EBEBEB;
+  gap: 16px;
+}
+
+.gold {
+  color: #CDA434;
+}

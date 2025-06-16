@@ -7,7 +7,9 @@ import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import {toast} from "react-toastify";
 
 function MiniById() {
+    const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [minis, setMinis] = useState([]);
+    const [biddingHistory, setBiddingHistory] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const { currentUser, loading } = useUser();
@@ -24,6 +26,7 @@ function MiniById() {
             const bidding = await getBiddingHistory(id)
             const data = await getMiniById(id);
             setMinis([data]);
+            setBiddingHistory(bidding);
             console.log(bidding);
         } catch (error) {
             setError(error.message);
@@ -85,50 +88,105 @@ function MiniById() {
     return (
         <div className="UserScreen">
             {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
-            <p>Welcome {currentUser?.username}!</p>
-
-            <div className="user-grid">
+            <div className="mini-grid">
                 {minis.map(mini => (
-                    <div key={mini.id} className="user-card">
+                    <div key={mini.id} className="mini-detailed-card">
 
                         {/* Display all images */}
                         <div className="miniature-images">
                             {mini.images && mini.images.length > 0 ? (
-                                mini.images.map((image, idx) => (
-                                    <img key={idx} src={image.url} alt={`Image ${idx + 1}`} style={{ width: '200px', margin: '10px' }} />
-                                ))
+                                <>
+                                    <button className="image-navigation"
+                                        onClick={() => setCurrentImageIndex((prev) => (prev === 0 ? mini.images.length - 1 : prev - 1))}
+                                    >
+                                        PREV
+                                    </button>
+                                    <div className="image-container">
+                                    <img
+                                        className="miniature-image-detail"
+                                        src={mini.images[currentImageIndex].url}
+                                        alt={`Image ${currentImageIndex + 1}`}
+                                    />
+                                    </div>
+
+                                        <button className="image-navigation"
+                                            onClick={() => setCurrentImageIndex((prev) => (prev === mini.images.length - 1 ? 0 : prev + 1))}
+                                        >
+                                            NEXT
+                                        </button>
+                                </>
                             ) : (
-                                <div className="no-image">No Image</div>
+                                <div className="miniature-image-detail">No Image</div>
                             )}
                         </div>
-
-                        <div className="userDisplay">
-                            <p className="userName">{mini.title} ({mini.minicondi})</p>
-                            <p>Price: {mini.price} € | Pieces: {mini.pieces}</p>
-                        </div>
-
+                        <div className="Info">
                         {!mini.isAuction ? (
-                            <>
+                            <div className="detail-auction">
+                                <h2 className="label">{mini.title}</h2>
+                                <div className="selling-details">
+                                    <p className="label">Price for this Miniature:</p> <p> {mini.price} $</p>
+                                </div>
+                                <div className="place-bidding">
                                 <input
                                     type="text"
                                     value={request}
                                     onChange={(e) => setRequest(e.target.value)}
                                     placeholder="Enter your request message!"
                                 />
-                                <button className="cta-blue" onClick={handleSendRequest}>Send your Request</button>
-                            </>
+                                <button className="cta-green" onClick={handleSendRequest}>Send your Request</button>
+                                </div>
+                            </div>
                         ) : (
-                            <>
-                                <p>Current bid: {mini.currentPrice || mini.price} €</p>
+                            <div className="detail-auction">
+                                <h2 className="label">{mini.title}</h2>
+                                <div className="selling-details">
+                                    <p className="label">Starting price: </p> <p> {mini.price} $</p>
+                                </div>
+                                <div className="selling-details">
+                                    <p className="label">Currently the highest bid is: </p><p> {mini.currentPrice} $</p>
+                                </div>
+                                <div className="place-bidding">
                                 <input
                                     type="number"
                                     value={bidAmount}
                                     onChange={(e) => setBidAmount(e.target.value)}
                                     placeholder="Enter your bid"
                                 />
-                                <button className="cta-blue" onClick={handlePlaceBid}>Place Bid</button>
-                            </>
+                                <button className="cta-green" onClick={handlePlaceBid}>Place Bidding</button>
+                                </div>
+                            </div>
                         )}
+                            <div className="specs">
+                                <div className="specs-details">
+                                    <p className="label">Pieces:</p> <p>{mini.pieces}</p>
+                                </div>
+                                <div className="specs-details">
+                                    <p className="label">Includes Cards: </p> {!mini.includesCards ? (<p>No</p>) : (<p>Yes</p>)}
+                                </div>
+                                <div className="specs-details">
+                                    <p className="label">Assembled / Colored:</p> {!mini.assembled ? (<p>No</p>) : (<p>Yes</p>) } / {!mini.colored ? (<p>No</p>) : (<p>Yes</p>) }
+                                </div>
+                                <div className="specs-details">
+                                    <p className="label">Condition:</p> <p>{mini.minicondi}</p>
+                                </div>
+                            </div>
+
+                        </div>
+                        <div className="description">
+                            <p>{mini.description}</p>
+                        </div>
+                        {biddingHistory ? (
+                            <div>
+                                {biddingHistory.map(item =>(
+                                    <div className="biddingHistory-details" key={item.id}>
+                                        <p className="gold">{item.username} </p>
+                                        <p style={{ fontSize: '1rem' }}> placed a bid of </p>
+                                        <p className="gold"> {item.bidAmount}$</p>
+                                    </div>
+                                )) }
+                            </div>
+                        ) : null}
+
                     </div>
                 ))}
             </div>
