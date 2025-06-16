@@ -1,5 +1,5 @@
 import {Link, useNavigate } from 'react-router-dom'
-import {getCurrentUser, updateUser} from "../services/apiServices.js";
+import {deleteUser, getCurrentUser, updateUser} from "../services/apiServices.js";
 import {useState} from "react";
 import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
 import {useUser} from "./UserContext.jsx";
@@ -44,6 +44,31 @@ function UpdateUser() {
             setIsLoading(false);
         }
     };
+
+    const handleDeleteUser = async (e) => {
+        e.preventDefault();
+
+        const confirmed = window.confirm("Are you sure you want to delete your account? This action cannot be undone.");
+        if (!confirmed) return;
+
+        setIsLoading(true);
+        setError('');
+
+        try {
+            await deleteUser(currentUser.id);
+            console.log('User deleted successfully');
+
+            setCurrentUser(null);
+            navigate('/');
+        } catch (error) {
+            setError(error.message);
+            console.error('Delete user error:', error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+
 
     if (isLoading) return <div className="loadingDiv">Loading users...</div>
 
@@ -132,7 +157,11 @@ function UpdateUser() {
                         </div>
 
                     </form>
+                    <div>
+                        <button className="cta-red" onClick={handleDeleteUser}>Delete User</button>
+                    </div>
                 </div>
+
 
             </div>
         </div>

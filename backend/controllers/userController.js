@@ -28,8 +28,19 @@ async function updateUser(req, res, next) {
         res.status(500).json({ message: "The query failed", error: err.message });    }
 }
 
+async function deleteUser(req, res, next) {
+    try {
+        const userId = req.user.id;
+        const user = await userModel.deleteUser(userId);
+        res.json(user);
+    } catch (err) {
+        res.status(500).json({ message: "The query failed", error: err.message });
+    }
+}
+
 module.exports = {
     getUsers,
     addUser,
-    updateUser
+    updateUser,
+    deleteUser,
 }

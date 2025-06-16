@@ -1,6 +1,7 @@
 const {resolve} = require("node:dns");
 const db = require("../services/database").config;
 const bcrypt = require("bcrypt");
+const {reject} = require("bcrypt/promises");
 
 const getUsers = () =>
     new Promise((resolve, reject) => {
@@ -59,9 +60,22 @@ const updateUser = async ({ id, name, surname, username, email, password }) => {
     });
 };
 
+const deleteUser = (id) => {
+    return new Promise((resolve, reject) => {
+        db.query("DELETE FROM users WHERE id = ?", [id], (err, results) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(results);
+            }
+        });
+    });
+};
+
 
 module.exports = {
     getUsers,
     registerUser,
     updateUser,
+    deleteUser,
 }

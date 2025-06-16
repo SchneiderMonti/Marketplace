@@ -15,5 +15,6 @@ router.get('/me', auth.authenticateJWT, (req, res) => {
 
 router.post("/update", auth.authenticateJWT, ctrl.updateUser)
 
+router.delete("/delete", auth.authenticateJWT, ctrl.deleteUser)
 
 module.exports = router;

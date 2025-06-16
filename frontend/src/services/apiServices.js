@@ -362,3 +362,17 @@ export const boughtItems = async (cartItems) => {
 
     return await response.json();
 };
+
+
+export const deleteUser = async (id) => {
+    const response = await fetch(`${API_BASE}/users/delete`, {
+        method: 'DELETE',
+        credentials: 'include'
+    });
+
+    if (!response.ok) {
+        return null;
+    }
+    const data = await response.json();
+    return data.minis;
+}
