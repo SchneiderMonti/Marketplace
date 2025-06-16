@@ -175,6 +175,17 @@ const markMinisAsBought = async (ids) => {
     });
 };
 
+const deleteMini = (id) => {
+    return new Promise((resolve, reject) => {
+        db.query("DELETE FROM miniatures WHERE id = ?", [id], (err, results) => {
+            if (err) {
+                reject(err);
+            } else {
+                resolve(results);
+            }
+        });
+    });
+};
 
 module.exports = {
     getMinis,
@@ -184,4 +195,5 @@ module.exports = {
     getMinisByGame,
     PlaceBid,
     markMinisAsBought,
+    deleteMini,
 }

@@ -25,11 +25,11 @@ router.get('/sold', auth.authenticateJWT, purchase.getSoldMinis);
 
 router.get('/bought', auth.authenticateJWT, purchase.getPurchasedMinis);
 
-
 router.get('/request', auth.authenticateJWT, request.getRequest);
 
-
 router.get('/:id', ctrl.getMini)
+
+router.delete('/:id/delete', auth.authenticateJWT, ctrl.deleteMini);
 
 router.post('/:id/bid', auth.authenticateJWT, ctrl.PlaceBid);
 

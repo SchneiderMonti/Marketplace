@@ -1,4 +1,4 @@
-import { getMyMinis } from "../services/apiServices.js";
+import {deleteMini, deleteUser, getMyMinis} from "../services/apiServices.js";
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
@@ -44,6 +44,30 @@ function MySellList() {
                 return "Warhammer The Old Worlds";
             default:
                 return "Unknown Game";
+        }
+    };
+
+    const handleDeleteMini = async (e, id) => {
+        e.preventDefault();
+
+        const confirmed = window.confirm("Are you sure you want to delete this miniature? This action cannot be undone.");
+        if (!confirmed) return;
+
+        setIsLoading(true);
+        setError('');
+
+        try {
+            await deleteMini(id);
+            console.log('Miniature deleted successfully');
+
+            // After deletion, you probably want to refresh the list
+            await fetchMini(); // re-fetch updated list
+
+        } catch (error) {
+            setError(error.message);
+            console.error('Delete miniature error:', error.message);
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -119,7 +143,7 @@ function MySellList() {
                             </div>
 
                             <div className="sold-item-actions">
-                                <button className="cta-red">DELETE</button>
+                                <button className="cta-red" onClick={(e) => handleDeleteMini(e, mini.id)}>DELETE</button>
                                 <button className="cta-blue" >EDIT</button>
                             </div>
                             </Link>

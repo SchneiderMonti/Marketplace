@@ -113,6 +113,18 @@ async function PlaceBid(req, res) {
     }
 }
 
+async function deleteMini(req, res, next) {
+    try {
+        const miniId = req.params.id;
+
+        // You pass the miniId to your model function
+        const result = await miniature.deleteMini(miniId);
+
+        res.json(result);
+    } catch (err) {
+        res.status(500).json({ message: "The query failed", error: err.message });
+    }
+}
 
 
 module.exports = {
@@ -121,4 +133,5 @@ module.exports = {
     getMini,
     getMinisByGame,
     PlaceBid,
+    deleteMini,
 }
