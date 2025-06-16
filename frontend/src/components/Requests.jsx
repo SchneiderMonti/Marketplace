@@ -84,7 +84,7 @@ function Request() {
                     <Link to='/minis/sell'>
                         <p>Your Miniatures</p>
                     </Link>
-                    <Link to="/minis/request">
+                    <Link to="/minis/request" style={{ backgroundColor: "#2B2F31"}}>
                         <p>Incoming Requests</p>
                     </Link>
                     <Link to="/minis/outRequest">

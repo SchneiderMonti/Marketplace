@@ -109,7 +109,7 @@ function UpdateUser() {
                     <Link to="/minis/bought">
                         <p>Your Bought Items</p>
                     </Link>
-                    <Link to="/users/update">
+                    <Link to="/users/update" style={{ backgroundColor: "#2B2F31"}}>
                         <p>Profile Settings</p>
                     </Link>
                 </div>

@@ -29,9 +29,9 @@ export default function NavBar() {
                 setIsDropdownOpen(false);
             }
         };
-        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('click', handleClickOutside);  // change mousedown -> click
         return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('click', handleClickOutside);
         };
     }, []);
 
@@ -66,18 +66,20 @@ export default function NavBar() {
                             </div>
                         </button>
 
-                        {isDropdownOpen && (
-                            <div className="DropdownMenu">
-                                {profileItems.map(({ label, path }) => (
-                                    <Link key={label} to={path} className={`DropdownItem ${location.pathname === path ? 'active' : ''}`}>
-                                        {label}
-                                    </Link>
-                                ))}
-                            </div>
-                        )}
+
                     </div>
                 </div>
+
             </div>
+            {isDropdownOpen && (
+                <div className="DropdownMenu">
+                    {profileItems.map(({ label, path }) => (
+                        <Link key={label} to={path} className={`DropdownItem ${location.pathname === path ? 'active' : ''}`}>
+                            {label}
+                        </Link>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }

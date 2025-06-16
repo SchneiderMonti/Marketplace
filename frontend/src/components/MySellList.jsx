@@ -84,7 +84,7 @@ function MySellList() {
             <div className="profile-page-container">
 
                 <div className="profile-sidebar">
-                    <Link to='/minis/sell'>
+                    <Link to='/minis/sell' style={{ backgroundColor: "#2B2F31"}}>
                         <p>Your Miniatures</p>
                     </Link>
                     <Link to="/minis/request">

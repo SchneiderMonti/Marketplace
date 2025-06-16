@@ -57,7 +57,7 @@ function SoldItems() {
                     <Link to="/minis/outRequest">
                         <p>Outgoing Requests</p>
                     </Link>
-                    <Link to="/minis/sold">
+                    <Link to="/minis/sold" style={{ backgroundColor: "#2B2F31"}}>
                         <p>Your Sold Items</p>
                     </Link>
                     <Link to="/minis/bought">

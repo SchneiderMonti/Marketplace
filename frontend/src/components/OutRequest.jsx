@@ -55,7 +55,7 @@ function OutRequest() {
                     <Link to="/minis/request">
                         <p>Incoming Requests</p>
                     </Link>
-                    <Link to="/minis/outRequest">
+                    <Link to="/minis/outRequest" style={{ backgroundColor: "#2B2F31"}}>
                         <p>Outgoing Requests</p>
                     </Link>
                     <Link to="/minis/sold">
