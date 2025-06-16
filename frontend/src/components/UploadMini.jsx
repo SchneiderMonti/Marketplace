@@ -3,6 +3,7 @@ import { useState } from 'react';
 import NavBarLoggedIn from '../components/NavBarLoggedIn.jsx';
 import { useUser } from './UserContext.jsx';
 import { createMiniature } from '../services/apiServices.js';
+import {toast} from "react-toastify";
 
 function CreateMiniaturePage() {
     const [step, setStep] = useState(1);
@@ -34,9 +35,11 @@ function CreateMiniaturePage() {
             const result = await createMiniature(formData, formData.images);
             console.log('Mini created:', result);
             navigate(`/minis/game/${formData.game}`);
+            toast.success("Success! Your Mini is now on the Market!");
         } catch (error) {
             setError(error.message);
             console.error('Mini creation error:', error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }
@@ -54,6 +57,9 @@ function CreateMiniaturePage() {
                             <option value="1">Warhammer Age of Sigmar</option>
                             <option value="2">Warhammer The Old World</option>
                         </select>
+                        <p>What Miniatures do you sell?</p>
+                        <input type="text" value={formData.title} onChange={(e) => setFormData({...formData, title: e.target.value})} required />
+                        <br />
                         <div className="Nav">
                             <button className="cta-blue" type="button" onClick={() => setStep(2)}>Next</button>
                         </div>
@@ -62,9 +68,6 @@ function CreateMiniaturePage() {
             case 2:
                 return (
                     <>
-                        <p>Title:</p>
-                        <input type="text" value={formData.title} onChange={(e) => setFormData({...formData, title: e.target.value})} required />
-
                         <p>Number of Pieces:</p>
                         <input type="number" value={formData.pieces} onChange={(e) => setFormData({...formData, pieces: e.target.value})} required />
 
@@ -79,13 +82,13 @@ function CreateMiniaturePage() {
 
                         <p>Condition:</p>
                         <select value={formData.minicondi} onChange={(e) => setFormData({...formData, minicondi: e.target.value})} required>
-                            <option value="" disabled hidden>What condition is your Mini in?</option>
+                            <option value="" disabled hidden>What do they look like?</option>
                             <option value="0">Bad</option>
                             <option value="1">Used</option>
                             <option value="2">Good</option>
                             <option value="3">Excellent</option>
                         </select>
-
+                        <br />
                         <div className="Nav">
                             <button className="cta-red" type="button" onClick={() => setStep(1)}>Back</button>
                             <button className="cta-blue" type="button" onClick={() => setStep(3)}>Next</button>
@@ -95,12 +98,12 @@ function CreateMiniaturePage() {
             case 3:
                 return (
                     <>
-                        <p>Price:</p>
+                        <p>What is the Price for the Miniature(s)?</p>
                         <input type="number" value={formData.price} onChange={(e) => setFormData({...formData, price: e.target.value})} required />
 
-                        <p>Is Auction:</p>
+                        <p>Is this an Auction?</p>
                         <input type="checkbox" checked={formData.isAuction} onChange={(e) => setFormData({...formData, isAuction: e.target.checked})} />
-
+                        <br />
                         <div className="Nav">
                             <button className="cta-red" type="button" onClick={() => setStep(2)}>Back</button>
                             <button className="cta-blue" type="button" onClick={() => setStep(4)}>Next</button>
@@ -110,12 +113,21 @@ function CreateMiniaturePage() {
             case 4:
                 return (
                     <>
-                        <p>Description:</p>
-                        <textarea value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} />
-
                         <p>Upload Images:</p>
                         <input type="file" multiple accept="image/*" onChange={(e) => setFormData({...formData, images: Array.from(e.target.files)})} />
-
+                        <br />
+                        <div className="Nav">
+                            <button className="cta-red" type="button" onClick={() => setStep(3)}>Back</button>
+                            <button className="cta-blue" type="button" onClick={() => setStep(5)}>Next</button>
+                        </div>
+                    </>
+                );
+            case 5:
+                return (
+                    <>
+                        <p>Description your Miniatures:</p>
+                        <textarea value={formData.description} onChange={(e) => setFormData({...formData, description: e.target.value})} />
+                        <br />
                         <div className="Nav">
                             <button className="cta-red" type="button" onClick={() => setStep(3)}>Back</button>
                             <button className="cta-blue" type="button" onClick={handleCreateMini}>Create Miniature</button>
@@ -124,6 +136,7 @@ function CreateMiniaturePage() {
                 );
             default:
                 return null;
+
         }
     };
 

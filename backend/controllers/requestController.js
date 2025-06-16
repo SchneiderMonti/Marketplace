@@ -75,7 +75,6 @@ function getRequest(req, res, next) {
 module.exports = {
     processPurchase,
     getOutRequests,
-    getSoldMinis,
     SendRequest,
     getRequest,
 }

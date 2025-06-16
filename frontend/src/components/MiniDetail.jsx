@@ -40,7 +40,7 @@ function MiniById() {
 
     const handlePlaceBid = async () => {
         if (!currentUser) {
-            alert("You need to be logged in to place biddings!");
+            toast.error("You need to be logged in to place biddings!");
             navigate("/login");
         } else {
 
@@ -51,7 +51,7 @@ function MiniById() {
                 await fetchMini();  // refresh data after bid
             } catch (err) {
                 console.error("Bid failed:", err);
-                alert(err.message);
+                toast.error(err.message);
             }
         }
     };

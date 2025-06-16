@@ -21,6 +21,7 @@ html, body, #root {
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  margin-bottom: 2rem;
 }
 
 .NavBar {
@@ -197,6 +198,7 @@ html, body, #root {
   display: flex;
   justify-content: center;
   flex-direction: column;
+  /*align-items: center;*/
 }
 
 .register-edit-form input {
@@ -221,6 +223,7 @@ input {
 
 textarea {
   width: 100%;
+  height: 10rem;
   background-color: #EBEBEB;
   color: #2B2F31;
   padding: 0.5rem;
@@ -741,6 +744,20 @@ h4 {
   border-radius: 0;
 }
 
+.cta-green {
+  display: flex;
+  padding: 11px 33px;
+  text-decoration: none;
+  font-size: 1rem;
+  color: #EBEBEB;
+  background: #4B8B3B;
+  transition: 1s;
+  transform: skewX(-15deg);
+  border: none;
+  cursor: pointer;
+  border-radius: 0;
+}
+
 .UpdateUser {
   display: flex;
   width: 100%;
@@ -782,3 +799,4 @@ select {
   color: #2B2F31;
   font-size: 1.2rem;
 }
+

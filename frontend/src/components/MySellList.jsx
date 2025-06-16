@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
+import {toast} from "react-toastify";
 
 function MySellList() {
     const [minis, setMinis] = useState([]);
@@ -59,13 +60,12 @@ function MySellList() {
         try {
             await deleteMini(id);
             console.log('Miniature deleted successfully');
-
-            // After deletion, you probably want to refresh the list
             await fetchMini(); // re-fetch updated list
-
+            toast.success('Miniature deleted successfully!');
         } catch (error) {
             setError(error.message);
             console.error('Delete miniature error:', error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }
@@ -136,7 +136,9 @@ function MySellList() {
                                     <p>Game: {getGameName(mini.game)}</p>
                                 </div>
                                 <div>
-                                    {mini.isAuction ? `Bidding Count:${mini.bidCount}` : `Request Count:${mini.requestCount}`}
+                                    {mini.isAuction
+                                        ? `Bidding Count: ${mini.bidCount ?? 0}`
+                                        : `Request Count: ${mini.requestCount ?? 0}`}
                                 </div>
                             </div>
                             </div>
@@ -147,7 +149,7 @@ function MySellList() {
                                     <button className="cta-blue" >EDIT</button>
                                 </Link>
                                 <Link to={`/minis/${mini.id}`}>
-                                    <button className="cta-blue">DETAILS</button>
+                                    <button className="cta-green">DETAILS</button>
                                 </Link>
 
                             </div>

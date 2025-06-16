@@ -146,7 +146,7 @@ function Request() {
                                     <button className="cta-blue">Look at details</button>
                                 </Link>
                                 <button
-                                    className="cta-blue"
+                                    className="cta-green"
                                     onClick={async () => {
                                         const confirm = window.confirm(`Are you sure you want to sell to "${mini.buyerUsername}"?`);
                                         if (confirm) {

@@ -9,6 +9,7 @@ export default function NavBar() {
     const dropdownRef = useRef(null);
 
     const navItems = [
+
         { label: 'Marketplace', path: '/' },
         { label: 'Discussions', path: '/Form' }
     ];
@@ -42,14 +43,20 @@ export default function NavBar() {
                 </div>
 
                 <div className="NavButtons">
-                    {navItems.map(({ label, path }) => (
-                        <div
-                            key={label}
-                            className={`NavButtonWrapper ${location.pathname === path ? 'active' : ''}`}
-                        >
-                            <Link to={path} className="NavButton">{label}</Link>
-                        </div>
-                    ))}
+                    {navItems.map(({ label, path }) => {
+                        const isActive =
+                            (path === '/' && (location.pathname === '/' || location.pathname.startsWith('/minis/game')))
+                            || location.pathname === path;
+
+                        return (
+                            <div
+                                key={label}
+                                className={`NavButtonWrapper ${isActive ? 'active' : ''}`}
+                            >
+                                <Link to={path} className="NavButton">{label}</Link>
+                            </div>
+                        );
+                    })}
 
                     {/* Dropdown Profile */}
                     <div className={`ProfileButtonWrapper ${profileItems.some(item => item.path === location.pathname) ? 'active' : ''}`} ref={dropdownRef}>

@@ -83,35 +83,7 @@ function getMinisByGame(req, res, next) {
         });
 }
 
-async function PlaceBid(req, res) {
-    const id = req.params.id;  // miniatureId
-    const userId = req.user.id;
-    const bidAmount = parseFloat(req.body.bidAmount);
 
-    try {
-        // 1️⃣ Get current price from DB
-        const existingMini = await miniature.getMini(id); // This should give you the full mini object
-        const currentMini = existingMini[0]; // because you likely return an array
-
-        const currentHighest = currentMini.currentPrice || currentMini.price;
-
-        if (bidAmount <= currentHighest) {
-            return res.status(400).json({ message: "Your bid must be higher than the current price!" });
-        }
-
-        // 2️⃣ Update the miniature's currentPrice
-        await miniature.PlaceBid(id, bidAmount);
-
-        // 3️⃣ Insert into bidding_history
-        await bidding.addBidding({ id, userId, bidAmount });
-
-        res.json({ message: "Bid successfully placed!" });
-
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ message: "Server error" });
-    }
-}
 
 async function deleteMini(req, res, next) {
     try {
@@ -186,7 +158,6 @@ module.exports = {
     getMinis,
     getMini,
     getMinisByGame,
-    PlaceBid,
     deleteMini,
     updateMini,
 }

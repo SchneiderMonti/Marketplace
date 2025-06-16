@@ -42,7 +42,7 @@ function App() {
                 <Route path="/minis/add" element={<UploadMini />} />
                 <Route path="/minis/:id/update" element={<UpdateMiniature />} />
             </Routes>
-            <ToastContainer position="top-right" autoClose={2000} />
+            <ToastContainer position="bottom-right" autoClose={3000} />
         </Router>
         </UserProvider>
             )

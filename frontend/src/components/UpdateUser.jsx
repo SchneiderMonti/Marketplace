@@ -3,6 +3,7 @@ import {deleteUser, getCurrentUser, updateUser} from "../services/apiServices.js
 import {useState} from "react";
 import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
 import {useUser} from "./UserContext.jsx";
+import {toast} from "react-toastify";
 
 
 function UpdateUser() {
@@ -33,13 +34,15 @@ function UpdateUser() {
             console.log('User updated:', updatedUser);
             const user = await getCurrentUser();
             setCurrentUser(user)
+            toast.success('User updated!');
 
-            navigate('/')
+            navigate('/minis/sell');
 
 
         } catch (error) {
             setError(error.message);
             console.error('Create user error:', error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }
@@ -57,12 +60,13 @@ function UpdateUser() {
         try {
             await deleteUser(currentUser.id);
             console.log('User deleted successfully');
-
             setCurrentUser(null);
             navigate('/logout');
+            toast.success('User deleted successfully');
         } catch (error) {
             setError(error.message);
             console.error('Delete user error:', error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }
@@ -151,16 +155,18 @@ function UpdateUser() {
                             value={newUserPassword}
                             onChange={(e) => setNewUserPassword(e.target.value)}
                         />
-
-                        <div className="UpdateUserButton">
+                        <br />
+                        <div className="Nav">
+                            <button className="cta-red" onClick={handleDeleteUser}>Delete User</button>
                             <button type="submit" className="cta-blue">Save changes</button>
                         </div>
 
                     </form>
-                    <div>
-                        <button className="cta-red" onClick={handleDeleteUser}>Delete User</button>
-                    </div>
+
+
+
                 </div>
+
 
 
             </div>

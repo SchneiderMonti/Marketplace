@@ -22,7 +22,17 @@ const getBiddingHistory = (id) =>
         );
     });
 
+const PlaceBid = (id, newPrice) =>
+    new Promise((resolve, reject) => {
+        db.query(
+            "UPDATE miniatures SET currentPrice = ? WHERE id = ?",
+            [newPrice, id],
+            (err, results) => err ? reject(err) : resolve(results)
+        );
+    });
+
 module.exports = {
     addBidding,
-    getBiddingHistory
+    getBiddingHistory,
+    PlaceBid,
 };

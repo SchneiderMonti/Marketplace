@@ -3,6 +3,7 @@ import {createUser} from "../services/apiServices.js";
 import {useEffect, useState} from "react";
 import NavBar from "../components/NavBar";
 import {useUser} from "./UserContext.jsx";
+import {toast} from "react-toastify";
 
 
 function RegisterUserPage() {
@@ -29,7 +30,7 @@ function RegisterUserPage() {
                 email: newUserEmail,
                 password: newUserPassword,
             };
-
+            toast.success('User created');
             const createdUser = await createUser(newUser);
             console.log('User created:', createdUser);
 
@@ -38,6 +39,7 @@ function RegisterUserPage() {
         } catch (error) {
             setError(error.message);
             console.error('Create user error:', error.message);
+            toast.error(error.message);
         } finally {
             setIsLoading(false);
         }
