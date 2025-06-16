@@ -187,6 +187,63 @@ const deleteMini = (id) => {
     });
 };
 
+const updateMini = async ({ id, userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards }) => {
+    return new Promise((resolve, reject) => {
+
+        const sql = `
+            UPDATE miniatures
+            SET 
+                userId = ?, 
+                game = ?, 
+                title = ?, 
+                pieces = ?, 
+                assembled = ?, 
+                colored = ?, 
+                minicondi = ?, 
+                price = ?, 
+                isAuction = ?, 
+                image = ?, 
+                description = ?, 
+                includesCards = ?
+            WHERE id = ?
+        `;
+
+        const values = [
+            userId,
+            game,
+            title,
+            pieces,
+            assembled,
+            colored,
+            minicondi,
+            price,
+            isAuction,
+            image,
+            description,
+            includesCards ?? false,
+            id // 🔥 important: the miniature's id!
+        ];
+
+        db.query(sql, values, (err, result) => {
+            if (err) return reject(err);
+            resolve(result);
+        });
+    });
+};
+
+const deleteImagesForMini = async (miniatureId) => {
+    return new Promise((resolve, reject) => {
+        const sql = `
+            DELETE FROM miniature_images
+            WHERE miniature_id = ?
+        `;
+        db.query(sql, [miniatureId], (err, result) => {
+            if (err) return reject(err);
+            resolve(result);
+        });
+    });
+};
+
 module.exports = {
     getMinis,
     addMinis,
@@ -196,4 +253,6 @@ module.exports = {
     PlaceBid,
     markMinisAsBought,
     deleteMini,
+    updateMini,
+    deleteImagesForMini,
 }

@@ -31,6 +31,8 @@ router.get('/:id', ctrl.getMini)
 
 router.delete('/:id/delete', auth.authenticateJWT, ctrl.deleteMini);
 
+router.put('/:id', auth.authenticateJWT, upload.array('images'), ctrl.updateMini);
+
 router.post('/:id/bid', auth.authenticateJWT, ctrl.PlaceBid);
 
 router.get('/:id/history', bidding.getHistroy);

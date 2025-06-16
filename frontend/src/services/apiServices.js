@@ -389,3 +389,35 @@ export const deleteMini = async (miniId) => {
     const data = await response.json();
     return data.minis;
 }
+
+export const updateMini = async (id, miniData, images) => {
+    const formData = new FormData();
+
+    formData.append('game', miniData.game);
+    formData.append('title', miniData.title);
+    formData.append('pieces', miniData.pieces);
+    formData.append('assembled', miniData.assembled ? 1 : 0);
+    formData.append('colored', miniData.colored ? 1 : 0);
+    formData.append('includesCards', miniData.cards ? 1 : 0);
+    formData.append('minicondi', miniData.minicondi);
+    formData.append('price', miniData.price);
+    formData.append('isAuction', miniData.isAuction ? 1 : 0);
+    formData.append('description', miniData.description);
+
+    for (let file of images) {
+        formData.append("images", file);
+    }
+
+    const response = await fetch(`${API_BASE}/minis/${id}`, {
+        method: 'PUT',
+        credentials: 'include',
+        body: formData
+    });
+
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Failed to update miniature');
+    }
+
+    return await response.json();
+};

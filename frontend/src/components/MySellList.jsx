@@ -109,7 +109,6 @@ function MySellList() {
                     {minis.map(mini => (
 
                         <div key={mini.id} className="sold-item-card">
-                            <Link to={`/minis/${mini.id}`}>
 
                             <div className={`sold-item-header ${mini.isAuction ? 'auction' : 'fixed'}`}>
                                 {mini.isAuction ? 'Auction' : 'Fixed Price'}
@@ -144,9 +143,14 @@ function MySellList() {
 
                             <div className="sold-item-actions">
                                 <button className="cta-red" onClick={(e) => handleDeleteMini(e, mini.id)}>DELETE</button>
-                                <button className="cta-blue" >EDIT</button>
+                                <Link to={`/minis/${mini.id}/update`}>
+                                    <button className="cta-blue" >EDIT</button>
+                                </Link>
+                                <Link to={`/minis/${mini.id}`}>
+                                    <button className="cta-blue">DETAILS</button>
+                                </Link>
+
                             </div>
-                            </Link>
                         </div>
                     ))}
                 </div>
