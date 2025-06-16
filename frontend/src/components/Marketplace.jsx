@@ -60,14 +60,13 @@ function Marketplace() {
         <div className="UserScreen">
             {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
 
-            <div className="filters" style={{ padding: "20px" }}>
+            <div className="filters">
 
 
                 <select
                     className="cta-yellow"
                     value={sortOption}
                     onChange={(e) => setSortOption(e.target.value)}
-                    style={{ marginRight: "10px", padding: "5px" }}
                 >
                     <option value="">Sort by</option>
                     <option value="priceLowHigh">Price Low to High</option>
@@ -80,7 +79,6 @@ function Marketplace() {
                     className="cta-yellow"
                     value={typeFilter}
                     onChange={(e) => setTypeFilter(e.target.value)}
-                    style={{ padding: "5px" }}
                 >
                     <option value="">All Types</option>
                     <option value="auction">Auctions Only</option>
@@ -92,7 +90,6 @@ function Marketplace() {
                     placeholder="Search by title..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{ marginRight: "10px", padding: "5px" }}
                 />
                 <Link to={`/minis/add`}>
                     <button className="cta-green">Upload Yours!</button>

@@ -180,7 +180,7 @@ function MiniById() {
                                 {biddingHistory.map(item =>(
                                     <div className="biddingHistory-details" key={item.id}>
                                         <p className="gold">{item.username} </p>
-                                        <p style={{ fontSize: '1rem' }}> placed a bid of </p>
+                                        <p> placed a bid of </p>
                                         <p className="gold"> {item.bidAmount}$</p>
                                     </div>
                                 )) }

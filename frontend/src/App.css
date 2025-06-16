@@ -121,6 +121,7 @@ html, body, #root {
   /*justify-content: center;*/
   justify-content: space-between;
   margin: 0 128px;
+  padding: 16px;
   border-bottom: #EBEBEB 1px solid;
 }
 
@@ -739,6 +740,7 @@ h4 {
 
 .cta-red {
   display: flex;
+  align-self: center;
   padding: 11px 33px;
   text-decoration: none;
   font-size: 1rem;
@@ -782,7 +784,8 @@ h4 {
 .cta-yellow {
   display: flex;
   height: 42px;
-  padding: 11px 33px;
+  padding: 0;
+  margin: 0;
   text-decoration: none;
   font-size: 1rem;
   color: #202020;
@@ -998,4 +1001,288 @@ select {
 
 .gold {
   color: #CDA434;
+}
+
+/* HOMEPAGE - Mobile responsiveness */
+
+@media (max-width: 768px) {
+
+  html, body, #root {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    color: #F4F4F4;
+    background-color: #1A1C1D;
+    font-family: "Orbitron", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: bold;
+    font-style: normal;
+    box-sizing: border-box;
+  }
+
+  *, *::before, *::after {
+    box-sizing: inherit;
+  }
+
+
+  .homepageLogo img {
+    width: auto;
+    height: 100px;
+  }
+
+  .homepagePictures {
+    flex-wrap: wrap;
+    padding: 0 16px;
+    gap: 16px;
+  }
+
+  .homepagePictures a {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .homepagePictures img {
+    width: 100%;
+    height: auto;
+  }
+
+
+  /* NAVBAR */
+  .NavBar {
+    width: 100%;
+    background-color: #476F86;
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid #333;
+    overflow: initial;
+  }
+
+  .NavLogo {
+    font-size: 1.5rem;
+  }
+
+  .NavBarContent {
+    flex-direction: row;
+    width: max-content;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .profileIcon {
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .NavButtons {
+    /*flex-direction: column;*/
+    gap: 0;
+    display: flex;
+    align-items: center;
+    /*margin-top: 12px;*/
+  }
+
+  .NavButton {
+    font-size: 1rem;
+    padding: 0 16px;
+    display: flex;
+  }
+
+
+  .ProfileButtonWrapper {
+    width: 50px;
+    height: 90px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .DropdownMenu {
+    position: absolute;
+    /*top: 0;*/
+    display: flex;
+    right: 0;
+    /*justify-content: center;*/
+    background-color: #476F86;
+    z-index: 99;
+    font-size: 1.3rem;
+    width: max-content;
+    /*padding: 10px;*/
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  }
+
+  .NavButtonWrapper.active::before {
+    display: none; /* Disable blue background highlight on mobile */
+  }
+
+  .filters {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 32px 0 32px;
+    border-bottom: #EBEBEB 1px solid;
+  }
+
+  .filters a {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 16px;
+    margin: 0;
+    padding: 0 32px 16px 32px;
+  }
+
+  .search {
+    margin: 0;
+    width: 100%;
+    background-color: #EBEBEB;
+    color: #2B2F31;
+  }
+
+  .UserScreen {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-grid {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .miniature-images {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+  }
+
+  .image-container {
+    width: 60%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  .miniature-image-detail {
+    height: auto;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .image-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 20%;
+    font-size: 1rem;
+    background: rgba(26, 28, 29, 0);
+  }
+
+  .Info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .detail-auction {
+    display: flex;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+
+  .specs {
+    display: flex;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+
+  .description {
+    display: flex;
+    width: 80%;
+    font-size: 0.8rem;
+  }
+
+  .description p {
+    margin: 0;
+    padding: 0;
+  }
+
+  .biddingHistory-details {
+    display: flex;;
+    justify-content: center;
+    width: 100%;
+    margin: 0.1rem;
+    font-size: 0.8rem;
+  }
+
+  p.gold {
+    font-size: 0.8rem;
+  }
+
+  p {
+    font-size: 0.8rem;
+  }
+
+  .user-grid {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 32px;
+  }
+
+
+  .mini-image {
+    width: 100%;
+    height: 400px; /* fixed height you want */
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 0;
+    background-color: inherit;
+  }
+
+  .mini-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .register-edit-form {
+    width: 70%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    /*align-items: center;*/
+  }
+
+.profile-sidebar {
+  display: none;
+}
+
+.sold-items-grid {
+  width: 100%;
+  padding: 0;
+}
+
+.profile-page-grid {
+  padding: 0;
+}
+
 }
