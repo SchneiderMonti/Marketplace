@@ -59,7 +59,7 @@ function UpdateUser() {
             console.log('User deleted successfully');
 
             setCurrentUser(null);
-            navigate('/');
+            navigate('/logout');
         } catch (error) {
             setError(error.message);
             console.error('Delete user error:', error.message);

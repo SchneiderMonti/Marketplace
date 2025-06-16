@@ -1,16 +1,18 @@
 import {Link, useNavigate } from 'react-router-dom'
 import {createUser} from "../services/apiServices.js";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import NavBar from "../components/NavBar";
+import {useUser} from "./UserContext.jsx";
 
 
 function RegisterUserPage() {
     const [newUserName, setNewUserName] = useState("");
     const [newUserSurname, setNewUserSurname] = useState("");
     const [newUserEmail, setNewUserEmail] = useState("");
-    const [newUserHandle, setNewUserHandle] = useState();
+    const [newUserHandle, setNewUserHandle] = useState("");
     const [newUserPassword, setNewUserPassword] = useState("");
     const [isLoading, setIsLoading] = useState(false);
+    const { currentUser } = useUser();
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
@@ -31,7 +33,6 @@ function RegisterUserPage() {
             const createdUser = await createUser(newUser);
             console.log('User created:', createdUser);
 
-            navigate('/')
 
 
         } catch (error) {
@@ -41,6 +42,14 @@ function RegisterUserPage() {
             setIsLoading(false);
         }
     };
+
+    // Prevents the LoginPage to navigate the user (-1) when logged in
+    useEffect(() => {
+        if (currentUser) {
+            navigate("/") // If the user is logged in = navigate to the homepage!
+            console.log(currentUser)
+        }
+    }, [currentUser])
 
     if (isLoading) return <div className="loadingDiv">Loading users...</div>
 
