@@ -101,9 +101,13 @@ function SoldItems() {
                                         {/* You can add more details later */}
                                     </div>
                                     <div className="sold-item-buyer">
-                                        <p>You bought this miniature from: {mini.sellerUsername}</p>
-                                        <p>for the price of: {mini.currentPrice} $</p>
-                                        <p>His email address: {mini.sellerEmail}</p>
+                                        <p className="label">Bought from:</p> <p className="gold"> {mini.sellerUsername}</p>
+                                    </div>
+                                    <div className="sold-item-buyer">
+                                        <p className="label">for the price of:</p> <p className="gold"> {mini.currentPrice} $</p>
+                                    </div>
+                                    <div className="sold-item-buyer">
+                                        <p className="label">Email Address:</p> <p className="gold"> {mini.sellerEmail}</p>
                                     </div>
                                 </div>
                             </div>

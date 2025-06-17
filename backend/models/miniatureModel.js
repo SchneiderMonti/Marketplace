@@ -8,20 +8,43 @@ const getMinis = (userId) =>
 
             const promises = miniatures.map(mini => {
                 return new Promise((res, rej) => {
-                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
+                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], async (err2, images) => {
                         if (err2) return rej(err2);
+
                         const publicImages = images.map(img => ({
                             ...img,
                             url: `http://localhost:3000/${img.path}`
                         }));
-                        res({ ...mini, images: publicImages });
+
+                        // Fetch bid count (number of bids)
+                        const bidCount = await new Promise((resolveCount, rejectCount) => {
+                            db.query("SELECT COUNT(*) as totalBids FROM bidding WHERE miniatureId = ?", [mini.id], (err3, result1) => {
+                                if (err3) return rejectCount(err3);
+                                resolveCount(result1[0].totalBids || 0);
+                            });
+                        });
+
+                        // Fetch request count
+                        const requestCount = await new Promise((resolveCount, rejectCount) => {
+                            db.query("SELECT COUNT(*) as totalRequests FROM requests WHERE miniatureId = ?", [mini.id], (err4, result2) => {
+                                if (err4) return rejectCount(err4);
+                                resolveCount(result2[0].totalRequests || 0);
+                            });
+                        });
+
+                        res({
+                            ...mini,
+                            images: publicImages,
+                            bidCount: bidCount,       // <-- now correct
+                            requestCount: requestCount
+                        });
                     });
                 });
             });
 
             try {
-                const minisWithImages = await Promise.all(promises);
-                resolve({ minis: minisWithImages });
+                const minisWithData = await Promise.all(promises);
+                resolve({ minis: minisWithData });
             } catch (e) {
                 reject(e);
             }

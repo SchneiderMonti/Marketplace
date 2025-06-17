@@ -103,7 +103,7 @@ function OutRequest() {
                                         <p>Game: {mini.game}</p>
 
                                         <div className="sold-item-buyer">
-                                            <p>Your message: {mini.requestText} </p>
+                                            <p className="label">Your message: </p> <p className="gold"> {mini.requestText} </p>
                                         </div>
                                     </div>
                                 </div>

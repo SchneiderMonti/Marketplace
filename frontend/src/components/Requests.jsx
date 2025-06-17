@@ -134,9 +134,13 @@ function Request() {
                                         {/* You can add more details later */}
                                     </div>
                                     <div className="sold-item-buyer">
-                                        <p>Get in contact with the "{mini.buyerUsername}" to get specific!</p>
-                                        <p>His email address: {mini.buyerEmail}</p>
-                                        <p className="requestText"> {mini.requestText}</p>
+                                        <p className="label">Request sent by:</p> <p className="gold">"{mini.buyerUsername}"</p>
+                                    </div>
+                                    <div className="sold-item-buyer">
+                                        <p className="label">Email Address:</p> <p className="gold"> {mini.buyerEmail}</p>
+                                    </div>
+                                    <div className="sold-item-buyer">
+                                        <p className="label">Message:</p> <p className="gold"> {mini.requestText}</p>
                                     </div>
                                 </div>
                             </div>

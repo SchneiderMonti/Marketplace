@@ -95,15 +95,11 @@ function SoldItems() {
                                             : `Fixed Price: ${mini.price} $`}
                                     </p>
 
-                                    <div className="sold-item-details">
-                                        {/*<p>Pieces: {mini.pieces}</p>*/}
-                                        {/*<p>Condition: {mini.minicondi}</p>*/}
-                                        {/*/!* You can add more details later *!/*/}
+                                    <div className="sold-item-buyer">
+                                        <p className="label">Item sold to:</p> <p className="gold"> {mini.buyerUsername}</p>
                                     </div>
                                     <div className="sold-item-buyer">
-                                        <p>Item sold to: {mini.buyerUsername}</p>
-                                        <p>for the price of: {mini.currentPrice} $</p>
-
+                                        <p className="label">for the price of:</p> <p className="gold"> {mini.currentPrice} $</p>
                                     </div>
                                 </div>
                             </div>

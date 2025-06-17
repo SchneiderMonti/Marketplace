@@ -137,8 +137,14 @@ function MySellList() {
                                 </div>
                                 <div>
                                     {mini.isAuction
-                                        ? `Bidding Count: ${mini.bidCount ?? 0}`
-                                        : `Request Count: ${mini.requestCount ?? 0}`}
+                                        ? <div className="sold-item-buyer">
+                                            <p className="label">Bidding Count:</p>
+                                            <p className="gold">{mini.bidCount ?? 0}</p>
+                                        </div>
+                                        : <div className="sold-item-buyer">
+                                            <p className="label">Request Count: </p>
+                                            <p className="gold">{mini.requestCount ?? 0} </p>
+                                        </div>}
                                 </div>
                             </div>
                             </div>
