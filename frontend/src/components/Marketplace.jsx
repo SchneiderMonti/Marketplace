@@ -62,7 +62,7 @@ function Marketplace() {
 
             <div className="filters">
 
-
+                <div className="yellow-cta">
                 <select
                     className="cta-yellow"
                     value={sortOption}
@@ -84,6 +84,7 @@ function Marketplace() {
                     <option value="auction">Auctions Only</option>
                     <option value="fixed">Fixed Price Only</option>
                 </select>
+                </div>
                 <input
                     className="search"
                     type="text"
