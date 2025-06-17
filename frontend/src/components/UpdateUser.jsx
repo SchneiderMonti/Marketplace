@@ -1,6 +1,6 @@
 import {Link, useNavigate } from 'react-router-dom'
 import {deleteUser, getCurrentUser, updateUser} from "../services/apiServices.js";
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import NavBarLoggedIn from "../components/NavBarLoggedIn.jsx";
 import {useUser} from "./UserContext.jsx";
 import {toast} from "react-toastify";
@@ -16,6 +16,14 @@ function UpdateUser() {
     const [error, setError] = useState('');
     const {setCurrentUser, currentUser} = useUser();
     const navigate = useNavigate();
+
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate("/login");
+            toast.error("You need to sign up first!");
+        }
+    }, [])
 
     const handleUpdateUser = async (e) => {
         e.preventDefault();

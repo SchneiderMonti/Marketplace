@@ -359,8 +359,8 @@ a:hover {
 
 .mini-card.fixed {
   background: #2B2F31;
-  max-width: 290px;
-  max-height: 471px;
+  /*max-width: 290px;*/
+  /*max-height: 471px;*/
   min-height: 471px;
   border-radius: 32px;
   padding: 0;
@@ -375,8 +375,8 @@ a:hover {
 
 .mini-card.auction {
   background: #476F86;
-  max-width: 290px;
-  max-height: 471px;
+  /*max-width: 290px;*/
+  /*max-height: 471px;*/
   min-height: 471px;
   border-radius: 32px;
   padding: 0;

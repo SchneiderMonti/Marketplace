@@ -39,7 +39,6 @@ function App() {
                 <Route path="/minis/outRequest" element={<OutRequest />} />
                 <Route path="/minis/sold" element={<SoldItems />} />
                 <Route path="/minis/bought" element={<BoughtItems />} />
-                <Route path="/minis" element={<Marketplace />} />
                 <Route path="/minis/add" element={<UploadMini />} />
                 <Route path="/minis/:id/update" element={<UpdateMiniature />} />
                 {/* Catch-all 404 route */}

@@ -5,7 +5,6 @@ import { useUser } from './UserContext.jsx';
 import {getMiniById, updateMini} from '../services/apiServices.js';
 import {toast} from "react-toastify";
 
-
 function UpdateMiniature() {
     const [game, setGame] = useState('');
     const [title, setTitle] = useState('');
@@ -24,6 +23,12 @@ function UpdateMiniature() {
     const navigate = useNavigate();
     const { id } = useParams();
 
+    useEffect(() => {
+        if (!currentUser) {
+            navigate("/login");
+            toast.error("You need to sign up first!");
+        }
+    }, [])
 
 
     const handleUpdateMini = async (e) => {

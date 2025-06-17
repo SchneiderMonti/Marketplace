@@ -4,9 +4,11 @@ import { Link, useParams } from 'react-router-dom';
 import NavBar from "./NavBar.jsx";
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
+import NotFoundPage from "./NotFoundPage.jsx";
 
 function Marketplace() {
     const [minis, setMinis] = useState([]);
+    const [error, setError] = useState('');
     const [filteredMinis, setFilteredMinis] = useState([]);
     const [searchTerm, setSearchTerm] = useState("");
     const [sortOption, setSortOption] = useState("");
@@ -18,12 +20,20 @@ function Marketplace() {
         async function fetchMinis() {
             try {
                 const data = await getMinisByGame(id);
+
+                if (!data || data.length === 0) {
+                    setError("No miniatures found for this game.");
+                    return;
+                }
+
                 setMinis(data);
                 setFilteredMinis(data);
             } catch (err) {
                 console.error(err);
+                setError(err.message);
             }
         }
+
         fetchMinis();
     }, [id]);
 
@@ -55,6 +65,8 @@ function Marketplace() {
 
         setFilteredMinis(filtered);
     }, [searchTerm, sortOption, typeFilter, minis]);
+
+    if (error) return <NotFoundPage />
 
     return (
         <div className="UserScreen">

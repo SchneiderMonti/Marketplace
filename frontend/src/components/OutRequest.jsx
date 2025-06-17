@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import { useUser } from './UserContext.jsx';
+import {toast} from "react-toastify";
 
 function OutRequest() {
     const [minis, setMinis] = useState([]);
@@ -10,6 +11,13 @@ function OutRequest() {
     const [error, setError] = useState('');
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate("/login");
+            toast.error("You need to sign up first!");
+        }
+    }, [])
 
     const fetchMini = async () => {
         setIsLoading(true);

@@ -5,6 +5,7 @@ import NavBar from "./NavBar.jsx";
 import { useUser } from './UserContext.jsx';
 import NavBarLoggedIn from "./NavBarLoggedIn.jsx";
 import {toast} from "react-toastify";
+import NotFoundPage from "./NotFoundPage.jsx";
 
 function MiniById() {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -25,6 +26,12 @@ function MiniById() {
         try {
             const bidding = await getBiddingHistory(id)
             const data = await getMiniById(id);
+
+            if (!data) {
+                setError('Mini not found');
+                return;
+            }
+
             setMinis([data]);
             setBiddingHistory(bidding);
             console.log(bidding);
@@ -83,7 +90,7 @@ function MiniById() {
 
     if (isLoading || loading) return <div className="loadingDiv">Loading miniature...</div>
 
-    if (error) return <div className="errorDiv" style={{ color: 'red' }}>{error}</div>
+    if (error) return <NotFoundPage />
 
     return (
         <div className="UserScreen">

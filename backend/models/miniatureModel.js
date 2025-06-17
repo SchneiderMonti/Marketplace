@@ -1,6 +1,6 @@
 const {resolve} = require("node:dns");
 const db = require("../services/database").config;
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
+const backendUrl = process.env.BACKEND_URL;
 
 const getMinis = (userId) =>
     new Promise((resolve, reject) => {
@@ -132,7 +132,7 @@ const getMini = (id) =>
 
                 const publicImages = images.map(img => ({
                     ...img,
-                    url: `http://localhost:3000/${img.path}`
+                    url: `${backendUrl}/${img.path}`
                 }));
 
                 resolve({ ...mini, images: publicImages });
@@ -142,7 +142,8 @@ const getMini = (id) =>
 
 const getMinisByGame = (gameId) =>
     new Promise((resolve, reject) => {
-        const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
+        const backendUrl = process.env.BACKEND_URL;
+        //const backendUrl = 'http://localhost:3000'; // This is for working on the local branch
 
         const sql = `
             SELECT * FROM miniatures 

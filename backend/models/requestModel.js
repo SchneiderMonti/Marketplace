@@ -1,5 +1,6 @@
 const db = require("../services/database").config;
-const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
+const backendUrl = process.env.BACKEND_URL;
+//const backendUrl = 'http://localhost:3000'; // This is for working on the local branch
 
 // CREATE REQUEST FUNCTION (was: createPurchase)
 const createRequest = async (userId, miniatureId, requestText) => {
