@@ -14,7 +14,8 @@ app.use(cookieParser());
 // Serve uploaded images (this remains untouched)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-// Serve frontend static files:
+// THIS IS NEEDED FOR THE CAMPUS CLOUD INSTANCE
+
 // const frontendPath = path.join(__dirname, 'frontend', 'dist');
 // app.use(express.static(frontendPath));
 
@@ -32,6 +33,9 @@ app.use(cors({
 app.use("/api", indexRouter);
 app.use("/api/minis", miniatureRouter);
 app.use('/api/users', usersRouter);
+
+
+// NEEDED FOR THE CAMPUS CLOUD INSTANCE
 
 // React fallback for client-side routing (🔥 the fix 🔥)
 // app.use((req, res, next) => {

@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import {useEffect, useState} from 'react';
 import NavBarLoggedIn from '../components/NavBarLoggedIn.jsx';
 import { useUser } from './UserContext.jsx';
 import { createMiniature } from '../services/apiServices.js';
@@ -11,6 +11,14 @@ function CreateMiniaturePage() {
     const [error, setError] = useState('');
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
+
+
+    useEffect(() => {
+        if (!currentUser) {
+            navigate("/login");
+            toast.error("You need to sign up first!");
+        }
+    }, [])
 
     const [formData, setFormData] = useState({
         game: '',
@@ -147,7 +155,7 @@ function CreateMiniaturePage() {
             <Link to={`/`}><button>Back to Home</button></Link>
         </div>
     );
-    if (!currentUser) return <div> You need to be logged in to upload Miniatures!</div>;
+
 
     return (
         <div className="Screen">

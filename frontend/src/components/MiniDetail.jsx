@@ -105,7 +105,7 @@ function MiniById() {
                                     <img
                                         className="miniature-image-detail"
                                         src={mini.images[currentImageIndex].url}
-                                        alt={`Image ${currentImageIndex + 1}`}
+                                        alt={`Image of ${mini.title}`}
                                     />
                                     </div>
 

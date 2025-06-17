@@ -1000,6 +1000,14 @@ select {
   padding: 0;
 }
 
+.not-found {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 86vh;
+}
+
 .selling-details {
   display: flex;
   flex-direction: row;
@@ -1184,7 +1192,7 @@ select {
 
   .yellow-cta {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     gap: 16px;
     justify-content: center;
   }

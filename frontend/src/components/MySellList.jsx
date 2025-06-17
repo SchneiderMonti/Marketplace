@@ -12,6 +12,13 @@ function MySellList() {
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
 
+    useEffect(() => {
+        if (!currentUser) {
+            navigate("/login");
+            toast.error("You need to sign up first!");
+        }
+    }, [])
+
     const fetchMini = async () => {
         setIsLoading(true);
         setError('');

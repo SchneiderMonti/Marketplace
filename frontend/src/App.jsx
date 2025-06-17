@@ -15,6 +15,7 @@ import SoldItems from "./components/SoldItems.jsx";
 import Requests from "./components/Requests.jsx";
 import BoughtItems from "./components/BoughtItems.jsx";
 import UpdateMiniature from "./components/UpdateMiniature.jsx";
+import NotFoundPage from "./components/NotFoundPage.jsx";
 
 
 import { ToastContainer } from 'react-toastify';
@@ -41,6 +42,8 @@ function App() {
                 <Route path="/minis" element={<Marketplace />} />
                 <Route path="/minis/add" element={<UploadMini />} />
                 <Route path="/minis/:id/update" element={<UpdateMiniature />} />
+                {/* Catch-all 404 route */}
+                <Route path="*" element={<NotFoundPage />} />
             </Routes>
             <ToastContainer position="bottom-right" autoClose={3000} />
         </Router>

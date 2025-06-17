@@ -6,8 +6,8 @@ import {useUser} from "./UserContext.jsx";
 import {toast} from "react-toastify";
 
 function LoginPage () {
-    const [email, setEmail] = useState('admin@admin.com')
-    const [password, setPassword] = useState('admin')
+    const [email, setEmail] = useState('')
+    const [password, setPassword] = useState('')
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
     const { setCurrentUser } = useUser();
