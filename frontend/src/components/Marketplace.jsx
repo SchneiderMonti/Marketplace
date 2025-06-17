@@ -60,30 +60,36 @@ function Marketplace() {
         <div className="UserScreen">
             {!currentUser ? <NavBar /> : <NavBarLoggedIn />}
 
-            <div className="filters">
-
+            <label htmlFor="filters"></label>
+            <div id="filters" className="filters">
                 <div className="yellow-cta">
-                <select
-                    className="cta-yellow"
-                    value={sortOption}
-                    onChange={(e) => setSortOption(e.target.value)}
-                >
-                    <option value="">Sort by</option>
-                    <option value="priceLowHigh">Price Low to High</option>
-                    <option value="priceHighLow">Price High to Low</option>
-                    <option value="newest">Newest</option>
-                    <option value="oldest">Oldest</option>
-                </select>
 
-                <select
-                    className="cta-yellow"
-                    value={typeFilter}
-                    onChange={(e) => setTypeFilter(e.target.value)}
-                >
-                    <option value="">All Types</option>
-                    <option value="auction">Auctions Only</option>
-                    <option value="fixed">Fixed Price Only</option>
-                </select>
+                    <label htmlFor="SortBy" style={{ display: 'hidden' }}>Sort by:</label>
+                    <select
+                        id="SortBy"
+                        className="cta-yellow"
+                        value={sortOption}
+                        onChange={(e) => setSortOption(e.target.value)}
+                    >
+                        <option value="">Sort by</option>
+                        <option value="priceLowHigh">Price Low to High</option>
+                        <option value="priceHighLow">Price High to Low</option>
+                        <option value="newest">Newest</option>
+                        <option value="oldest">Oldest</option>
+                    </select>
+
+                    <label htmlFor="FilterBy" style={{ display: 'hidden' }}>Filter by:</label>
+                    <select
+                        id="FilterBy"
+                        className="cta-yellow"
+                        value={typeFilter}
+                        onChange={(e) => setTypeFilter(e.target.value)}
+                    >
+                        <option value="">All Types</option>
+                        <option value="auction">Auctions Only</option>
+                        <option value="fixed">Fixed Price Only</option>
+                    </select>
+
                 </div>
                 <input
                     className="search"

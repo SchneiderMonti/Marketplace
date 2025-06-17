@@ -218,6 +218,10 @@ html, body, #root {
   align-items: center;     /* Center vertically */
 }
 
+.register label{
+  margin: 16px 0;
+}
+
 .register-edit-form {
   width: 30%;
   display: flex;
@@ -494,7 +498,7 @@ h4 {
 }
 
 .auction-btn {
-  background: #4B8B3B;
+  background: #374E22;
   color: #EBEBEB;
 }
 
@@ -503,7 +507,7 @@ h4 {
 }
 
 .fixed-btn {
-  background: #4B8B3B;
+  background: #374E22;
   color: #EBEBEB;
 }
 
@@ -723,7 +727,7 @@ h4 {
   text-align: left;
   justify-content: center;
   /*margin-left: 180px;*/
-  color: #8D8D8D;
+  color: #BDBDBD;
 }
 
 .sold-item-buyer {
@@ -783,7 +787,7 @@ h4 {
   text-decoration: none;
   font-size: 1rem;
   color: #EBEBEB;
-  background: #D04040;
+  background: #902323;
   transition: 1s;
   transform: skewX(-15deg);
   border: none;
@@ -797,7 +801,7 @@ h4 {
   text-decoration: none;
   font-size: 1rem;
   color: #EBEBEB;
-  background: #4682B4;
+  background: #2B4F69;
   transition: 1s;
   transform: skewX(-15deg);
   border: none;
@@ -811,7 +815,7 @@ h4 {
   text-decoration: none;
   font-size: 1rem;
   color: #EBEBEB;
-  background: #4B8B3B;
+  background: #374E22;
   transition: 1s;
   transform: skewX(-15deg);
   border: none;

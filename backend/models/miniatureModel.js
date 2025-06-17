@@ -1,5 +1,6 @@
 const {resolve} = require("node:dns");
 const db = require("../services/database").config;
+const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
 
 const getMinis = (userId) =>
     new Promise((resolve, reject) => {
@@ -13,7 +14,7 @@ const getMinis = (userId) =>
 
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         // Fetch bid count (number of bids)
@@ -141,6 +142,8 @@ const getMini = (id) =>
 
 const getMinisByGame = (gameId) =>
     new Promise((resolve, reject) => {
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
+
         const sql = `
             SELECT * FROM miniatures 
             WHERE game = ? 
@@ -159,7 +162,7 @@ const getMinisByGame = (gameId) =>
                         // Convert image paths to public URLs
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         res({ ...mini, images: publicImages });

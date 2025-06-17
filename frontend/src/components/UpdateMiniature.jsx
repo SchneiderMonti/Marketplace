@@ -87,45 +87,65 @@ function UpdateMiniature() {
             <NavBarLoggedIn />
             <div className="register">
                 <form onSubmit={handleUpdateMini} className="register-edit-form" encType="multipart/form-data">
-                    <p>Game:</p>
-                    <select value={game} onChange={(e) => setGame(parseInt(e.target.value))} required>
+
+                    <label htmlFor="game">Game:</label>
+                    <select id="game" value={game} onChange={(e) => setGame(parseInt(e.target.value))} required>
                         <option value="" disabled hidden>Select game</option>
                         <option value="0">Warhammer 40K</option>
                         <option value="1">Warhammer Age of Sigmar</option>
                         <option value="2">Warhammer The Old World</option>
                     </select>
-                    <p>Title:</p>
-                    <input type="text" value={title ?? ''} onChange={(e) => setTitle(e.target.value)} required />
-                    <p>Number of Pieces:</p>
-                    <input type="number" value={pieces ?? ''} onChange={(e) => setPieces(e.target.value)} required />
-                    <p>Assembled:</p>
-                    <input type="checkbox" checked={assembled ?? ''} onChange={(e) => setAssembled(e.target.checked)} />
-                    <p>Colored:</p>
-                    <input type="checkbox" checked={colored ?? ''} onChange={(e) => setColored(e.target.checked)} />
-                    <p>Are Cards included?</p>
-                    <input type="checkbox" checked={cards ?? ''} onChange={(e) => setCards(e.target.checked)} />
-                    <p>Condition:</p>
-                    <select value={minicondi} onChange={(e) => setMinicondi(e.target.value)} required>
+
+                    <label htmlFor="title">Title:</label>
+                    <input id="title" type="text" value={title ?? ''} onChange={(e) => setTitle(e.target.value)} required />
+
+                    <label htmlFor="pieces">Number of Pieces:</label>
+                    <input id="pieces" type="number" value={pieces ?? ''} onChange={(e) => setPieces(e.target.value)} required />
+
+                    <div>
+                        <input id="assembled" type="checkbox" checked={assembled ?? ''} onChange={(e) => setAssembled(e.target.checked)} />
+                        <label htmlFor="assembled">Assembled</label>
+                    </div>
+
+                    <div>
+                        <input id="colored" type="checkbox" checked={colored ?? ''} onChange={(e) => setColored(e.target.checked)} />
+                        <label htmlFor="colored">Colored</label>
+                    </div>
+
+                    <div>
+                        <input id="cards" type="checkbox" checked={cards ?? ''} onChange={(e) => setCards(e.target.checked)} />
+                        <label htmlFor="cards">Includes Cards</label>
+                    </div>
+
+                    <label htmlFor="minicondi">Condition:</label>
+                    <select id="minicondi" value={minicondi} onChange={(e) => setMinicondi(e.target.value)} required>
                         <option value="" disabled hidden>What condition is your Mini in?</option>
                         <option value="0">Bad</option>
                         <option value="1">Used</option>
                         <option value="2">Good</option>
                         <option value="3">Excellent</option>
                     </select>
-                    <p>Price:</p>
-                    <input type="number" value={price ?? ''} onChange={(e) => setPrice(e.target.value)} required />
-                    <p>Is Auction:</p>
-                    <input type="checkbox" checked={isAuction ?? ''} onChange={(e) => setIsAuction(e.target.checked)} />
-                    <p>Description:</p>
-                    <textarea value={description ?? ''} onChange={(e) => setDescription(e.target.value)} />
-                    <p>Upload ALL Images:</p>
-                    {/*<p>Existing ones will be deleted</p>*/}
-                    <input type="file" multiple accept="image/*" onChange={(e) => setImages(e.target.files)} />
+
+                    <label htmlFor="price">Price:</label>
+                    <input id="price" type="number" value={price ?? ''} onChange={(e) => setPrice(e.target.value)} required />
+
+                    <div>
+                        <input id="isAuction" type="checkbox" checked={isAuction ?? ''} onChange={(e) => setIsAuction(e.target.checked)} />
+                        <label htmlFor="isAuction">Is Auction</label>
+                    </div>
+
+                    <label htmlFor="description">Description:</label>
+                    <textarea id="description" value={description ?? ''} onChange={(e) => setDescription(e.target.value)} />
+
+                    <label htmlFor="images">Upload ALL Images:</label>
+                    <input id="images" type="file" multiple accept="image/*" onChange={(e) => setImages(e.target.files)} />
+
                     <br />
                     <div className="Nav">
                         <Link to={`/`}><button className="cta-red">Cancel</button></Link>
                         <button className="cta-blue" type="submit">Save Changes</button>
                     </div>
+
                 </form>
             </div>
         </div>

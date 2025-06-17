@@ -118,44 +118,40 @@ function UpdateUser() {
                 <div className="UpdateUser">
                     <form onSubmit={handleUpdateUser} className="register-edit-form">
 
-                        <label>First Name:</label>
+                        <label htmlFor="Name">First Name:</label>
                         <input
                             type="text"
+                            id="Name"
                             value={newUserName}
                             onChange={(e) => setNewUserName(e.target.value)}
                             required
-                        />
-
-                        <label>Last Surname:</label>
+                        /> <label htmlFor="Surname">Surname:</label>
                         <input
                             type="text"
+                            id="Surname"
                             value={newUserSurname}
                             onChange={(e) => setNewUserSurname(e.target.value)}
                             required
-                        />
-
-                        <label>Username:</label>
+                        /> <label htmlFor="Username">Username:</label>
                         <input
                             type="text"
+                            id="Username"
                             value={newUserHandle}
                             onChange={(e) => setNewUserHandle(e.target.value)}
                             required
-                        />
-
-                        <label>Email:</label>
+                        /> <label htmlFor="Email">Email:</label>
                         <input
                             type="text"
+                            id="Email"
                             value={newUserEmail}
                             onChange={(e) => setNewUserEmail(e.target.value)}
-                        />
-
-                        <label>Password:</label>
+                        /> <label htmlFor="Password">Password:</label>
                         <input
                             type="password"
+                            id="Password"
                             value={newUserPassword}
                             onChange={(e) => setNewUserPassword(e.target.value)}
-                        />
-                        <br />
+                        /> <br />
                         <div className="Nav">
                             <button className="cta-red" onClick={handleDeleteUser}>Delete User</button>
                             <button type="submit" className="cta-blue">Save changes</button>

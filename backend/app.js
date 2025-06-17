@@ -3,44 +3,45 @@ const app = express();
 const port = 3000;
 const path = require("path");
 
-app.use(express.static(path.join(__dirname, "public")));
-
-
-app.use(express.json());
-app.use(express.urlencoded({extended: true}));
-
 const db = require("./services/database.js");
 
-
-app.set("views", path.join(__dirname, "views"));
-app.set("view engine", "ejs");
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
 const cookieParser = require("cookie-parser");
 app.use(cookieParser());
 
+// Serve uploaded images (this remains untouched)
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
-const bodyParser = require("body-parser");
-app.use(bodyParser.json());
-app.use(bodyParser.urlencoded({extended: true}));
+// Serve frontend static files:
+// const frontendPath = path.join(__dirname, 'frontend', 'dist');
+// app.use(express.static(frontendPath));
 
+// Your API routes
 const indexRouter = require("./routes/index.js");
 const usersRouter = require("./routes/users.js");
 const miniatureRouter = require("./routes/miniature.js");
 
 const cors = require("cors");
 app.use(cors({
-    origin: "http://localhost:5173", // or your frontend origin
+    origin: "http://localhost:5173",  // <-- update this
     credentials: true
 }));
 
+app.use("/api", indexRouter);
+app.use("/api/minis", miniatureRouter);
+app.use('/api/users', usersRouter);
 
-app.use("/", indexRouter);
-app.use("/minis", miniatureRouter);
-app.use('/users', usersRouter);
+// React fallback for client-side routing (🔥 the fix 🔥)
+// app.use((req, res, next) => {
+//     res.sendFile(path.join(frontendPath, 'index.html'));
+// });
 
+
+// Error handler
 function errorHandler(err, req, res, next) {
-    console.error(err.stack); // Optional: log server errors
+    console.error(err.stack);
     res.status(err.status || 500).json({
         message: err.message || 'Internal Server Error'
     });
@@ -49,5 +50,5 @@ function errorHandler(err, req, res, next) {
 app.use(errorHandler);
 
 app.listen(port, () => {
-    console.log(`Example app listening at http://127.0.0.1:${port}`);
+    console.log(`Server running at http://localhost:${port}`);
 });

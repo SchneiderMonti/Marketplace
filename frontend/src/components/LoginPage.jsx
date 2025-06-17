@@ -55,7 +55,7 @@ function LoginPage () {
             {error && <p style={{color: 'red'}}>{error}</p>}
 
             <form onSubmit={handleLogin} className="register-edit-form">
-                    <p>Email:</p>
+                <label htmlFor="email">Email:</label>
                     <input
                         type="email"
                         id="email"
@@ -65,10 +65,11 @@ function LoginPage () {
                         }}
                         required
                     />
-                    <p>Password:</p>
+                    <label htmlFor="password">Password:</label>
                     <input
                         type="password"
                         id="password"
+
                         value={password}
                         onChange={(e) => {
                             setPassword(e.target.value)

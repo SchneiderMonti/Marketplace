@@ -1,4 +1,5 @@
 const db = require("../services/database").config;
+const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
 
 // CREATE REQUEST FUNCTION (was: createPurchase)
 const createRequest = async (userId, miniatureId, requestText) => {
@@ -38,7 +39,7 @@ const getMyRequests = (userId) =>
 
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         res({
@@ -90,7 +91,7 @@ const getIncomingRequests = (userId) =>
 
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         res({

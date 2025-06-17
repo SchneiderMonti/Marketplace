@@ -65,32 +65,37 @@ function RegisterUserPage() {
             <NavBar />
             <div className="register">
             <form onSubmit={handleCreateUser} className="register-edit-form">
-                <p>First Name:</p>
+                <label htmlFor="Name">First Name:</label>
                 <input
                     type="text"
+                    id="Name"
                     value={newUserName}
                     onChange={(e) => setNewUserName(e.target.value)}
                     required
-                /> <p>Last Surname:</p>
+                /> <label htmlFor="Surname">Surname:</label>
                 <input
                     type="text"
+                    id="Surname"
                     value={newUserSurname}
                     onChange={(e) => setNewUserSurname(e.target.value)}
                     required
-                /> <p>Username:</p>
+                /> <label htmlFor="Username">Username:</label>
                 <input
                     type="text"
+                    id="Username"
                     value={newUserHandle}
                     onChange={(e) => setNewUserHandle(e.target.value)}
                     required
-                /> <p>Email:</p>
+                /> <label htmlFor="Email">Email:</label>
                 <input
                     type="text"
+                    id="Email"
                     value={newUserEmail}
                     onChange={(e) => setNewUserEmail(e.target.value)}
-                /> <p>Password:</p>
+                /> <label htmlFor="Password">Password:</label>
                 <input
                     type="password"
+                    id="Password"
                     value={newUserPassword}
                     onChange={(e) => setNewUserPassword(e.target.value)}
                 /> <br />

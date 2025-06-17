@@ -1,4 +1,6 @@
 const db = require("../services/database").config;
+const backendUrl = process.env.BACKEND_URL || 'http://localhost:3000';
+
 
 const finalizePurchase = async (miniatureId, buyerId, sellerId, finalPrice) => {
     return new Promise((resolve, reject) => {
@@ -54,6 +56,7 @@ const finalizePurchase = async (miniatureId, buyerId, sellerId, finalPrice) => {
 
 const getSoldMinisByUser = (userId) =>
     new Promise((resolve, reject) => {
+
         const sql = `
             SELECT
                 m.*,
@@ -74,7 +77,7 @@ const getSoldMinisByUser = (userId) =>
 
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         res({
@@ -122,7 +125,7 @@ const getPurchasedMinisByUser = (userId) =>
 
                         const publicImages = images.map(img => ({
                             ...img,
-                            url: `http://localhost:3000/${img.path}`
+                            url: `${backendUrl}/${img.path}`
                         }));
 
                         res({
