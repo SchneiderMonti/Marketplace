@@ -57,7 +57,7 @@ const getMinis = (userId) =>
 const addMinis = async ({ userId, game, title, pieces, assembled, colored, minicondi, price, isAuction, image, description, includesCards }) => {
     return new Promise((resolve, reject) => {
         const expirationDate = new Date();
-        expirationDate.setDate(expirationDate.getDate() + 7);  // ✅ adds 7 days
+        expirationDate.setDate(expirationDate.getDate() + 30);  // ✅ adds 7 days
 
         const sql = `
             INSERT INTO miniatures (

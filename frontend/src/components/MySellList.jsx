@@ -142,17 +142,29 @@ function MySellList() {
                                     <p>Assembled: {mini.assembled ? 'Yes' : 'No'} / Colored: {mini.colored ? 'Yes' : 'No'}</p>
                                     <p>Game: {getGameName(mini.game)}</p>
                                 </div>
-                                <div>
+
                                     {mini.isAuction
-                                        ? <div className="sold-item-buyer">
+                                        ? <div className="sold-item-auction">
+                                        <div className="sold-item-buyer">
                                             <p className="label">Bidding Count:</p>
                                             <p className="gold">{mini.bidCount ?? 0}</p>
+                                        </div>
+                                            <div className="sold-item-buyer">
+                                                <p className="label">Ends in </p>
+                                                <p className="gold">
+                                                    {Math.max(
+                                                        0,
+                                                        Math.ceil((new Date(mini.expirationDate) - new Date()) / (1000 * 60 * 60 * 24))
+                                                    )} days
+                                                </p>
+
+                                        </div>
                                         </div>
                                         : <div className="sold-item-buyer">
                                             <p className="label">Request Count: </p>
                                             <p className="gold">{mini.requestCount ?? 0} </p>
                                         </div>}
-                                </div>
+
                             </div>
                             </div>
 

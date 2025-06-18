@@ -1052,6 +1052,15 @@ select {
   color: #CDA434;
 }
 
+.auction-info {
+  margin-left: 128px;
+}
+
+.sold-item-auction{
+  display: flex;
+  flex-direction: row;
+}
+
 /* HOMEPAGE - Mobile responsiveness */
 
 @media (max-width: 768px) {
@@ -1409,4 +1418,14 @@ select {
     align-items: center;
   }
 
+  .auction-info {
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+
+  .sold-item-auction{
+    display: flex;
+    flex-direction: column;
+  }
 }

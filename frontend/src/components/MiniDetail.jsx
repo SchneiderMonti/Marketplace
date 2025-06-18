@@ -133,6 +133,7 @@ function MiniById() {
                                 <div className="selling-details">
                                     <p className="label">Price for this Miniature:</p> <p> {mini.price} $</p>
                                 </div>
+
                                 <div className="place-bidding">
                                 <input
                                     type="text"
@@ -151,6 +152,15 @@ function MiniById() {
                                 </div>
                                 <div className="selling-details">
                                     <p className="label">Currently the highest bid is: </p><p> {mini.currentPrice} $</p>
+                                </div>
+                                <div className="selling-details">
+                                <p className="label">Ends in </p>
+                                    <p className="gold">
+                                        {Math.max(
+                                            0,
+                                            Math.ceil((new Date(mini.expirationDate) - new Date()) / (1000 * 60 * 60 * 24))
+                                    )} days
+                                    </p>
                                 </div>
                                 <div className="place-bidding">
                                 <input
@@ -184,6 +194,7 @@ function MiniById() {
                         </div>
                         {biddingHistory ? (
                             <div>
+
                                 {biddingHistory.map(item =>(
                                     <div className="biddingHistory-details" key={item.id}>
                                         <p className="gold">{item.username} </p>

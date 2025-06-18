@@ -136,7 +136,21 @@ function Marketplace() {
                             <div className="mini-content">
                                 <h4>{mini.title}</h4>
                                 {mini.isAuction ? (
-                                    <p>Auction currently at {(mini.currentPrice && mini.currentPrice !== 0) ? mini.currentPrice : mini.price} $</p>
+                                    <div>
+                                    <div className="sold-item-buyer">
+                                        <p className="label">Latest Bid: </p> <p className="gold"> {(mini.currentPrice && mini.currentPrice !== 0) ? mini.currentPrice : mini.price} $</p>
+                                    </div>
+                                        <div className="sold-item-buyer">
+                                            <p className="label">Ends in </p>
+                                            <p className="gold">
+                                                {Math.max(
+                                                    0,
+                                                    Math.ceil((new Date(mini.expirationDate) - new Date()) / (1000 * 60 * 60 * 24))
+                                                )} days
+                                            </p>
+                                        </div>
+                                    </div>
+
                                 ) : (
                                     <p>Fixed Price: {mini.price} $</p>
                                 )}
@@ -153,6 +167,7 @@ function Marketplace() {
                     )
                 })}
             </div>
+            <p className="auction-info">All Auctions automatically end in exactly 1 month from the point where the Miniature is uploaded!</p>
         </div>
     );
 }
