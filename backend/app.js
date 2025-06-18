@@ -26,7 +26,7 @@ const miniatureRouter = require("./routes/miniature.js");
 
 const cors = require("cors");
 app.use(cors({
-    origin: "http://localhost:5173",  // <-- update this
+    origin: "http://localhost:5173",
     credentials: true
 }));
 
