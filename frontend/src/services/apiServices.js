@@ -1,5 +1,4 @@
-// Prefix for the API route for usign it later on
-// const API_BASE = 'https://lbmacher-10604.node.fhstp.cc/api';
+// Prefix for the API route for using it later on
 import {Link} from "react-router-dom";
 
 const API_BASE = 'https://cc241026-10678.node.fhstp.cc/api'

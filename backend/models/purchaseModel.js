@@ -1,155 +1,128 @@
-const db = require("../services/database").config;
+const db = require("../services/database");
 const backendUrl = process.env.BACKEND_URL;
 //const backendUrl = 'http://localhost:3000'; // This is for working on the local branch
 
 
 const finalizePurchase = async (miniatureId, buyerId, sellerId, finalPrice) => {
-    return new Promise((resolve, reject) => {
+    const connection = await db.getConnection();
 
-        db.beginTransaction(async (err) => {
-            if (err) {
-                return reject(err);
-            }
+    try {
+        await connection.beginTransaction();
 
-            try {
-                // 1️⃣ Mark miniature as bought
-                await new Promise((res, rej) => {
-                    db.query(
-                        `UPDATE miniatures SET isBought = 1 WHERE id = ?`,
-                        [miniatureId],
-                        (err) => err ? rej(err) : res()
-                    );
-                });
+        // 1️⃣ Mark miniature as bought
+        await connection.query(
+            `UPDATE miniatures SET isBought = 1 WHERE id = ?`,
+            [miniatureId]
+        );
 
-                // 2️⃣ Insert into purchases
-                await new Promise((res, rej) => {
-                    db.query(
-                        `INSERT INTO purchases (miniatureId, buyerId, sellerId, finalPrice) VALUES (?, ?, ?, ?)`,
-                        [miniatureId, buyerId, sellerId, finalPrice],
-                        (err) => err ? rej(err) : res()
-                    );
-                });
+        // 2️⃣ Insert into purchases
+        await connection.query(
+            `INSERT INTO purchases (miniatureId, buyerId, sellerId, finalPrice) VALUES (?, ?, ?, ?)`,
+            [miniatureId, buyerId, sellerId, finalPrice]
+        );
 
-                // 3️⃣ Delete other requests except buyer
-                await new Promise((res, rej) => {
-                    db.query(
-                        `DELETE FROM requests WHERE miniatureId = ? AND userId != ?`,
-                        [miniatureId, buyerId],
-                        (err) => err ? rej(err) : res()
-                    );
-                });
+        // 3️⃣ Delete other requests except buyer
+        await connection.query(
+            `DELETE FROM requests WHERE miniatureId = ? AND userId != ?`,
+            [miniatureId, buyerId]
+        );
 
-                // ✅ Commit
-                db.commit((err) => {
-                    if (err) return reject(err);
-                    resolve();
-                });
-
-            } catch (err) {
-                db.rollback(() => {
-                    reject(err);
-                });
-            }
-        });
-    });
+        // ✅ Commit
+        await connection.commit();
+    } catch (err) {
+        await connection.rollback();
+        throw err;
+    } finally {
+        connection.release();
+    }
 };
 
+const getSoldMinisByUser = async (userId) => {
+    const sql = `
+        SELECT
+            m.*,
+            r.id AS requestId,
+            u.username AS buyerUsername
+        FROM miniatures m
+        JOIN requests r ON m.id = r.miniatureId
+        JOIN users u ON r.userId = u.id
+        WHERE m.userId = ? AND m.isBought = 1
+    `;
 
-const getSoldMinisByUser = (userId) =>
-    new Promise((resolve, reject) => {
+    try {
+        const [miniatures] = await db.query(sql, [userId]);
 
-        const sql = `
-            SELECT
-                m.*,
-                r.id AS requestId,
-                u.username AS buyerUsername
-            FROM miniatures m
-                     JOIN requests r ON m.id = r.miniatureId
-                     JOIN users u ON r.userId = u.id
-            WHERE m.userId = ? AND m.isBought = 1
-        `;
-        db.query(sql, [userId], async (err, miniatures) => {
-            if (err) return reject(err);
+        const minisWithImages = await Promise.all(miniatures.map(async (mini) => {
+            const [images] = await db.query(
+                "SELECT * FROM miniature_images WHERE miniature_id = ?",
+                [mini.id]
+            );
 
-            const promises = miniatures.map(mini => {
-                return new Promise((res, rej) => {
-                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
-                        if (err2) return rej(err2);
+            const publicImages = images.map(img => ({
+                ...img,
+                url: `${backendUrl}/${img.path}`
+            }));
 
-                        const publicImages = images.map(img => ({
-                            ...img,
-                            url: `${backendUrl}/${img.path}`
-                        }));
+            return {
+                ...mini,
+                images: publicImages,
+                requestId: mini.requestId,
+                buyerUsername: mini.buyerUsername
+            };
+        }));
 
-                        res({
-                            ...mini,
-                            images: publicImages,
-                            requestId: mini.requestId,
-                            buyerUsername: mini.buyerUsername
-                        });
-                    });
-                });
-            });
+        return minisWithImages;
 
-            try {
-                const minisWithImages = await Promise.all(promises);
-                resolve(minisWithImages);
-            } catch (e) {
-                reject(e);
-            }
-        });
-    });
+    } catch (err) {
+        throw err;
+    }
+};
+const getPurchasedMinisByUser = async (userId) => {
+    const sql = `
+        SELECT
+            m.*,
+            p.purchaseDate,
+            p.finalPrice,
+            s.id AS sellerId,
+            s.username AS sellerUsername,
+            s.email AS sellerEmail
+        FROM purchases p
+        JOIN miniatures m ON p.miniatureId = m.id
+        JOIN users s ON p.sellerId = s.id
+        WHERE p.buyerId = ?
+    `;
 
-const getPurchasedMinisByUser = (userId) =>
-    new Promise((resolve, reject) => {
-        const sql = `
-            SELECT
-                m.*,
-                p.purchaseDate,
-                p.finalPrice,
-                s.id AS sellerId,
-                s.username AS sellerUsername,
-                s.email AS sellerEmail
-            FROM purchases p
-            JOIN miniatures m ON p.miniatureId = m.id
-            JOIN users s ON p.sellerId = s.id
-            WHERE p.buyerId = ?
-        `;
+    try {
+        const [miniatures] = await db.query(sql, [userId]);
 
-        db.query(sql, [userId], async (err, miniatures) => {
-            if (err) return reject(err);
+        const minisWithImages = await Promise.all(miniatures.map(async (mini) => {
+            const [images] = await db.query(
+                "SELECT * FROM miniature_images WHERE miniature_id = ?",
+                [mini.id]
+            );
 
-            const promises = miniatures.map(mini => {
-                return new Promise((res, rej) => {
-                    db.query("SELECT * FROM miniature_images WHERE miniature_id = ?", [mini.id], (err2, images) => {
-                        if (err2) return rej(err2);
+            const publicImages = images.map(img => ({
+                ...img,
+                url: `${backendUrl}/${img.path}`
+            }));
 
-                        const publicImages = images.map(img => ({
-                            ...img,
-                            url: `${backendUrl}/${img.path}`
-                        }));
+            return {
+                ...mini,
+                images: publicImages,
+                sellerId: mini.sellerId,
+                sellerUsername: mini.sellerUsername,
+                sellerEmail: mini.sellerEmail,
+                purchaseDate: mini.purchaseDate,
+                finalPrice: mini.finalPrice
+            };
+        }));
 
-                        res({
-                            ...mini,
-                            images: publicImages,
-                            sellerId: mini.sellerId,
-                            sellerUsername: mini.sellerUsername,
-                            sellerEmail: mini.sellerEmail,
-                            purchaseDate: mini.purchaseDate,
-                            finalPrice: mini.finalPrice
-                        });
-                    });
-                });
-            });
+        return minisWithImages;
 
-            try {
-                const minisWithImages = await Promise.all(promises);
-                resolve(minisWithImages);
-            } catch (e) {
-                reject(e);
-            }
-        });
-    });
+    } catch (err) {
+        throw err;
+    }
+};
 
 module.exports = {
     finalizePurchase,

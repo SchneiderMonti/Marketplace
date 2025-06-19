@@ -1,17 +1,27 @@
-require('dotenv').config()
+require('dotenv').config();
 const mysql = require('mysql2');
 
-const config = mysql.createConnection({
+// ✅ Create a connection pool
+const pool = mysql.createPool({
     host: "atp.fhstp.ac.at",
     port: 8007,
     user: process.env.DB_USERNAME,
     password: process.env.DB_PASSWORD,
-    database: "cc241026"
+    database: "cc241026",
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
-config.connect(function (err) {
-    if (err) throw err;
-    console.log('Connected to database!');
+// ✅ Confirm connection (for startup log only)
+pool.getConnection((err, connection) => {
+    if (err) {
+        console.error('❌ Database connection failed:', err.message);
+    } else {
+        console.log('✅ Connected to database!');
+        connection.release(); // release the initial test connection
+    }
 });
 
-module.exports = {config}
+// ✅ Export promise-based version of pool
+module.exports = pool.promise();
