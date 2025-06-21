@@ -3,7 +3,6 @@ const router = express.Router();
 const ctrl = require("../controllers/miniatureController");
 const auth = require("../services/authentication");
 const upload = require('../services/uploadConfig');
-const lim = require("../services/RoutingLimitation");
 const purchase = require("../controllers/purchaseController");
 const bidding = require("../controllers/biddingController");
 const request = require("../controllers/requestController");
@@ -13,7 +12,7 @@ const request = require("../controllers/requestController");
 
 
 
-router.get('/game/:id', lim.validateGameId, ctrl.getMinisByGame)
+router.get('/game/:id',ctrl.getMinisByGame)
 
 router.get('/sell', auth.authenticateJWT , ctrl.getMinis)
 
