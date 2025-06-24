@@ -12,6 +12,7 @@ function MySellList() {
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
 
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");
@@ -42,6 +43,8 @@ function MySellList() {
         }
     }, [loading]);
 
+
+    // Replacing stored values {0, 1, 2} with the actual game titles!
     const getGameName = (game) => {
         switch (game) {
             case 0:
@@ -55,6 +58,8 @@ function MySellList() {
         }
     };
 
+
+    // Deleting Minis with a window.confirm to ask again!
     const handleDeleteMini = async (e, id) => {
         e.preventDefault();
 

@@ -1,6 +1,6 @@
 const {resolve} = require("node:dns");
 const db = require("../services/database");
-const backendUrl = process.env.BACKEND_URL;
+const backendUrl = process.env.BACKEND_URL;         // This is defined in .env cause i needed this multiple times and easy to maintain
 
 
 const getMinis = async (userId) => {

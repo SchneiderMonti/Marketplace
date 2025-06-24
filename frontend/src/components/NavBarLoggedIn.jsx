@@ -8,29 +8,36 @@ export default function NavBar() {
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const dropdownRef = useRef(null);
 
+    // Navigation items shown in the main navbar
     const navItems = [
-
         { label: 'Marketplace', path: '/' },
         // { label: 'Discussions', path: '/Form' }
+        // I created it like this since i wanted to add a Form which i didn't have enough time for at the end!
     ];
 
+    // Profile dropdown options
     const profileItems = [
         { label: 'My Profile', path: '/minis/sell' },
         { label: 'Logout', path: '/logout' }
     ];
 
+    // Toggle dropdown visibility
     const toggleDropdown = () => {
         setIsDropdownOpen(prev => !prev);
     };
 
+    // Close the dropdown when clicking outside of it
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
                 setIsDropdownOpen(false);
             }
         };
-        document.addEventListener('click', handleClickOutside);  // change mousedown -> click
+
+        // Attach the click event listener to the document
+        document.addEventListener('click', handleClickOutside);
         return () => {
+            // Clean up on component unmount
             document.removeEventListener('click', handleClickOutside);
         };
     }, []);

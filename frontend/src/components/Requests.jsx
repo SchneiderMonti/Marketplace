@@ -12,6 +12,7 @@ function Request() {
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
 
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");
@@ -26,7 +27,6 @@ function Request() {
         try {
             const data = await getRequest();  // <-- THIS
             setMinis(data);
-            console.log(data);
         } catch (error) {
             setError(error.message);
             if (error.status === 401 || error.status === 403) {
@@ -37,6 +37,7 @@ function Request() {
         }
     };
 
+    // Button in Mini-Detail-card will allow seller to choose a buyer!
     const handleFinalizePurchase = async (mini) => {
         setIsLoading(true);
         setError('');
@@ -67,7 +68,6 @@ function Request() {
             window.location.reload();
         }
     };
-
 
     useEffect(() => {
         if (!loading) {

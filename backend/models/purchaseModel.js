@@ -2,7 +2,7 @@ const db = require("../services/database");
 const backendUrl = process.env.BACKEND_URL;
 //const backendUrl = 'http://localhost:3000'; // This is for working on the local branch
 
-
+// finalizePurchase is for the seller to accept the request of a buyer
 const finalizePurchase = async (miniatureId, buyerId, sellerId, finalPrice) => {
     const connection = await db.getConnection();
 

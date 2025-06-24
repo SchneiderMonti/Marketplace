@@ -30,15 +30,7 @@ function getOutRequests(req, res, next) {
         })
 }
 
-function getSoldMinis(req, res, next) {
-    const userId = req.user.id;
 
-    requestModel.getSoldMinisByUser(userId)
-        .then((minis) => {res.json(minis)})
-        .catch((err) => {
-            res.status(500).json({ message: "Could not load Sold Items", error: err.message });
-        })
-}
 
 async function SendRequest(req, res) {
     const id = req.params.id;  // miniature id
@@ -47,7 +39,7 @@ async function SendRequest(req, res) {
 
     try {
         const existingMini = await miniature.getMini(id);
-        if (existingMini.length === 0) {
+        if (existingMini.length === 0) {  // i did this in order to prevent inserting into rows that don't exist or were deleted
             return res.status(404).json({ message: "Miniature not found" });
         }
 

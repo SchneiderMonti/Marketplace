@@ -1,7 +1,9 @@
 const purchaseModel = require("../models/purchaseModel");
 
+
+// Finalize Purchase is used for the seller to accept requests from a buyer
 async function finalizePurchase(req, res, next) {
-    const sellerId = req.user.id;  // Seller comes from JWT (safer)
+    const sellerId = req.user.id;
     const { miniatureId, buyerId, finalPrice } = req.body;
 
     try {
@@ -14,6 +16,7 @@ async function finalizePurchase(req, res, next) {
     }
 }
 
+// For a User to get the Miniatures he sold
 function getSoldMinis(req, res, next) {
     const userId = req.user.id;
 
@@ -24,13 +27,14 @@ function getSoldMinis(req, res, next) {
         })
 }
 
+// For a user to get the miniatures purchased
 function getPurchasedMinis(req, res, next) {
     const userId = req.user.id;
 
     purchaseModel.getPurchasedMinisByUser(userId)
         .then((minis) => {res.json(minis)})
         .catch((err) => {
-            res.status(500).json({ message: "Could not load Sold Items", error: err.message });
+            res.status(500).json({ message: "Could not load Bought Items", error: err.message });
         })
 }
 

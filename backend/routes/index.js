@@ -4,7 +4,7 @@ const router = express.Router();
 const authenticationService = require("../services/authentication");
 const userModel = require("../models/userModel");
 
-
+// login will create a JWT via authentication Service
 router
     .route("/login")
     .get((req, res) => {
@@ -18,6 +18,8 @@ router
             });
     });
 
+
+//logout "deletes" the user id
 router.get("/logout", (req, res) => {
     res.cookie("accessToken", "", {
         httpOnly: true,

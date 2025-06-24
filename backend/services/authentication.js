@@ -2,6 +2,10 @@ const jwt = require('jsonwebtoken');
 const ACCESS_TOKEN_SECRET = process.env.ACCESS_TOKEN_SECRET;
 const bcrypt = require('bcrypt');
 
+
+// Nothing special here - basically what we did in class
+// Except i changed what is sent via the json.
+// I thought i might need admin later - never came to actually use it.
 async function authenticateUser({email, password}, users, res) {
 
     const user = users.find((u) => {

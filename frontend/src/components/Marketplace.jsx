@@ -21,11 +21,11 @@ function Marketplace() {
             try {
                 const data = await getMinisByGame(id);
 
+
                 if (!data || data.length === 0) {
                     setError("No miniatures found for this game.");
                     return;
                 }
-
                 setMinis(data);
                 setFilteredMinis(data);
             } catch (err) {
@@ -37,22 +37,26 @@ function Marketplace() {
         fetchMinis();
     }, [id]);
 
+    // Filtering functionality
     useEffect(() => {
+        // Create a shallow copy of the full miniatures list
         let filtered = [...minis];
 
+        // Apply search term filtering by title (case-insensitive)
         if (searchTerm) {
             filtered = filtered.filter(mini =>
                 mini.title.toLowerCase().includes(searchTerm.toLowerCase())
             );
         }
 
+        // Filter by type: either auction or fixed price
         if (typeFilter === "auction") {
             filtered = filtered.filter(mini => mini.isAuction);
         } else if (typeFilter === "fixed") {
             filtered = filtered.filter(mini => !mini.isAuction);
         }
 
-        // Sorting
+        // Apply sorting based on selected option
         if (sortOption === "priceLowHigh") {
             filtered.sort((a, b) => (a.currentPrice || a.price) - (b.currentPrice || b.price));
         } else if (sortOption === "priceHighLow") {
@@ -63,6 +67,7 @@ function Marketplace() {
             filtered.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
         }
 
+        // Update the filtered miniatures to be rendered
         setFilteredMinis(filtered);
     }, [searchTerm, sortOption, typeFilter, minis]);
 

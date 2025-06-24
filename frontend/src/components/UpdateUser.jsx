@@ -18,6 +18,7 @@ function UpdateUser() {
     const navigate = useNavigate();
 
 
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");

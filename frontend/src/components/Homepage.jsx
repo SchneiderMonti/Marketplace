@@ -17,6 +17,7 @@ function HomePage() {
     const [currentLogoIndex, setCurrentLogoIndex] = useState(0);
 
 
+    // For changing the Logo of the Warhammer games
     useEffect(() => {
         const interval = setInterval(() => {
             setCurrentLogoIndex(prevIndex => (prevIndex + 1) % logos.length);
@@ -28,6 +29,7 @@ function HomePage() {
         }, []);
 
     return (
+        // Conditional rendering used for NavBar - user logged in? NavBarLoggedIn
         <div className="homepage">
             {!currentUser ? (
             <NavBar />

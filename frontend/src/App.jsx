@@ -27,24 +27,24 @@ function App() {
         <UserProvider>
         <Router>
             <Routes>
-                <Route path="/" element={<HomePage />} />
+                <Route path="/" element={<HomePage />} />           {/*Either Login or choose a game!*/}
                 <Route path="/login" element={<LoginPage />} />
                 <Route path="/logout" element={<Logout />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/users/update" element={<UpdateUser />} />
-                <Route path="/minis/game/:id" element={<Marketplace />} />
-                <Route path="/minis/:id" element={<MiniById />} />
-                <Route path="/minis/request" element={<Requests />} />
-                <Route path="/minis/sell" element={<MySellList />} />
-                <Route path="/minis/outRequest" element={<OutRequest />} />
-                <Route path="/minis/sold" element={<SoldItems />} />
-                <Route path="/minis/bought" element={<BoughtItems />} />
-                <Route path="/minis/add" element={<UploadMini />} />
-                <Route path="/minis/:id/update" element={<UpdateMiniature />} />
+                <Route path="/minis/game/:id" element={<Marketplace />} />          {/*User browse though games, filter, search and look at detail Pages*/}
+                <Route path="/minis/:id" element={<MiniById />} />          {/*Detailed Minis. Users can place bids, send requests, look at bidding history*/}
+                <Route path="/minis/request" element={<Requests />} />          {/*Users see when others want to buy their miniatures*/}
+                <Route path="/minis/sell" element={<MySellList />} />           {/*Users see their own Miniatures*/}
+                <Route path="/minis/outRequest" element={<OutRequest />} />         {/*Users see on which Miniatures they have sent requests*/}
+                <Route path="/minis/sold" element={<SoldItems />} />            {/*Users see what Miniatures they have sold*/}
+                <Route path="/minis/bought" element={<BoughtItems />} />            {/*Users see what Miniatures the have bought!*/}
+                <Route path="/minis/add" element={<UploadMini />} />            {/*Users can upload their miniatures!*/}
+                <Route path="/minis/:id/update" element={<UpdateMiniature />} />            {/*Users can update their own miniatures!*/}
                 {/* Catch-all 404 route */}
-                <Route path="*" element={<NotFoundPage />} />
+                <Route path="*" element={<NotFoundPage />} />           {/*Used as a fallback whenever a route is entered that is not known*/}
             </Routes>
-            <ToastContainer position="bottom-right" autoClose={3000} />
+            <ToastContainer position="bottom-right" autoClose={3000} />             {/*A small fun module that allows for pop ups on the page!*/}
         </Router>
         </UserProvider>
             )

@@ -30,7 +30,7 @@ async function updateUser(req, res, next) {
 
 async function deleteUser(req, res, next) {
     try {
-        const userId = req.user.id;
+        const userId = Number(req.user.id);
         const user = await userModel.deleteUser(userId);
         res.json(user);
     } catch (err) {

@@ -24,3 +24,7 @@ export const UserProvider = ({ children }) => {
 };
 
 export const useUser = () => useContext(UserContext);
+
+
+// This component provides knowledge about the logged in user over the whole webpage
+// The login defines the currentUser but context is still needed to access that state!

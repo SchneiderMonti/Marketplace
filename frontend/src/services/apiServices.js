@@ -1,8 +1,10 @@
 // Prefix for the API route for using it later on
-import {Link} from "react-router-dom";
 
 // const API_BASE = 'https://cc241026-10678.node.fhstp.cc/api'
 const API_BASE = 'http://localhost:3000/api'
+
+// I don't work with JWT in HTTP Headers - only cookies!
+// As you will see i often don't work with parameters here like (Id, UserId) since this is handles via the backend
 
 export const login = async (email, password) => {
     const response = await fetch(`${API_BASE}/login`, {
@@ -57,6 +59,8 @@ export const createUser = async (newUser) => {
     return response.json();
 }
 
+
+// Very important function for User Context!
 export const getCurrentUser = async () => {
     const response = await fetch(`${API_BASE}/users/me`, {
         method: 'GET',
@@ -71,6 +75,7 @@ export const getCurrentUser = async () => {
     return data.user;
 }
 
+// Marketplace
 export const getMinisByGame = async (id) => {
     const response = await fetch(`${API_BASE}/minis/game/${id}`, {
         method: 'GET',
@@ -84,6 +89,7 @@ export const getMinisByGame = async (id) => {
     return data.minis;
 }
 
+//Mini Detail
 export const getMiniById = async (id) => {
     const response = await fetch(`${API_BASE}/minis/${id}`, {
         method: 'GET',
@@ -97,6 +103,7 @@ export const getMiniById = async (id) => {
     return data.minis;
 }
 
+//MySellList
 export const getMyMinis = async () => {
     const response = await fetch(`${API_BASE}/minis/sell`, {
         method: 'GET',
@@ -117,9 +124,9 @@ export const getMyMinis = async () => {
     return await response.json();
 };
 
-
+//UploadMiniatures
 export const createMiniature = async (miniData, images) => {
-    const formData = new FormData();
+    const formData = new FormData(); //Formdata is sent from the UploadMiniature.jsx
 
     formData.append('game', miniData.game);
     formData.append('title', miniData.title);
@@ -131,8 +138,8 @@ export const createMiniature = async (miniData, images) => {
     formData.append('price', miniData.price);
     formData.append('isAuction', miniData.isAuction ? 1 : 0);
     formData.append('description', miniData.description);
-    // 🚫 No more userId from frontend! Backend extracts userId from JWT!
 
+    // Appending the image files!
     for (let file of images) {
         formData.append('images', file);
     }
@@ -151,6 +158,7 @@ export const createMiniature = async (miniData, images) => {
     return await response.json();
 };
 
+
 export const updateUser = async (updatedUser) => {
     const response = await fetch(`${API_BASE}/users/update`, {
         method: 'POST',
@@ -167,6 +175,7 @@ export const updateUser = async (updatedUser) => {
 
     return await response.json();
 };
+
 
 export const placeBid = async (miniId, bidAmount) => {
     const response = await fetch(`${API_BASE}/minis/${miniId}/bid`, {
@@ -188,7 +197,7 @@ export const placeBid = async (miniId, bidAmount) => {
 
 
 
-export const purchases = async (cartItems) => {
+export const purchases = async () => {
     const response = await fetch(`${API_BASE}/minis/outRequest`, {
         method: 'GET',
         credentials: 'include'
@@ -248,7 +257,7 @@ export const sendRequest = async (miniId, requestText) => {
     return await response.json();
 };
 
-export const getRequest = async (cartItems) => {
+export const getRequest = async () => {
     const response = await fetch(`${API_BASE}/minis/request`, {
         method: 'GET',
         credentials: 'include'
@@ -317,7 +326,7 @@ export const finalizePurchase = async (miniatureId, buyerId, finalPrice) => {
     return await response.json();
 }
 
-export const boughtItems = async (cartItems) => {
+export const boughtItems = async () => {
     const response = await fetch(`${API_BASE}/minis/bought`, {
         method: 'GET',
         credentials: 'include'
@@ -338,7 +347,7 @@ export const boughtItems = async (cartItems) => {
 };
 
 
-export const deleteUser = async (id) => {
+export const deleteUser = async () => {
     const response = await fetch(`${API_BASE}/users/delete`, {
         method: 'DELETE',
         credentials: 'include'

@@ -11,10 +11,6 @@ function LoginPage () {
     const [error, setError] = useState('')
     const [isLoading, setIsLoading] = useState(false)
     const { setCurrentUser } = useUser();
-
-
-    // Saving the current User
-
     const navigate = useNavigate();
 
 
@@ -25,11 +21,10 @@ function LoginPage () {
 
         try {
             const data = await login(email, password);
-            console.log(data.user);
             const user = await getCurrentUser();
             setCurrentUser(user)
             toast.success('Login successful')
-            navigate(-1)
+            navigate(-1) //Sending user back to where he came from
         } catch (error) {
             toast.error(error.message || "Login failed");
             console.error('Login error:', error.message);

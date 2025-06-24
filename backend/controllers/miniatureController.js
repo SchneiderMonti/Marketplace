@@ -3,6 +3,7 @@ const bidding = require("../models/biddingModel");
 const fs = require("fs");
 const path = require("path");
 
+// Get all the Miniatures from a specific user
 
 function getMinis(req, res, next) {
     const userId = Number(req.user.id);
@@ -14,9 +15,12 @@ function getMinis(req, res, next) {
         });
 }
 
+// Post a miniatures
+
 async function postMinis(req, res, next) {
     try {
         const userId = req.user.id;
+        // the request body is sent from the frontend
         const {
             game, title, pieces, assembled, colored,
             minicondi, price, isAuction, description, includesCards
@@ -61,6 +65,8 @@ async function postMinis(req, res, next) {
     }
 }
 
+// get one specific Miniature
+
 function getMini(req, res, next) {
     const id = req.params.id;
 
@@ -71,6 +77,8 @@ function getMini(req, res, next) {
             next(err);
         });
 }
+
+// Get the Miniatures sorted by game = used in Marketplace
 
 function getMinisByGame(req, res, next) {
     const id = req.params.id;
@@ -84,6 +92,7 @@ function getMinisByGame(req, res, next) {
 }
 
 
+// Deleting a miniature
 
 async function deleteMini(req, res, next) {
     try {
@@ -97,6 +106,8 @@ async function deleteMini(req, res, next) {
         res.status(500).json({ message: "The query failed", error: err.message });
     }
 }
+
+// Updating a miniature
 
 async function updateMini(req, res, next) {
     try {

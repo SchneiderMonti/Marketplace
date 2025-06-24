@@ -12,6 +12,8 @@ function SoldItems() {
     const { currentUser, loading } = useUser();
     const navigate = useNavigate();
 
+
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");
@@ -19,6 +21,8 @@ function SoldItems() {
         }
     }, [])
 
+    // fetching your bought items - sending not logged-in users to the login page
+    // We do not need id here since we handle this via /users/me route in the backend
     const fetchMini = async () => {
         setIsLoading(true);
         setError('');
@@ -36,8 +40,9 @@ function SoldItems() {
         }
     };
 
+    // Mounting this function when Context is ready - prevents premature API call
     useEffect(() => {
-        if (!loading) {
+        if (!loading) { // loading comes from UseContext avoiding loading the miniatures before having the currentUser
             void fetchMini();
         }
     }, [loading]);
@@ -76,7 +81,7 @@ function SoldItems() {
                     </Link>
                 </div>
 
-                {/* Main Content */}
+                {/* Mini Cards */}
                 <div className="sold-items-grid">
                     {minis.map(mini => (
 

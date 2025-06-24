@@ -13,6 +13,7 @@ function CreateMiniaturePage() {
     const navigate = useNavigate();
 
 
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");
@@ -53,6 +54,7 @@ function CreateMiniaturePage() {
         }
     };
 
+    // Creating the form with steps starting with 1 - defined in the state definition
     const renderStep = () => {
         switch (step) {
             case 1:

@@ -19,6 +19,8 @@ function MiniById() {
     const [request, setRequest] = useState('');
     const { id } = useParams();
 
+
+    // fetching Minis and all we need for them
     const fetchMini = async () => {
         setIsLoading(true);
         setError('');
@@ -48,9 +50,11 @@ function MiniById() {
         }
     }, [loading, id]);
 
+    // Following two functions: Functionality of requesting depending on either auction or fixed price!
+
     const handlePlaceBid = async () => {
         if (!currentUser) {
-            toast.error("You need to be logged in to place biddings!");
+            toast.error("You need to be logged in to place a bidding!");
             navigate("/login");
         } else {
 

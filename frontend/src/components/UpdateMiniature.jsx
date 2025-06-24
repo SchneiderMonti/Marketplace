@@ -23,6 +23,7 @@ function UpdateMiniature() {
     const navigate = useNavigate();
     const { id } = useParams();
 
+    // This prevents the user from going to certain routes when not logged in redirecting to login
     useEffect(() => {
         if (!currentUser) {
             navigate("/login");
