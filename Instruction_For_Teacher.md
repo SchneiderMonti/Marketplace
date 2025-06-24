@@ -1,15 +1,19 @@
-# ▶️ 1. Setup Instructions (copy-paste ready)
+# ▶️ 1. Setup Instructions
 
-cd backend
-npm install
-node app.js
+- cd backend
+- npm install
+- node app.js
 
-cd ../frontend
-npm install
-npm run dev
+
+- cd ../frontend
+- npm install
+- npm run dev
 
 # 🔑 2. Credentials
-- Data Base Credentials: (Should be in the .env as well)
+- Data Base Credentials should be in the .env as well
+- If no .env file exists in the repository, just create one and copy & paste the following in there:
+
+
 - DB_USERNAME=cc241026 
 - DB_PASSWORD=Cz7-Um0+Ju8- 
 - ACCESS_TOKEN_SECRET=8e426e342c58ad0d63f54e0b99a7c65288ae038239ffe791a395152661759a8577b03ba6182890aa0e7fcb9104fef6afc8357bf523b289891f300c980fad3ef0 
