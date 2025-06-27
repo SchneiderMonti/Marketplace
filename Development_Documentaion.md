@@ -1,7 +1,7 @@
 # 💻 Hosting Setup
 
 ### Where and how did you host your app?
-I hosted my full-stack web application on the Campus Cloud of the University of Applied Science St. Pölten. The Campus Cloud provides a Server Instance that runs Node. Bot backend and frontend run on this instance.
+I hosted my full-stack web application on the Campus Cloud of the University of Applied Science St. Pölten. The Campus Cloud provides a Server Instance that runs Node. Bot backend and frontend run on this instance. I used this because it was a requirement of the Creative Code Lab!
 
 ### What tools/services did you use for your app?
 - Backend: Node.js with Express.
